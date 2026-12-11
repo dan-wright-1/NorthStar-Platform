@@ -6,7 +6,7 @@
 -- The Feature Store API is Python, so this runs as a one-off Python procedure.
 
 USE ROLE DATA_ENGINEER;
-USE WAREHOUSE NORTHSTAR_PIPELINE_WH;
+USE WAREHOUSE NORTHSTAR_ELT_WH;
 USE SCHEMA NORTHSTAR_DEV.FEATURES;
 
 WITH register_features AS PROCEDURE ()
@@ -21,7 +21,7 @@ from snowflake.ml.feature_store import CreationMode, Entity, FeatureStore, Featu
 def run(session):
     fs = FeatureStore(
         session, database="NORTHSTAR_DEV", name="FEATURES",
-        default_warehouse="NORTHSTAR_PIPELINE_WH",
+        default_warehouse="NORTHSTAR_ELT_WH",
         creation_mode=CreationMode.CREATE_IF_NOT_EXIST,
     )
     customer = Entity(name="CUSTOMER", join_keys=["CUSTOMER_ID"], desc="One NorthStar customer")

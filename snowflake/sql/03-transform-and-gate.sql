@@ -10,7 +10,7 @@
 -- the table itself, so its grants and the dynamic tables reading it are not disturbed.)
 
 USE ROLE DATA_ENGINEER;
-USE WAREHOUSE NORTHSTAR_PIPELINE_WH;
+USE WAREHOUSE NORTHSTAR_ELT_WH;
 USE SCHEMA NORTHSTAR_DEV.PROCESSED;
 
 -- The published table. Types and NOT NULL are enforced by Snowflake on every write.
@@ -185,7 +185,7 @@ ORDER BY check_name;
 -- calls still runs with DATA_ENGINEER's rights, so the job itself gains no extra access.
 USE ROLE SYSADMIN;
 CREATE TASK IF NOT EXISTS TRANSFORM_AND_GATE_TASK
-  WAREHOUSE = NORTHSTAR_PIPELINE_WH
+  WAREHOUSE = NORTHSTAR_ELT_WH
   SCHEDULE = 'USING CRON 0 22 * * SUN America/New_York'
   COMMENT = 'Weekly clean + contract gate'
 AS

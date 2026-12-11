@@ -16,6 +16,8 @@ What ran on Snowflake, and what didn't. Account: Enterprise trial, AWS us-east-2
 | Weekly scoring | `07-scoring.sql` | ran end to end with a test promotion, which was then removed |
 | Promotion to production | `08-promote-model.sql` | **waiting for a person to approve.** Scoring refuses to run until then |
 | Agent tools + credit cap | `09-service-tools.sql` | ran, 10 of 10 checks pass |
+| Reports for analysts | `10-reporting.sql` | ran, 15 months, all 157,627 orders |
+| Day-1 account setup | `98-merge-day1-setup.sql`, `docs/day1-activation/` | merged 2026-12-11; spending caps, cost views and retiring the demo copies wait for an ACCOUNTADMIN |
 | Policy search, Cortex Agent | not written | **blocked:** `AI function EMBED_TEXT_768 is not available for trial accounts` (D4) |
 
 Both weekly tasks were run once by hand and succeeded. They are left suspended because the
@@ -62,7 +64,9 @@ default, so an admin testing "as the analyst" keeps admin access and the test pr
 "away longest" list. On the held-out customers the model still wins (213 of the top 300 left,
 against 198 for the plain rule), but it earns that among people who have not been gone as long.
 Leaving out anyone away over 180 days changes the list: 427 of 1,000 shared with the plain
-rule, and a median of 76 days away instead of 261. Whether to exclude them is open.
+rule, and a median of 76 days away instead of 261. **Decided 2026-12-11: they are left off
+the contact list** (`07-scoring.sql`); everyone is still scored. Tested on the candidate: 1,000
+listed, none lapsed. Silver now makes up 612 of the list and Bronze 288, against 261 and 681 before.
 
 **7. The candidate passes the Lab 4 model tests, with two notes.** Of 22 run, 19 passed, 2 were
 skipped and 1 failed, all three because Snowflake stores run details in `TRAINING_RUNS`

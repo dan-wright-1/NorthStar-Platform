@@ -7,7 +7,7 @@
 -- model. Here they are separate objects, so a feature can't read the outcome window.
 
 USE ROLE DATA_ENGINEER;
-USE WAREHOUSE NORTHSTAR_PIPELINE_WH;
+USE WAREHOUSE NORTHSTAR_ELT_WH;
 USE SCHEMA NORTHSTAR_DEV.FEATURES;
 
 -- The dates we take a snapshot of every customer. One feature definition serves both
@@ -35,7 +35,7 @@ WHEN NOT MATCHED THEN INSERT (as_of_date, outcome_end, purpose)
 CREATE OR REPLACE DYNAMIC TABLE CUSTOMER_FEATURES
   TARGET_LAG = '1 day'
   REFRESH_MODE = FULL            -- DISTINCT counts across two snapshot dates: Snowflake's own choice
-  WAREHOUSE = NORTHSTAR_PIPELINE_WH
+  WAREHOUSE = NORTHSTAR_ELT_WH
   COMMENT = 'Customer features as of each snapshot date. Uses only purchases on or before it.'
 AS
 WITH history AS (

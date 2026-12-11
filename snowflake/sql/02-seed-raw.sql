@@ -11,7 +11,7 @@
 -- Needs 01-foundation.sql first (role, warehouse, database, schema).
 
 USE ROLE DATA_ENGINEER;
-USE WAREHOUSE NORTHSTAR_PIPELINE_WH;
+USE WAREHOUSE NORTHSTAR_ELT_WH;
 USE SCHEMA NORTHSTAR_DEV.RAW;
 
 -- As delivered: every column a string, no constraints. Cleaning, typing and dedup are

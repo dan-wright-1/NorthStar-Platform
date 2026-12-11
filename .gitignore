@@ -29,6 +29,10 @@ docs/lab_3/Discord.md
 
 # Snowflake key-pair auth: private keys live in ~/.snowflake/keys, never here
 *.p8
+*.pem
+*.key
+# Snowflake CLI connection config (config.toml, connections.toml) lives in ~/.snowflake
+*.toml
 .snowflake/
 
 # Snowflake brand template (20 MB source for snowflake/docs/icons); not committed

@@ -9,7 +9,7 @@
 -- and the account's resource monitor caps warehouses but not compute pools.
 
 USE ROLE ML_ENGINEER;
-USE WAREHOUSE NORTHSTAR_DEV_WH;
+USE WAREHOUSE NORTHSTAR_DS_WH;
 USE SCHEMA NORTHSTAR_DEV.ML;
 
 CREATE STAGE IF NOT EXISTS CODE COMMENT = 'Python source used by procedures in this schema';
@@ -52,7 +52,7 @@ import train
 def load_training_set(session):
     """Labels joined to the features as they stood on the label's own as-of date."""
     fs = FeatureStore(session, database="NORTHSTAR_DEV", name="FEATURES",
-                      default_warehouse="NORTHSTAR_DEV_WH",
+                      default_warehouse="NORTHSTAR_DS_WH",
                       creation_mode=CreationMode.FAIL_IF_NOT_EXIST)
     labels = session.table("NORTHSTAR_DEV.FEATURES.CHURN_LABELS")
     training = fs.generate_training_set(

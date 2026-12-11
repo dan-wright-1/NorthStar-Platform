@@ -3,23 +3,50 @@
 -- Re-runnable. Creates NorthStar objects only; changes nothing at account level.
 --
 -- Outcome (PLAN.md section 0, Lab 1): a workspace where data tiers are separated by least
--- privilege, rebuildable from code. The spending cap (NORTHSTAR_TRIAL_GUARD) already
--- exists on the account: probes/01-resource-monitor.sql.
+-- privilege, rebuildable from code. This is also the Day-1 account setup
+-- (docs/day1-activation/RUNBOOK.md): one warehouse per workload, cost-center tags, and roles
+-- that can reach only their own warehouse and data. Spending caps: 11-resource-monitors.sql.
 
 ------------------------------------------------------------------------------
--- 1. Compute. Two X-Small warehouses, so a notebook can never slow the pipeline.
+-- 1. Compute. One X-Small warehouse per workload, so a heavy job in one can't slow the
+--    others, and each workload's spending can be seen and capped on its own.
+--    The ELT, BI and DS warehouses were first made by the Day-1 setup on 2026-12-10; the
+--    ALTERs below bring any existing warehouse to these settings.
 ------------------------------------------------------------------------------
 USE ROLE SYSADMIN;
 
-CREATE WAREHOUSE IF NOT EXISTS NORTHSTAR_PIPELINE_WH
-  WAREHOUSE_SIZE = XSMALL AUTO_SUSPEND = 60 AUTO_RESUME = TRUE INITIALLY_SUSPENDED = TRUE
-  STATEMENT_TIMEOUT_IN_SECONDS = 1800
-  COMMENT = 'Pipeline compute: tasks, feature refresh, weekly scoring';
+CREATE WAREHOUSE IF NOT EXISTS NORTHSTAR_ELT_WH
+  WAREHOUSE_SIZE = XSMALL AUTO_SUSPEND = 60 AUTO_RESUME = TRUE INITIALLY_SUSPENDED = TRUE;
+CREATE WAREHOUSE IF NOT EXISTS NORTHSTAR_DS_WH
+  WAREHOUSE_SIZE = XSMALL AUTO_SUSPEND = 60 AUTO_RESUME = TRUE INITIALLY_SUSPENDED = TRUE;
+CREATE WAREHOUSE IF NOT EXISTS NORTHSTAR_BI_WH
+  WAREHOUSE_SIZE = XSMALL AUTO_SUSPEND = 60 AUTO_RESUME = TRUE INITIALLY_SUSPENDED = TRUE;
+CREATE WAREHOUSE IF NOT EXISTS NORTHSTAR_SERVICE_WH
+  WAREHOUSE_SIZE = XSMALL AUTO_SUSPEND = 60 AUTO_RESUME = TRUE INITIALLY_SUSPENDED = TRUE;
 
-CREATE WAREHOUSE IF NOT EXISTS NORTHSTAR_DEV_WH
-  WAREHOUSE_SIZE = XSMALL AUTO_SUSPEND = 60 AUTO_RESUME = TRUE INITIALLY_SUSPENDED = TRUE
-  STATEMENT_TIMEOUT_IN_SECONDS = 1800
-  COMMENT = 'People and the agent: training, ad-hoc queries, tool calls';
+-- A statement that runs past its timeout is cancelled. BI is shortest: a dashboard query
+-- running 10 minutes is a mistake, not a report.
+ALTER WAREHOUSE NORTHSTAR_ELT_WH SET STATEMENT_TIMEOUT_IN_SECONDS = 1800
+  COMMENT = 'ELT: loading, cleaning, features and weekly scoring (the scheduled tasks)';
+ALTER WAREHOUSE NORTHSTAR_DS_WH SET STATEMENT_TIMEOUT_IN_SECONDS = 1800
+  COMMENT = 'Data science: training, model review and promotion';
+ALTER WAREHOUSE NORTHSTAR_BI_WH SET STATEMENT_TIMEOUT_IN_SECONDS = 600
+  COMMENT = 'BI: reports, the marketing list, monitoring';
+ALTER WAREHOUSE NORTHSTAR_SERVICE_WH SET STATEMENT_TIMEOUT_IN_SECONDS = 1800
+  COMMENT = 'Customer service: the agent and the service team';
+
+-- Cost-center tags let cost reports group credits by workload (Enterprise edition).
+-- A fixed list of values, so a typo can't create a new cost center.
+CREATE DATABASE IF NOT EXISTS NORTHSTAR_ADMIN COMMENT = 'NorthStar account governance';
+CREATE SCHEMA IF NOT EXISTS NORTHSTAR_ADMIN.GOVERNANCE;
+CREATE TAG IF NOT EXISTS NORTHSTAR_ADMIN.GOVERNANCE.COST_CENTER
+  ALLOWED_VALUES 'ELT', 'BI', 'DS', 'SERVICE'
+  COMMENT = 'Cost center for NorthStar warehouses';
+
+ALTER WAREHOUSE NORTHSTAR_ELT_WH     SET TAG NORTHSTAR_ADMIN.GOVERNANCE.COST_CENTER = 'ELT';
+ALTER WAREHOUSE NORTHSTAR_DS_WH      SET TAG NORTHSTAR_ADMIN.GOVERNANCE.COST_CENTER = 'DS';
+ALTER WAREHOUSE NORTHSTAR_BI_WH      SET TAG NORTHSTAR_ADMIN.GOVERNANCE.COST_CENTER = 'BI';
+ALTER WAREHOUSE NORTHSTAR_SERVICE_WH SET TAG NORTHSTAR_ADMIN.GOVERNANCE.COST_CENTER = 'SERVICE';
 
 ------------------------------------------------------------------------------
 -- 2. Zones. One schema per data tier.
@@ -40,6 +67,8 @@ CREATE SCHEMA IF NOT EXISTS NORTHSTAR_DEV.ML WITH MANAGED ACCESS
   DATA_RETENTION_TIME_IN_DAYS = 60 COMMENT = 'Model registry and churn scores';
 CREATE SCHEMA IF NOT EXISTS NORTHSTAR_DEV.SERVICE WITH MANAGED ACCESS
   DATA_RETENTION_TIME_IN_DAYS = 30 COMMENT = 'Customer service: orders, credit ledger, policy docs, agent';
+CREATE SCHEMA IF NOT EXISTS NORTHSTAR_DEV.REPORTING WITH MANAGED ACCESS
+  DATA_RETENTION_TIME_IN_DAYS = 30 COMMENT = 'Totals for analysts: no customer-level rows';
 
 ------------------------------------------------------------------------------
 -- 3. Roles. USERADMIN creates them; each rolls up to SYSADMIN so nothing is orphaned.
@@ -51,6 +80,7 @@ CREATE ROLE IF NOT EXISTS ML_ENGINEER    COMMENT = 'Trains and registers models;
 CREATE ROLE IF NOT EXISTS MODEL_APPROVER COMMENT = 'Promotes a model version to production';
 CREATE ROLE IF NOT EXISTS MODEL_MONITOR  COMMENT = 'Read-only observer';
 CREATE ROLE IF NOT EXISTS MARKETING      COMMENT = 'Reads the weekly churn list only';
+CREATE ROLE IF NOT EXISTS ANALYST        COMMENT = 'Reads reports (totals only) on the BI warehouse';
 CREATE ROLE IF NOT EXISTS CS_AGENT       COMMENT = 'The service agent: can call its tools, cannot touch tables';
 CREATE ROLE IF NOT EXISTS CS_TEAM        COMMENT = 'Human service team: works the escalations';
 
@@ -59,6 +89,7 @@ GRANT ROLE ML_ENGINEER    TO ROLE SYSADMIN;
 GRANT ROLE MODEL_APPROVER TO ROLE SYSADMIN;
 GRANT ROLE MODEL_MONITOR  TO ROLE SYSADMIN;
 GRANT ROLE MARKETING      TO ROLE SYSADMIN;
+GRANT ROLE ANALYST        TO ROLE SYSADMIN;
 GRANT ROLE CS_AGENT       TO ROLE SYSADMIN;
 GRANT ROLE CS_TEAM        TO ROLE SYSADMIN;
 
@@ -67,15 +98,16 @@ GRANT ROLE CS_TEAM        TO ROLE SYSADMIN;
 ------------------------------------------------------------------------------
 USE ROLE SYSADMIN;
 
--- Warehouses
-GRANT USAGE ON WAREHOUSE NORTHSTAR_PIPELINE_WH TO ROLE DATA_ENGINEER;
-GRANT USAGE ON WAREHOUSE NORTHSTAR_DEV_WH TO ROLE DATA_ENGINEER;
-GRANT USAGE ON WAREHOUSE NORTHSTAR_DEV_WH TO ROLE ML_ENGINEER;
-GRANT USAGE ON WAREHOUSE NORTHSTAR_DEV_WH TO ROLE MODEL_APPROVER;
-GRANT USAGE ON WAREHOUSE NORTHSTAR_DEV_WH TO ROLE MODEL_MONITOR;
-GRANT USAGE ON WAREHOUSE NORTHSTAR_DEV_WH TO ROLE MARKETING;
-GRANT USAGE ON WAREHOUSE NORTHSTAR_DEV_WH TO ROLE CS_AGENT;
-GRANT USAGE ON WAREHOUSE NORTHSTAR_DEV_WH TO ROLE CS_TEAM;
+-- Warehouses: each role gets only its own workload's. A role that tries another's
+-- warehouse is refused (90-verify.sql), so it can't spend another team's credits.
+GRANT USAGE ON WAREHOUSE NORTHSTAR_ELT_WH     TO ROLE DATA_ENGINEER;
+GRANT USAGE ON WAREHOUSE NORTHSTAR_DS_WH      TO ROLE ML_ENGINEER;
+GRANT USAGE ON WAREHOUSE NORTHSTAR_DS_WH      TO ROLE MODEL_APPROVER;
+GRANT USAGE ON WAREHOUSE NORTHSTAR_BI_WH      TO ROLE MODEL_MONITOR;
+GRANT USAGE ON WAREHOUSE NORTHSTAR_BI_WH      TO ROLE MARKETING;
+GRANT USAGE ON WAREHOUSE NORTHSTAR_BI_WH      TO ROLE ANALYST;
+GRANT USAGE ON WAREHOUSE NORTHSTAR_SERVICE_WH TO ROLE CS_AGENT;
+GRANT USAGE ON WAREHOUSE NORTHSTAR_SERVICE_WH TO ROLE CS_TEAM;
 
 -- Everyone can open the database. That alone shows no data.
 GRANT USAGE ON DATABASE NORTHSTAR_DEV TO ROLE DATA_ENGINEER;
@@ -85,6 +117,7 @@ GRANT USAGE ON DATABASE NORTHSTAR_DEV TO ROLE MODEL_MONITOR;
 GRANT USAGE ON DATABASE NORTHSTAR_DEV TO ROLE MARKETING;
 GRANT USAGE ON DATABASE NORTHSTAR_DEV TO ROLE CS_AGENT;
 GRANT USAGE ON DATABASE NORTHSTAR_DEV TO ROLE CS_TEAM;
+GRANT USAGE ON DATABASE NORTHSTAR_DEV TO ROLE ANALYST;
 
 -- DATA_ENGINEER builds in the four data schemas and, as creator, owns what it builds.
 GRANT USAGE, CREATE TABLE, CREATE VIEW, CREATE STAGE, CREATE FILE FORMAT
@@ -96,6 +129,14 @@ GRANT USAGE, CREATE TABLE, CREATE VIEW, CREATE DYNAMIC TABLE, CREATE TAG
 GRANT USAGE, CREATE TABLE, CREATE VIEW, CREATE PROCEDURE, CREATE STAGE,
       CREATE CORTEX SEARCH SERVICE, CREATE AGENT
   ON SCHEMA NORTHSTAR_DEV.SERVICE TO ROLE DATA_ENGINEER;
+
+GRANT USAGE, CREATE TABLE, CREATE VIEW
+  ON SCHEMA NORTHSTAR_DEV.REPORTING TO ROLE DATA_ENGINEER;
+
+-- ANALYST reads every report, including ones added later, and nothing else.
+GRANT USAGE ON SCHEMA NORTHSTAR_DEV.REPORTING TO ROLE ANALYST;
+GRANT SELECT ON FUTURE VIEWS  IN SCHEMA NORTHSTAR_DEV.REPORTING TO ROLE ANALYST;
+GRANT SELECT ON FUTURE TABLES IN SCHEMA NORTHSTAR_DEV.REPORTING TO ROLE ANALYST;
 
 -- ML_ENGINEER reads features and works in ML. Deliberately nothing on RAW or PROCESSED:
 -- a query there must fail (acceptance test, 90-verify.sql).

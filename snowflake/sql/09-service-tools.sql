@@ -10,7 +10,7 @@
 -- escalations are kept.
 
 USE ROLE DATA_ENGINEER;
-USE WAREHOUSE NORTHSTAR_DEV_WH;
+USE WAREHOUSE NORTHSTAR_ELT_WH;
 USE SCHEMA NORTHSTAR_DEV.SERVICE;
 
 ------------------------------------------------------------------------------

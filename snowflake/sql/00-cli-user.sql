@@ -19,7 +19,7 @@ CREATE USER IF NOT EXISTS NORTHSTAR_CLI
   TYPE = SERVICE
   COMMENT = 'Snowflake CLI service user for the NorthStar Snowflake track (key-pair auth)'
   DEFAULT_ROLE = SYSADMIN
-  DEFAULT_WAREHOUSE = NORTHSTAR_PIPELINE_WH;
+  DEFAULT_WAREHOUSE = NORTHSTAR_ELT_WH;
 
 -- Separate from CREATE so a re-run still sets the key if the user already exists.
 ALTER USER NORTHSTAR_CLI SET RSA_PUBLIC_KEY = '<paste northstar_cli.pub body>';

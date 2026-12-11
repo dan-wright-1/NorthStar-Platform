@@ -4,7 +4,7 @@
 -- To approve afterwards: 08-promote-model.sql.
 
 USE ROLE ML_ENGINEER;
-USE WAREHOUSE NORTHSTAR_DEV_WH;
+USE WAREHOUSE NORTHSTAR_DS_WH;
 USE SCHEMA NORTHSTAR_DEV.ML;
 
 -- 1. Did the newest candidate pass its gates? All measured on 3,000 customers it never saw.
