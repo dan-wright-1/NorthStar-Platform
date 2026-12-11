@@ -243,16 +243,19 @@ each row marked *probe* gets one before it gets a design.
 | **Harness** | `LocalAgentEvaluator(invoke_fn=HarnessAgent().invoke)` | Same harness, new `invoke_fn` calling the Cortex Agent REST API | Same test, so same scoreboard |
 | **Teardown** | `teardown-lab3.sh`: endpoints, jobs, AgentCore stack, log group | Nothing bills while idle; drop the agent and search service if wanted | Close to trivial |
 
-### Labs 4–7 (not released yet; provisional, revise each week)
+### Labs 4–7 (released; not built on Snowflake yet)
 
-| Course capability | AWS (expected) | Snowflake candidate | Risk on a trial |
+The AWS versions are finished in the course repo (`cs401r-dwrigh63`). Build in this order,
+because each lab uses the one before it.
+
+| Lab | What it added on AWS | Snowflake build | Already in place |
 |---|---|---|---|
-| Model training (Pre-Lab 4) | SageMaker training jobs | `snowflake-ml-python` in a Notebook on Container Runtime, or ML Jobs | Notebooks are allowed on trials; check that compute pools are too. |
-| Weekly batch scoring (Mon 6 AM ET) | Batch transform + scheduler | `model.run()` from SQL in a **Task** on a CRON schedule | Low. This is Snowflake's strongest area. |
-| RAG offers (<2 s) | Bedrock + vector store / KB | **Cortex Search** over a product/offer table + `AI_COMPLETE` | Medium. Measure the latency instead of assuming it. |
-| Real-time model endpoint | SageMaker endpoint | Model serving on **Snowpark Container Services** | **High: SPCS isn't available on trials** beyond notebooks. Plan a documented gap. |
-| CI/CD | GitHub Actions + Terraform | GitHub Actions + `snow` CLI + Terraform; Snowflake Git integration | Low |
-| Monitoring / drift | SageMaker Model Monitor, CloudWatch | **ML Observability** model monitors, DMFs, Alerts | Medium (Enterprise) |
+| 4. Tests, CI/CD, XOps | Data, feature, model and fairness tests; pipeline with manual approval; retraining triggers | Run the same tests from GitHub Actions on each push, then train and stop at approval; champion regression check; retrain task | Contract gate, approval gate, `TRAINING_RUNS`. Lab 4 model tests run by hand against the candidate |
+| 5. Deployment, security, privacy | Canary rollout, rollback, autoscaling; STRIDE, data classification, erasure | Shadow run: the candidate scores the same customers, promote only if the top-10% lists overlap by 90%; rollback by default version; classification tags, masking, erasure procedure | Weekly batch scoring, which the Lab 5 plan names as the better design for NorthStar |
+| 6. Monitoring, SLOs, runbooks | Drift checks, alarms, dashboard, two runbooks | PSI results table, alerts, dashboard, the same SLOs and runbooks | PSI query in `sql/92-model-review.sql` |
+| 7. Metrics and value | Metric pyramid, unit cost, executive scorecard | Cost per 1,000 predictions from real warehouse credits, next to the AWS $0.0039; updated scorecard | Nothing yet |
+
+Alerts and email notifications haven't been tested on this trial account.
 
 ---
 

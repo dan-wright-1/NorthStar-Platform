@@ -57,6 +57,23 @@ the run, and the published table was unchanged.
 **5. Denial tests need `USE SECONDARY ROLES NONE`.** Sessions use all of a user's roles by
 default, so an admin testing "as the analyst" keeps admin access and the test proves nothing.
 
+**6. Most of this week's list is customers who already left.** Of the 1,000 listed for
+2026-06-30, 716 have been away more than 180 days, and 977 also appear on a plain
+"away longest" list. On the held-out customers the model still wins (213 of the top 300 left,
+against 198 for the plain rule), but it earns that among people who have not been gone as long.
+Leaving out anyone away over 180 days changes the list: 427 of 1,000 shared with the plain
+rule, and a median of 76 days away instead of 261. Whether to exclude them is open.
+
+**7. The candidate passes the Lab 4 model tests, with two notes.** Of 22 run, 19 passed, 2 were
+skipped and 1 failed, all three because Snowflake stores run details in `TRAINING_RUNS`
+instead of a `model_metadata.json` file. The comparison with an approved model was left out
+because there isn't one yet. The fairness check raised its flag: the list catches 42% of
+Bronze churners and 13% of Gold.
+
+**8. Customer tenure drifts by design.** Its PSI is 4.3, far over the 0.2 limit, because every
+customer is 90 days older and the sample has no new ones. Removing the shift changes only 19
+of 1,000 names. Lifetime value (0.25) is also over the limit, since it only ever grows.
+
 ## Limits to state plainly
 
 - The agent trusts the customer ID it is given, as on AWS. A real one must take it from a login.
