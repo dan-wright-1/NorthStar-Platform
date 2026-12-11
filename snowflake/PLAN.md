@@ -5,7 +5,8 @@ at a time. This snowflake folder is out of scope if we are working on a lab.
 
 
 The goal is to compare the two stacks honestly, not to replace the graded AWS
-work. Nothing here is built yet. This document sets up the design so the build goes well.
+work. This document is the design. What has been built and verified so far is in
+[docs/build-results.md](docs/build-results.md) (core platform, 2026-12-11).
 
 > **Why this track makes sense for NorthStar:** the case overview says NorthStar *already
 > runs Snowflake* as its warehouse, fed by nightly ETL. The course puts "the Snowflake
@@ -206,7 +207,7 @@ Also set up now:
 | Lab item | AWS implementation | Snowflake equivalent | What changes |
 |---|---|---|---|
 | **Network** | VPC, public subnet, IGW, route table, SG | *Nothing to build.* Optional: a network policy that limits login IPs | Lab 1 A2 and Lab 2 Task 1 (private subnet + NAT ≈ $32+/month) mostly disappear. **The biggest trade-off of the track.** You give up control and gain zero ops work. |
-| **Storage zones** | 1 bucket, prefixes `raw/ processed/ features/ artifacts/` | Database `NORTHSTAR_DEV`, one schema per zone: `RAW` (`@LANDING` stage + as-is `TRANSACTIONS_RAW` table), `PROCESSED` (tables), `FEATURES` (Feature Store), `ML` (`@ARTIFACTS` stage + Model Registry) | S3 prefixes do two jobs: storing files and marking zones. Snowflake separates them: **stages hold files, schemas mark zones**. Test: *will anything query it with SQL?* Yes → table. A file something else reads → stage. Keeping `processed`/`features` as files on stages would give up pruning, Time Travel, masking/DMFs, lineage and Feature Store. Optional exercise: **Iceberg tables** if open, multi-engine files are the goal. |
+| **Storage zones** | 1 bucket, prefixes `raw/ processed/ features/ artifacts/` | Database `NORTHSTAR_DEV`, one schema per zone: `RAW` (as-is `TRANSACTIONS_RAW` table; its one-time seed stage is out of scope, D12), `PROCESSED` (tables), `FEATURES` (Feature Store), `ML` (`@ARTIFACTS` stage + Model Registry) | S3 prefixes do two jobs: storing files and marking zones. Snowflake separates them: **stages hold files, schemas mark zones**. Test: *will anything query it with SQL?* Yes → table. A file something else reads → stage. Keeping `processed`/`features` as files on stages would give up pruning, Time Travel, masking/DMFs, lineage and Feature Store. Optional exercise: **Iceberg tables** if open, multi-engine files are the goal. |
 | **Versioning** | S3 versioning | **Time Travel** (1 day Standard, up to 90 Enterprise) + 7-day Fail-safe; `UNDROP` | Built in. Versioning works on tables, not files. |
 | **Encryption / public block** | SSE-S3, public access block | Always on; tables can't be made public | Nothing to configure, and nothing to show in a screenshot. |
 | **Lifecycle rules** | S3 expiry by prefix | No TTL on tables. Use `DATA_RETENTION_TIME_IN_DAYS` for Time Travel, a scheduled **Task** that deletes rows older than 24 months, `PURGE = TRUE` on `COPY` for staged files | You write retention as code. Good discussion point for the 24-month retention policy. |
@@ -329,14 +330,15 @@ graded repo. See the decision in §9.
 | D1 | Edition | Standard / **Enterprise** / Business Critical | **Enterprise**: Feature Store, DMFs, masking, lineage all in scope |
 | D2 | Cloud + region | **AWS us-east-2 (Ohio)**: an "extended" Cortex region. Only AI_EMBED/AI_EXTRACT run natively; AI_COMPLETE (Claude) needs cross-region inference. Recommend `CORTEX_ENABLED_CROSS_REGION = 'AWS_US'` (keeps prompts inside the US; relevant to the GDPR/CCPA constraints) | **decided** |
 | D3 | Real trial end date | 30 days vs 120 days | **120 days: started 2026-10-04, ends 2027-02-01** (or when the $400 runs out) |
-| D4 | Add a credit card to unlock Cortex? | Yes (unlocks Lab 3+ AI; credits still apply) / No (AI labs become paper designs) | _open_ |
+| D4 | Add a credit card to unlock Cortex? | Yes (unlocks Lab 3+ AI; credits still apply) / No (AI labs become paper designs) | _open. Confirmed blocking 2026-12-11: AI_COMPLETE, AI_EMBED and Cortex Search all return "not available for trial accounts"_ |
 | D5 | Where the code lives | `snowflake/` in this repo / separate repo / separate branch | **separate repo**, with the course repo as an upstream remote |
 | D6 | IaC tooling | DCM Projects only / Terraform (account level) + DCM (inside the database) / Terraform only. ML objects (Feature Store, Registry) are created in Python either way | _open: probe whether DCM can define the Lab 1 objects (DB, schemas, stages, roles, grants, warehouse, resource monitor). The existing monitor was created by hand and must be adopted by whichever tool wins_ |
 | D8 | When to upgrade off the trial | Before the Lab 2 rebuild (DMFs need it) / later, with DMFs as a documented gap until then | _open: probe whether calling a system DMF directly (unscheduled) works on the trial, e.g. `SELECT SNOWFLAKE.CORE.NULL_COUNT(SELECT customer_id FROM t);`_ |
 | D7 | Transform style | SQL + Dynamic Tables / Snowpark Python port / both, to compare | _proposed: both for Lab 2_ |
-| D9 | Definition of parity | Outcome contract (§0): `data_sha256` match + metric tolerance + same harness / architecture match | _proposed: outcome contract_ |
-| D10 | Metric tolerance for 3A parity | Exact at the same XGBoost version and split / a fixed ± band | _open: set before building, so a mismatch means a bug, not noise_ |
-| D11 | Credit-cap scope | Per session (matches the course) / per customer over a window (stronger business control) | _open_ |
+| D9 | Definition of parity | Outcome contract (§0): `data_sha256` match + metric tolerance + same harness / architecture match | **Outcome contract, with the hash replaced (2026-12-11).** The AWS `data_sha256` can't be a pass/fail test: Spark sums `order_value` as floating point, so 686 customers whose average lands exactly on a rounding tie round up or down depending on summation order (about 160 change by $0.0001 between two orders of the same data). Snowflake sums exact decimals. Parity is now row counts, churn rate, and exact model metrics (D10) |
+| D10 | Metric tolerance for 3A parity | Exact at the same XGBoost version and split / a fixed ± band | **Exact to 4 decimals** at XGBoost 3.4.1 and the same split. **Met 2026-12-11:** Snowflake's features with the unchanged `train.py` on the same OS give the AWS metrics exactly. Trained inside Snowflake the AUC is 0.7806, because XGBoost samples rows differently on Linux; with sampling off both agree to 6 decimals ([results](docs/build-results.md)) |
+| D11 | Credit-cap scope | Per session (matches the course) / per customer over a window (stronger business control) | **Per customer, $50 in any rolling 30 days (2026-12-11).** The 30 days is our assumption; the policy documents give no period |
+| D12 | How raw data enters Snowflake | Build ingestion (stage + scheduled load) / treat it as out of scope | **Out of scope (2026-10-23).** Under A1 the data already lives in Snowflake, so the platform starts at `RAW.TRANSACTIONS_RAW`. For now that table is seeded once from `northstar-raw-sample.csv` (`PUT` to a stage, then `COPY INTO`); no data generator yet. The table stays dirty (all strings, as delivered) so the transform, contract and `data_sha256` parity test get the same input as AWS. The seed is shown as grey step 1 on the Lab 2 diagram. |
 
 ---
 
