@@ -17,9 +17,10 @@ can't slow a report, and a cost-center tag on each warehouse shows each team's s
 BI queries stop after 10 minutes, everything else after 30.
 *Check:* `SHOW WAREHOUSES LIKE 'NORTHSTAR%';` ([01-foundation.sql](../../sql/01-foundation.sql))
 
-**Spending caps.** [PENDING: [11-resource-monitors.sql](../../sql/11-resource-monitors.sql).] A weekly
-5-credit cap on the BI warehouse warns at 80% and suspends at 100%. The account's own
-monitor, an 80-credit cap for the whole trial, stays in place.
+**Spending caps.** A weekly 5-credit cap on the BI warehouse warns at 80% and suspends at
+100%; on day 1 it had used 0.17 credits. The account's own monitor, an 80-credit cap for the
+whole trial, stays in place. *Check:* `SHOW RESOURCE MONITORS;` as ACCOUNTADMIN
+([11-resource-monitors.sql](../../sql/11-resource-monitors.sql)).
 
 **Roles.** Eight roles, each with one warehouse. Data engineers write the pipeline's tables.
 Data scientists read features but not the purchase history behind them, and can't change
@@ -48,8 +49,9 @@ so from an admin login the "analyst" could use the ELT warehouse. Each test now 
 ## Cost visibility
 
 [93-cost-visibility.sql](../../sql/93-cost-visibility.sql) shows credits and query counts per
-warehouse, and credits per cost center. [PENDING: result.] The ACCOUNT_USAGE views can lag
-by a few hours.
+warehouse, and credits per cost center. On day 1 the BI warehouse used 0.146 credits across
+three hours, mostly my access tests. The ACCOUNT_USAGE views can lag by a few hours; the
+INFORMATION_SCHEMA version is near real time.
 
 ## What I'd check at day 30
 
@@ -57,7 +59,8 @@ by a few hours.
 
 - Is any warehouse billing while no queries run? If so, look at auto-suspend.
 - Are queries queuing? If so, that warehouse needs to be bigger or split.
-- Does any warehouse have no monitor of its own?
+- Does any warehouse have no monitor of its own? On day 1, ELT, DS and SERVICE had none.
+  The trial monitor caps them, but I'd give ELT its own, because its tasks run unattended.
 
 I'd also look at serverless features and storage, which resource monitors don't cover. A budget
 does ([12-budget.sql](../../sql/12-budget.sql)).
