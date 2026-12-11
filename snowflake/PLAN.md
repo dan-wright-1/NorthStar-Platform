@@ -257,6 +257,10 @@ because each lab uses the one before it.
 
 Alerts and email notifications haven't been tested on this trial account.
 
+Trial risks carried over from the earlier draft: a real-time endpoint needs Snowpark Container
+Services, which isn't available on trials beyond notebooks, so Lab 5 uses batch scoring. Drift
+could also use Snowflake's built-in model monitors. Offer generation needs Cortex AI (D4).
+
 ---
 
 ## 5. How to compare the two stacks each week
