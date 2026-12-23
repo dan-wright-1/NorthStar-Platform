@@ -14,7 +14,7 @@ What ran on Snowflake, and what didn't. Account: Enterprise trial, AWS us-east-2
 | Feature Store | `05-feature-store.sql` | ran, registered `CUSTOMER_CHURN_FEATURES` V1 |
 | Training + registry | `06-train.sql` | ran, all gates pass, version `V20261211_174431` |
 | Weekly scoring | `07-scoring.sql` | ran end to end with a test promotion, which was then removed |
-| Promotion to production | `08-promote-model.sql` | **waiting for a person to approve.** Scoring refuses to run until then |
+| Promotion to production | `08-promote-model.sql` | **waiting for a person to approve.** Scoring refuses to run until then. Runs in Snowsight (rewritten 2026-12-11); first promotion, adding a version, rollback and unknown-version refusal tested on a throwaway model |
 | Agent tools + credit cap | `09-service-tools.sql` | ran, 10 of 10 checks pass |
 | Reports for analysts | `10-reporting.sql` | ran, 15 months, all 157,627 orders |
 | Day-1 account setup | `98-merge-day1-setup.sql`, `docs/day1-activation/` | merged 2026-12-11; spending caps, cost views and retiring the demo copies wait for an ACCOUNTADMIN |
