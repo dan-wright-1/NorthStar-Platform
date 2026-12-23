@@ -153,7 +153,7 @@ hybrid tables, outbound private connectivity, Openflow, and Snowpark Container S
 
 ## 3. Guardrails first: the equivalent of your AWS budget alarm
 
-Do this **before** anything else, just like `aws-account-setup.md` set up budgets first.
+Do this **before** anything else, just like `aws-account-setup.md` (course repo) set up budgets first.
 It's the only part of this plan worth running now:
 
 ```sql
@@ -196,7 +196,7 @@ Also set up now:
 - **Key-pair authentication** for the CLI and Terraform. Snowflake is phasing out
   password-only sign-in, so programmatic access should use keys from the start. Keep the
   private key outside the repo (e.g. `~/.snowflake/keys/`) and add `*.p8` to
-  `.gitignore`. Your existing `scripts/check-secrets.sh` should catch it too.
+  `.gitignore`. The course repo's `scripts/check-secrets.sh` would catch it too.
 
 ---
 
@@ -307,7 +307,7 @@ snowflake/
   infrastructure/          Terraform (snowflakedb/snowflake): warehouses, DB, schemas,
                            roles, grants, resource monitor — mirrors ../infrastructure
   sql/                     ordered DDL/DML: stages, tables, dynamic tables, tasks, DMFs
-  snowpark/                Python ports of glue-scripts/ (transform, feature_engineer)
+  snowpark/                Python ports of the course repo's glue-scripts/ (transform, feature_engineer)
   notebooks/               training / exploration (Lab 3+)
   scripts/                 verify-labN.sh equivalents using `snow sql`
   docs/                    ADRs and labN-comparison.md
@@ -359,7 +359,7 @@ In order. Each one maps to a piece of Lab 1–2:
 4. **Stages and `COPY INTO`**: how files become tables (this replaces S3 + crawler)
 5. **Time Travel, Fail-safe, zero-copy clone**: replaces versioning and drives the testing strategy
 6. **Dynamic tables vs tasks**: declarative vs scheduled pipelines
-7. **Snowpark DataFrames**: compare with your PySpark in `glue-scripts/`
+7. **Snowpark DataFrames**: compare with your PySpark in the course repo's `glue-scripts/`
 8. **Feature Store entities and feature views**
 
 Sources: Snowflake docs on [trial accounts](https://docs.snowflake.com/en/user-guide/admin-trial-account),

@@ -1,6 +1,6 @@
 -- Customer features and churn labels.
 --   snow sql -c northstar -f snowflake/sql/04-features.sql
--- Same logic as glue-scripts/feature_engineer.py.
+-- Same logic as glue-scripts/feature_engineer.py in the course repo (cs401r-dwrigh63).
 --
 -- The rule that matters: a feature may only use purchases on or before its as-of date,
 -- and a label may only use purchases after it. Mixing the two leaks the answer into the

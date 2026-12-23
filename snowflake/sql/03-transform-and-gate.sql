@@ -1,6 +1,7 @@
 -- Clean the raw transactions, check them against the data contract, publish.
 --   snow sql -c northstar -f snowflake/sql/03-transform-and-gate.sql
--- Same rules as glue-scripts/transform.py. Contract: docs/lab_2/lab2-data-contract.md.
+-- Same rules as glue-scripts/transform.py in the course repo (cs401r-dwrigh63).
+-- Contract: docs/lab_2/lab2-data-contract.md there.
 --
 -- Bad data never reaches consumers: rows land in a staging table, the contract is checked
 -- there, and only then does one INSERT OVERWRITE replace the published table. That
@@ -26,7 +27,7 @@ CREATE TABLE IF NOT EXISTS TRANSACTIONS (
   product_category VARCHAR       NOT NULL
 )
 CHANGE_TRACKING = TRUE
-COMMENT = 'Contract table: one row per transaction. See docs/lab_2/lab2-data-contract.md';
+COMMENT = 'Contract table: one row per transaction. See docs/lab_2/lab2-data-contract.md in the course repo';
 
 -- The cleaning rules, as a view so they can be read and tested on their own.
 CREATE OR REPLACE VIEW TRANSACTIONS_CLEAN_V AS

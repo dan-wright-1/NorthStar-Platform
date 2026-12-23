@@ -1,6 +1,6 @@
 -- Customer service: the data the agent works with, and the only four things it can do.
 --   snow sql -c northstar -f snowflake/sql/09-service-tools.sql -D "repo=$(pwd -W)"
--- Same business rules as agent/tools.py.
+-- Same business rules as agent/tools.py in the course repo (cs401r-dwrigh63).
 --
 -- The agent's role, CS_AGENT, can call these procedures and nothing else: it has no access
 -- to any table. The procedures run with their owner's rights, so the rules inside them
