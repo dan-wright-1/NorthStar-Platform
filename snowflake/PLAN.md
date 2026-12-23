@@ -8,7 +8,7 @@ The goal is to compare the two stacks honestly, not to replace the graded AWS
 work. This document is the design. What has been built and verified so far is in
 [docs/build-results.md](docs/build-results.md): the core platform, built 2026-12-11 and rebuilt
 in a second account on 2026-12-23. To check it yourself, follow
-[docs/checking-guide.md](docs/checking-guide.md).
+[sql/95-checking-guide.sql](sql/95-checking-guide.sql).
 
 **Accounts.** The platform now runs in `IFYVIIU-XZB26474` (AWS us-west-2), since 2026-12-23.
 The first account, `GDTDAUY-SP96076` (AWS us-east-2), is out of reach until Danny can reach
@@ -191,7 +191,7 @@ ALTER ACCOUNT SET RESOURCE_MONITOR = northstar_trial_guard;
 > **Current account:** this guard wasn't recreated there. `11-resource-monitors.sql` created
 > `NORTHSTAR_ACCOUNT_RM` (20 credits a month), but it isn't attached to the account. NorthStar caps
 > only the BI warehouse. Whether the badge labs left any other monitor is step 1 of the
-> [checking guide](docs/checking-guide.md). Attaching it covers every warehouse, the badge labs' included, so that's
+> [checking guide](sql/95-checking-guide.sql). Attaching it covers every warehouse, the badge labs' included, so that's
 > Danny's decision.
 
 **Lesson: what this does *not* protect.** Resource monitors only limit

@@ -13,7 +13,7 @@ each Snowflake piece is checked against what the AWS one achieved.
 
 - [snowflake/docs/build-results.md](snowflake/docs/build-results.md): what has been built,
   what was verified, and what is still open.
-- [snowflake/docs/checking-guide.md](snowflake/docs/checking-guide.md): a walkthrough for
+- [snowflake/sql/95-checking-guide.sql](snowflake/sql/95-checking-guide.sql): a walkthrough for
   checking the build yourself in Snowsight, with the expected result at each step.
 - [snowflake/PLAN.md](snowflake/PLAN.md): the design, the AWS-to-Snowflake mapping, the
   decision log and the Labs 4-7 roadmap.
@@ -28,7 +28,7 @@ snowflake/
                   00-12  build the platform    90-95  checks, reviews and the checking guide
                   98-99  one-time migrations
   probes/       one-off feasibility checks and an account inventory
-  docs/         results, the checking guide, the Day-1 runbook, architecture diagrams, icons
+  docs/         results, the Day-1 runbook, architecture diagrams, icons
   scripts/      export_icons.ps1 (exports the icon library from the brand template)
   data/
     northstar-raw-sample.csv   163,255 synthetic transactions, loaded by 02-seed-raw.sql

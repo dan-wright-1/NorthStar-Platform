@@ -9,7 +9,7 @@ user without ACCOUNTADMIN:
 
 The status table describes the current account. The findings come from the first build,
 and the rebuild reproduced every number they rely on.
-To check the build yourself: [checking-guide.md](checking-guide.md).
+To check the build yourself: [95-checking-guide.sql](../sql/95-checking-guide.sql).
 
 ## Status
 
