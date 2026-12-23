@@ -5,7 +5,8 @@ at a time. This snowflake folder is out of scope if we are working on a lab.
 
 
 The goal is to compare the two stacks honestly, not to replace the graded AWS
-work. Nothing here is built yet. This document sets up the design so the build goes well.
+work. This document is the design. What has been built and verified so far is in
+[docs/build-results.md](docs/build-results.md) (core platform, 2026-12-11).
 
 > **Why this track makes sense for NorthStar:** the case overview says NorthStar *already
 > runs Snowflake* as its warehouse, fed by nightly ETL. The course puts "the Snowflake
@@ -152,7 +153,7 @@ hybrid tables, outbound private connectivity, Openflow, and Snowpark Container S
 
 ## 3. Guardrails first: the equivalent of your AWS budget alarm
 
-Do this **before** anything else, just like `aws-account-setup.md` set up budgets first.
+Do this **before** anything else, just like `aws-account-setup.md` (course repo) set up budgets first.
 It's the only part of this plan worth running now:
 
 ```sql
@@ -195,7 +196,7 @@ Also set up now:
 - **Key-pair authentication** for the CLI and Terraform. Snowflake is phasing out
   password-only sign-in, so programmatic access should use keys from the start. Keep the
   private key outside the repo (e.g. `~/.snowflake/keys/`) and add `*.p8` to
-  `.gitignore`. Your existing `scripts/check-secrets.sh` should catch it too.
+  `.gitignore`. The course repo's `scripts/check-secrets.sh` would catch it too.
 
 ---
 
@@ -205,8 +206,8 @@ Also set up now:
 
 | Lab item | AWS implementation | Snowflake equivalent | What changes |
 |---|---|---|---|
-| **Network** | VPC, public subnet, IGW, route table, SG | *Nothing to build.* Optional: a network policy that limits login IPs | Lab 1 A2 and Lab 2 Task 1 (private subnet + NAT ≈ $32+/month) mostly disappear. **The biggest trade-off of the track.** You give up control and gain zero ops work. |
-| **Storage zones** | 1 bucket, prefixes `raw/ processed/ features/ artifacts/` | Database `NORTHSTAR_DEV`, one schema per zone: `RAW` (`@LANDING` stage + as-is `TRANSACTIONS_RAW` table), `PROCESSED` (tables), `FEATURES` (Feature Store), `ML` (`@ARTIFACTS` stage + Model Registry) | S3 prefixes do two jobs: storing files and marking zones. Snowflake separates them: **stages hold files, schemas mark zones**. Test: *will anything query it with SQL?* Yes → table. A file something else reads → stage. Keeping `processed`/`features` as files on stages would give up pruning, Time Travel, masking/DMFs, lineage and Feature Store. Optional exercise: **Iceberg tables** if open, multi-engine files are the goal. |
+| **Network** | VPC, public subnet, IGW, route table, SG | *Nothing to build.* No network policy (D13) | Lab 1 A2 and Lab 2 Task 1 (private subnet + NAT ≈ $32+/month) mostly disappear. **The biggest trade-off of the track.** You give up control and gain zero ops work. |
+| **Storage zones** | 1 bucket, prefixes `raw/ processed/ features/ artifacts/` | Database `NORTHSTAR_DEV`, one schema per zone: `RAW` (as-is `TRANSACTIONS_RAW` table; its one-time seed stage is out of scope, D12), `PROCESSED` (tables), `FEATURES` (Feature Store), `ML` (`@ARTIFACTS` stage + Model Registry) | S3 prefixes do two jobs: storing files and marking zones. Snowflake separates them: **stages hold files, schemas mark zones**. Test: *will anything query it with SQL?* Yes → table. A file something else reads → stage. Keeping `processed`/`features` as files on stages would give up pruning, Time Travel, masking/DMFs, lineage and Feature Store. Optional exercise: **Iceberg tables** if open, multi-engine files are the goal. |
 | **Versioning** | S3 versioning | **Time Travel** (1 day Standard, up to 90 Enterprise) + 7-day Fail-safe; `UNDROP` | Built in. Versioning works on tables, not files. |
 | **Encryption / public block** | SSE-S3, public access block | Always on; tables can't be made public | Nothing to configure, and nothing to show in a screenshot. |
 | **Lifecycle rules** | S3 expiry by prefix | No TTL on tables. Use `DATA_RETENTION_TIME_IN_DAYS` for Time Travel, a scheduled **Task** that deletes rows older than 24 months, `PURGE = TRUE` on `COPY` for staged files | You write retention as code. Good discussion point for the 24-month retention policy. |
@@ -242,16 +243,23 @@ each row marked *probe* gets one before it gets a design.
 | **Harness** | `LocalAgentEvaluator(invoke_fn=HarnessAgent().invoke)` | Same harness, new `invoke_fn` calling the Cortex Agent REST API | Same test, so same scoreboard |
 | **Teardown** | `teardown-lab3.sh`: endpoints, jobs, AgentCore stack, log group | Nothing bills while idle; drop the agent and search service if wanted | Close to trivial |
 
-### Labs 4–7 (not released yet; provisional, revise each week)
+### Labs 4–7 (released; not built on Snowflake yet)
 
-| Course capability | AWS (expected) | Snowflake candidate | Risk on a trial |
+The AWS versions are finished in the course repo (`cs401r-dwrigh63`). Build in this order,
+because each lab uses the one before it.
+
+| Lab | What it added on AWS | Snowflake build | Already in place |
 |---|---|---|---|
-| Model training (Pre-Lab 4) | SageMaker training jobs | `snowflake-ml-python` in a Notebook on Container Runtime, or ML Jobs | Notebooks are allowed on trials; check that compute pools are too. |
-| Weekly batch scoring (Mon 6 AM ET) | Batch transform + scheduler | `model.run()` from SQL in a **Task** on a CRON schedule | Low. This is Snowflake's strongest area. |
-| RAG offers (<2 s) | Bedrock + vector store / KB | **Cortex Search** over a product/offer table + `AI_COMPLETE` | Medium. Measure the latency instead of assuming it. |
-| Real-time model endpoint | SageMaker endpoint | Model serving on **Snowpark Container Services** | **High: SPCS isn't available on trials** beyond notebooks. Plan a documented gap. |
-| CI/CD | GitHub Actions + Terraform | GitHub Actions + `snow` CLI + Terraform; Snowflake Git integration | Low |
-| Monitoring / drift | SageMaker Model Monitor, CloudWatch | **ML Observability** model monitors, DMFs, Alerts | Medium (Enterprise) |
+| 4. Tests, CI/CD, XOps | Data, feature, model and fairness tests; pipeline with manual approval; retraining triggers | Run the same tests from GitHub Actions on each push, then train and stop at approval; champion regression check; retrain task | Contract gate, approval gate, `TRAINING_RUNS`. Lab 4 model tests run by hand against the candidate |
+| 5. Deployment, security, privacy | Canary rollout, rollback, autoscaling; STRIDE, data classification, erasure | Shadow run: the candidate scores the same customers, promote only if the top-10% lists overlap by 90%; rollback by default version; classification tags, masking, erasure procedure | Weekly batch scoring, which the Lab 5 plan names as the better design for NorthStar |
+| 6. Monitoring, SLOs, runbooks | Drift checks, alarms, dashboard, two runbooks | PSI results table, alerts, dashboard, the same SLOs and runbooks | PSI query in `sql/92-model-review.sql` |
+| 7. Metrics and value | Metric pyramid, unit cost, executive scorecard | Cost per 1,000 predictions from real warehouse credits, next to the AWS $0.0039; updated scorecard | Nothing yet |
+
+Alerts and email notifications haven't been tested on this trial account.
+
+Trial risks carried over from the earlier draft: a real-time endpoint needs Snowpark Container
+Services, which isn't available on trials beyond notebooks, so Lab 5 uses batch scoring. Drift
+could also use Snowflake's built-in model monitors. Offer generation needs Cortex AI (D4).
 
 ---
 
@@ -299,7 +307,7 @@ snowflake/
   infrastructure/          Terraform (snowflakedb/snowflake): warehouses, DB, schemas,
                            roles, grants, resource monitor — mirrors ../infrastructure
   sql/                     ordered DDL/DML: stages, tables, dynamic tables, tasks, DMFs
-  snowpark/                Python ports of glue-scripts/ (transform, feature_engineer)
+  snowpark/                Python ports of the course repo's glue-scripts/ (transform, feature_engineer)
   notebooks/               training / exploration (Lab 3+)
   scripts/                 verify-labN.sh equivalents using `snow sql`
   docs/                    ADRs and labN-comparison.md
@@ -329,14 +337,16 @@ graded repo. See the decision in §9.
 | D1 | Edition | Standard / **Enterprise** / Business Critical | **Enterprise**: Feature Store, DMFs, masking, lineage all in scope |
 | D2 | Cloud + region | **AWS us-east-2 (Ohio)**: an "extended" Cortex region. Only AI_EMBED/AI_EXTRACT run natively; AI_COMPLETE (Claude) needs cross-region inference. Recommend `CORTEX_ENABLED_CROSS_REGION = 'AWS_US'` (keeps prompts inside the US; relevant to the GDPR/CCPA constraints) | **decided** |
 | D3 | Real trial end date | 30 days vs 120 days | **120 days: started 2026-10-04, ends 2027-02-01** (or when the $400 runs out) |
-| D4 | Add a credit card to unlock Cortex? | Yes (unlocks Lab 3+ AI; credits still apply) / No (AI labs become paper designs) | _open_ |
+| D4 | Add a credit card to unlock Cortex? | Yes (unlocks Lab 3+ AI; credits still apply) / No (AI labs become paper designs) | _open. Confirmed blocking 2026-12-11: AI_COMPLETE, AI_EMBED and Cortex Search all return "not available for trial accounts"_ |
 | D5 | Where the code lives | `snowflake/` in this repo / separate repo / separate branch | **separate repo**, with the course repo as an upstream remote |
 | D6 | IaC tooling | DCM Projects only / Terraform (account level) + DCM (inside the database) / Terraform only. ML objects (Feature Store, Registry) are created in Python either way | _open: probe whether DCM can define the Lab 1 objects (DB, schemas, stages, roles, grants, warehouse, resource monitor). The existing monitor was created by hand and must be adopted by whichever tool wins_ |
 | D8 | When to upgrade off the trial | Before the Lab 2 rebuild (DMFs need it) / later, with DMFs as a documented gap until then | _open: probe whether calling a system DMF directly (unscheduled) works on the trial, e.g. `SELECT SNOWFLAKE.CORE.NULL_COUNT(SELECT customer_id FROM t);`_ |
 | D7 | Transform style | SQL + Dynamic Tables / Snowpark Python port / both, to compare | _proposed: both for Lab 2_ |
-| D9 | Definition of parity | Outcome contract (§0): `data_sha256` match + metric tolerance + same harness / architecture match | _proposed: outcome contract_ |
-| D10 | Metric tolerance for 3A parity | Exact at the same XGBoost version and split / a fixed ± band | _open: set before building, so a mismatch means a bug, not noise_ |
-| D11 | Credit-cap scope | Per session (matches the course) / per customer over a window (stronger business control) | _open_ |
+| D9 | Definition of parity | Outcome contract (§0): `data_sha256` match + metric tolerance + same harness / architecture match | **Outcome contract, with the hash replaced (2026-12-11).** The AWS `data_sha256` can't be a pass/fail test: Spark sums `order_value` as floating point, so 686 customers whose average lands exactly on a rounding tie round up or down depending on summation order (about 160 change by $0.0001 between two orders of the same data). Snowflake sums exact decimals. Parity is now row counts, churn rate, and exact model metrics (D10) |
+| D10 | Metric tolerance for 3A parity | Exact at the same XGBoost version and split / a fixed ± band | **Exact to 4 decimals** at XGBoost 3.4.1 and the same split. **Met 2026-12-11:** Snowflake's features with the unchanged `train.py` on the same OS give the AWS metrics exactly. Trained inside Snowflake the AUC is 0.7806, because XGBoost samples rows differently on Linux; with sampling off both agree to 6 decimals ([results](docs/build-results.md)) |
+| D11 | Credit-cap scope | Per session (matches the course) / per customer over a window (stronger business control) | **Per customer, $50 in any rolling 30 days (2026-12-11).** The 30 days is our assumption; the policy documents give no period |
+| D12 | How raw data enters Snowflake | Build ingestion (stage + scheduled load) / treat it as out of scope | **Out of scope (2026-10-23).** Under A1 the data already lives in Snowflake, so the platform starts at `RAW.TRANSACTIONS_RAW`. For now that table is seeded once from `northstar-raw-sample.csv` (`PUT` to a stage, then `COPY INTO`); no data generator yet. The table stays dirty (all strings, as delivered) so the transform, contract and `data_sha256` parity test get the same input as AWS. The seed is shown as grey step 1 on the Lab 2 diagram. |
+| D13 | Network policy (login IP allow-list) | Allow-list the addresses users log in from / none, relying on MFA for people and key-pair auth for the CLI | **None (2026-12-23).** A policy on Danny's own user locked him out of the first trial account from any other network, and only ACCOUNTADMIN, which was that same user, could remove it. On a one-person account an allow-list does more harm than good. Revisit only with a second admin login or a fixed company network. Likely origin, not confirmed: Snowflake by default won't let a user create or use a programmatic access token (PAT) unless a network policy covers that user. NorthStar's CLI uses key-pair auth, which needs none. If a tool ever needs a PAT, decide then: an authentication policy can drop that requirement for one user |
 
 ---
 
@@ -350,7 +360,7 @@ In order. Each one maps to a piece of Lab 1–2:
 4. **Stages and `COPY INTO`**: how files become tables (this replaces S3 + crawler)
 5. **Time Travel, Fail-safe, zero-copy clone**: replaces versioning and drives the testing strategy
 6. **Dynamic tables vs tasks**: declarative vs scheduled pipelines
-7. **Snowpark DataFrames**: compare with your PySpark in `glue-scripts/`
+7. **Snowpark DataFrames**: compare with your PySpark in the course repo's `glue-scripts/`
 8. **Feature Store entities and feature views**
 
 Sources: Snowflake docs on [trial accounts](https://docs.snowflake.com/en/user-guide/admin-trial-account),

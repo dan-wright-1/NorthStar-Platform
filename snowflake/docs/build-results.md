@@ -1,0 +1,111 @@
+# Core build results
+
+What ran on Snowflake, and what didn't. Account: Enterprise trial, AWS us-east-2. Built
+2026-12-11 with the Snowflake CLI, as a key-pair service user without ACCOUNTADMIN.
+
+## Status
+
+| Part | Script | Result |
+|---|---|---|
+| Warehouses, zones, roles | `01-foundation.sql` | ran, verified |
+| Raw data (163,255 rows) | `02-seed-raw.sql` | ran, every check matches the file |
+| Clean + contract gate | `03-transform-and-gate.sql` | ran, 157,627 rows published, 10 of 10 checks pass |
+| Features and labels | `04-features.sql` | ran, 9,999 customers, 22.0% churn |
+| Feature Store | `05-feature-store.sql` | ran, registered `CUSTOMER_CHURN_FEATURES` V1 |
+| Training + registry | `06-train.sql` | ran, all gates pass, version `V20261211_174431` |
+| Weekly scoring | `07-scoring.sql` | ran end to end with a test promotion, which was then removed |
+| Promotion to production | `08-promote-model.sql` | **waiting for a person to approve.** Scoring refuses to run until then. Runs in Snowsight (rewritten 2026-12-11); first promotion, adding a version, rollback and unknown-version refusal tested on a throwaway model |
+| Agent tools + credit cap | `09-service-tools.sql` | ran, 10 of 10 checks pass |
+| Reports for analysts | `10-reporting.sql` | ran, 15 months, all 157,627 orders |
+| Day-1 account setup | `98-merge-day1-setup.sql`, `docs/day1-activation/` | merged 2026-12-11; spending caps, cost views and retiring the demo copies wait for an ACCOUNTADMIN |
+| Policy search, Cortex Agent | not written | **blocked:** `AI function EMBED_TEXT_768 is not available for trial accounts` (D4) |
+
+Both weekly tasks were run once by hand and succeeded. They are left suspended because the
+sample data never changes.
+
+## Rebuild in a second account (2026-12-23)
+
+A network policy on Danny's login locked him out of the first account. Only ACCOUNTADMIN
+could remove it, and that was the same login (PLAN.md D13). NorthStar was rebuilt from this
+repo in his second account: AWS us-west-2, where Cortex AI runs without cross-region
+inference. That account already held the badge labs' `TB_*` roles, warehouses and
+databases; none of their names clash with NorthStar's, and none were changed.
+
+- **Danny, once, in Snowsight as ACCOUNTADMIN:** `11-resource-monitors.sql`, then
+  `00-cli-user.sql`, with a new key pair for this account.
+- **The CLI, as before, with no errors:** `01` to `07`, `09` and `10`.
+
+Every result matches the first account:
+
+| Result | Value |
+|---|---|
+| Rows | 163,255 raw; 157,627 published; contract checks 10 of 10 |
+| Features | 9,999 customers, 22.0% churn |
+| Model `V20261223_224142` | All gates pass. AUC 0.7806, precision in the top 10% 0.71 (213 of 300), recall 0.3227 |
+| Model review (`92`) | Same tier, leakage and PSI results |
+| Checks `90` | 19 pass, 1 skip (nothing scored until promotion) |
+| Checks `91` | 10 of 10 pass |
+
+Still waiting for a person: promoting the new version with `08`.
+
+## Findings
+
+**1. Parity with AWS is proven, but not by the hash.** The plan's test was an identical
+`data_sha256`. That hash can't be reproduced: Spark adds order values as floating point, so
+686 customers whose average falls exactly on a rounding tie can round either way depending
+on the order rows are added. Snowflake adds exact decimals. Instead:
+
+| Same Snowflake-computed features, same `train.py` | AUC | Precision, top 10% | Best round |
+|---|---|---|---|
+| AWS graded run (trained on Windows) | 0.7831 | 0.74 | 51 |
+| Snowflake features, trained on Windows | 0.7831 | 0.74 | 51 |
+| Trained inside Snowflake (Linux) | 0.7806 | 0.71 | 50 |
+| Trained inside Snowflake, random sampling off | 0.783817 | 0.7067 | 42 |
+| Trained on Windows, random sampling off | 0.783817 | 0.7067 | 42 |
+
+With sampling off, the two machines agree to six decimals on identical data and an identical
+split. So the gap in row 3 comes from XGBoost drawing different random samples on Windows and
+Linux, not from the data or the platform.
+
+**2. The model-approval weak spot is closed.** An alias can't be a gate: setting one needs
+ownership of the model, and the trainer owns what it trains (tested: the trainer could alias
+its own version). Instead, MODEL_APPROVER copies a version into `CHURN_MODEL_PRODUCTION`,
+which it owns. Tested: the trainer is denied when it tries to add a version or drop it. The
+copy needs `READ` on the source model; `USAGE` alone fails.
+
+**3. The split-credit hole is closed, including for simultaneous requests.** Two $40 credits:
+the second is refused (AWS allowed both). Five overlapping $40 requests from separate
+sessions: one succeeded, four became approval tickets. The lock on the customer row is what
+makes this hold; adding up the ledger without it would not be safe.
+
+**4. The contract gate blocks bad data.** A planted row with a negative order value stopped
+the run, and the published table was unchanged.
+
+**5. Denial tests need `USE SECONDARY ROLES NONE`.** Sessions use all of a user's roles by
+default, so an admin testing "as the analyst" keeps admin access and the test proves nothing.
+
+**6. Most of this week's list is customers who already left.** Of the 1,000 listed for
+2026-06-30, 716 have been away more than 180 days, and 977 also appear on a plain
+"away longest" list. On the held-out customers the model still wins (213 of the top 300 left,
+against 198 for the plain rule), but it earns that among people who have not been gone as long.
+Leaving out anyone away over 180 days changes the list: 427 of 1,000 shared with the plain
+rule, and a median of 76 days away instead of 261. **Decided 2026-12-11: they are left off
+the contact list** (`07-scoring.sql`); everyone is still scored. Tested on the candidate: 1,000
+listed, none lapsed. Silver now makes up 612 of the list and Bronze 288, against 261 and 681 before.
+
+**7. The candidate passes the Lab 4 model tests, with two notes.** Of 22 run, 19 passed, 2 were
+skipped and 1 failed, all three because Snowflake stores run details in `TRAINING_RUNS`
+instead of a `model_metadata.json` file. The comparison with an approved model was left out
+because there isn't one yet. The fairness check raised its flag: the list catches 42% of
+Bronze churners and 13% of Gold.
+
+**8. Customer tenure drifts by design.** Its PSI is 4.3, far over the 0.2 limit, because every
+customer is 90 days older and the sample has no new ones. Removing the shift changes only 19
+of 1,000 names. Lifetime value (0.25) is also over the limit, since it only ever grows.
+
+## Limits to state plainly
+
+- The agent trusts the customer ID it is given, as on AWS. A real one must take it from a login.
+- The 30-day window on the credit cap is our assumption. The policy documents don't give one.
+- Data metric functions, the online feature store and agent traces were not attempted.
+- The AWS raw-data expiry (90 days) is not applied: it would delete the sample data.
