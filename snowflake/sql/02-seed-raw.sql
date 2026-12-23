@@ -1,9 +1,9 @@
--- One-time seed of RAW.TRANSACTIONS_RAW from northstar-raw-sample.csv (decision D12).
+-- One-time seed of RAW.TRANSACTIONS_RAW from snowflake/data/northstar-raw-sample.csv (decision D12).
 -- How data reaches Snowflake is out of scope; this stands in for NorthStar's existing
 -- warehouse table until there is a data generator.
 --
 -- Run from the repo root:
---   snow sql -c northstar -f snowflake/sql/02-seed-raw.sql -D "csv_path=$(pwd -W)/northstar-raw-sample.csv"
+--   snow sql -c northstar -f snowflake/sql/02-seed-raw.sql -D "csv_path=$(pwd -W)/snowflake/data/northstar-raw-sample.csv"
 --
 -- Re-runnable: objects use IF NOT EXISTS, and COPY skips a file it has already loaded
 -- into this table (load metadata is kept 64 days), so a second run loads 0 rows.

@@ -252,7 +252,7 @@ $$;
 -- 3. Policy documents, one row per section, ready to be searched.
 ------------------------------------------------------------------------------
 CREATE STAGE IF NOT EXISTS POLICY_FILES COMMENT = 'northstar-policy-docs/*.md';
-PUT 'file://<% repo %>/northstar-policy-docs/*.md' @POLICY_FILES AUTO_COMPRESS = FALSE OVERWRITE = TRUE;
+PUT 'file://<% repo %>/snowflake/data/northstar-policy-docs/*.md' @POLICY_FILES AUTO_COMPRESS = FALSE OVERWRITE = TRUE;
 CREATE OR REPLACE TEMPORARY FILE FORMAT WHOLE_FILE
   TYPE = CSV FIELD_DELIMITER = NONE RECORD_DELIMITER = NONE ESCAPE_UNENCLOSED_FIELD = NONE;
 

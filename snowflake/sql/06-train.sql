@@ -1,7 +1,7 @@
 -- Train the churn model inside Snowflake and register it.
 --   snow sql -c northstar -f snowflake/sql/06-train.sql -D "repo=$(pwd -W)"
 --
--- Uses models/churn/train.py unchanged: the same split, hyperparameters, evaluation and
+-- Uses snowflake/models/churn/train.py unchanged: the same split, hyperparameters, evaluation and
 -- gates as the AWS run, at the same XGBoost version. Only the edges differ: the data comes
 -- from the Feature Store, and the model goes to the Snowflake registry.
 --
@@ -13,7 +13,7 @@ USE WAREHOUSE NORTHSTAR_DS_WH;
 USE SCHEMA NORTHSTAR_DEV.ML;
 
 CREATE STAGE IF NOT EXISTS CODE COMMENT = 'Python source used by procedures in this schema';
-PUT 'file://<% repo %>/models/churn/train.py' @CODE/churn AUTO_COMPRESS = FALSE OVERWRITE = TRUE;
+PUT 'file://<% repo %>/snowflake/models/churn/train.py' @CODE/churn AUTO_COMPRESS = FALSE OVERWRITE = TRUE;
 
 -- One row per training run, pass or fail. A run that misses a gate is still recorded.
 CREATE TABLE IF NOT EXISTS TRAINING_RUNS (

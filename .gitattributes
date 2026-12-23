@@ -1,6 +1,4 @@
-# Shell scripts, Makefiles, and Glue scripts must keep LF line endings, even on
-# Windows checkouts with core.autocrlf=true: bash cannot run a CRLF script.
-*.sh     text eol=lf
-Makefile text eol=lf
+# Python keeps LF line endings, even on Windows checkouts with core.autocrlf=true:
+# 06-train.sql uploads train.py as it is on disk, and the model must train from the same
+# bytes on every machine.
 *.py     text eol=lf
-*.tf     text eol=lf

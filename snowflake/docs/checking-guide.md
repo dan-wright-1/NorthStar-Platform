@@ -5,6 +5,10 @@ what to look at, gives a query, and shows the result I got when I ran it.
 The expected results come from my runs in the badges account (`IFYVIIU-XZB26474`) on 2026-12-23,
 except where a step says otherwise.
 
+All of these queries are also in [`95-checking-guide.sql`](../sql/95-checking-guide.sql), in
+the same order, with the expected results as comments. Open it in the workspace and run one
+step at a time.
+
 ## Before you start
 
 - Sign in to the badges account and open the NorthStar Git workspace (branch `main`).

@@ -25,17 +25,17 @@ each Snowflake piece is checked against what the AWS one achieved.
 ```
 snowflake/
   sql/          numbered scripts, run in order with the Snowflake CLI
-                  00-12  build the platform    90-94  checks and reviews
+                  00-12  build the platform    90-95  checks, reviews and the checking guide
                   98-99  one-time migrations
   probes/       one-off feasibility checks and an account inventory
-  docs/         results, the Day-1 runbook, architecture diagrams, Snowflake icons
+  docs/         results, the checking guide, the Day-1 runbook, architecture diagrams, icons
   scripts/      export_icons.ps1 (exports the icon library from the brand template)
-models/churn/train.py         the churn training script, run unchanged inside Snowflake (06-train.sql)
-northstar-raw-sample.csv      163,255 synthetic transactions, loaded by 02-seed-raw.sql
-northstar-policy-docs/        return, shipping, loyalty and FAQ policies, loaded by 09-service-tools.sql
-northstar-scenario-overview.md, northstar-data-schema.md, NorthStar_Retail_AI_Platform.pptx
-                              the business case and data dictionary
-prompt_templates/             offer-generation prompts, for when Cortex AI is available
+  data/
+    northstar-raw-sample.csv   163,255 synthetic transactions, loaded by 02-seed-raw.sql
+    northstar-policy-docs/     return, shipping, loyalty and FAQ policies, loaded by 09
+  models/churn/train.py        the churn training script, run unchanged inside Snowflake (06)
+  business-case/               the scenario overview, data dictionary and pitch deck
+  prompt_templates/            offer-generation prompts, for when Cortex AI is available
 ```
 
 ## Running it
