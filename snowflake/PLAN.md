@@ -6,7 +6,14 @@ at a time. This snowflake folder is out of scope if we are working on a lab.
 
 The goal is to compare the two stacks honestly, not to replace the graded AWS
 work. This document is the design. What has been built and verified so far is in
-[docs/build-results.md](docs/build-results.md) (core platform, 2026-12-11).
+[docs/build-results.md](docs/build-results.md): the core platform, built 2026-12-11 and rebuilt
+in a second account on 2026-12-23. To check it yourself, follow
+[docs/checking-guide.md](docs/checking-guide.md).
+
+**Accounts.** The platform now runs in `IFYVIIU-XZB26474` (AWS us-west-2), since 2026-12-23.
+The first account, `GDTDAUY-SP96076` (AWS us-east-2), is out of reach until Danny can reach
+the one network its login policy allows (D13). Its objects were left as they were. Dated
+findings below describe the account they were found in.
 
 > **Why this track makes sense for NorthStar:** the case overview says NorthStar *already
 > runs Snowflake* as its warehouse, fed by nightly ETL. The course puts "the Snowflake
@@ -35,7 +42,7 @@ which of them a result depends on.
 | **A1** | **The data already lives in Snowflake.** NorthStar's POS, e-commerce, CRM and loyalty data land in a Snowflake warehouse through nightly ETL. | Case overview, "Data Architecture (Current State)" | The AWS build has to copy that data into S3 first: a second copy, a second pipeline, and two places to govern. If the data were in S3, Snowflake would have the copying problem instead. |
 | **A2** | **The team already knows Snowflake**: SQL, roles, warehouses, the existing ETL. | Implied by A1: someone runs that warehouse today | The learning curve, hiring, and on-call burden move to whichever platform the team doesn't know. |
 | **A3** | **The AI platform is new.** No AWS ML estate (SageMaker pipelines, Glue jobs, IAM conventions) exists to reuse. | Case overview: "the AI infrastructure that does not yet exist" | Existing AWS investment becomes a switching cost Snowflake has to overcome. |
-| **A4** | **This isn't AWS *or* Snowflake.** Snowflake runs on AWS (this account is in us-east-2). The real choice is AWS-native services vs Snowflake-managed services, often with AWS still underneath. | This account | n/a: a framing correction, not a bet |
+| **A4** | **This isn't AWS *or* Snowflake.** Snowflake runs on AWS (both accounts so far: us-east-2, then us-west-2). The real choice is AWS-native services vs Snowflake-managed services, often with AWS still underneath. | This account | n/a: a framing correction, not a bet |
 
 The course states "NorthStar has approved AWS as the cloud provider." Under A4 that
 approval doesn't rule Snowflake out, since Snowflake on AWS is still AWS.
@@ -137,6 +144,10 @@ control comes from keeping warehouses small and setting `AUTO_SUSPEND` short.
 Check each of these in Snowsight and write the answers into §9. Several design choices
 depend on them.
 
+The answers in the table are for the first account. For the current account, checked so far:
+AWS us-west-2, and the edition supports tags, since `01` created the cost-center tag (Enterprise
+or higher). Trial status, end date and AI features haven't been checked there yet.
+
 | Check | How | Why it matters |
 |---|---|---|
 | **Edition** | Snowsight → Admin → Accounts (or the trial welcome email) | **Enterprise or higher is required** for Feature Store, data metric functions (the data-contract equivalent), masking/row-access policies, object lineage, and Time Travel beyond 1 day. If you chose Standard, consider re-signing up as Enterprise *before* you put work in. |
@@ -176,6 +187,12 @@ ALTER ACCOUNT SET RESOURCE_MONITOR = northstar_trial_guard;
 > **Verified 2026-10-04:** attached at `ACCOUNT` level, triggers fire, suspended
 > warehouses can't resume. The monitor reacted **~15 min late**, so keep the 90% suspend
 > buffer. See [probes/01-resource-monitor-results.md](probes/01-resource-monitor-results.md).
+
+> **Current account:** this guard wasn't recreated there. `11-resource-monitors.sql` created
+> `NORTHSTAR_ACCOUNT_RM` (20 credits a month), but it isn't attached to the account. NorthStar caps
+> only the BI warehouse. Whether the badge labs left any other monitor is step 1 of the
+> [checking guide](docs/checking-guide.md). Attaching it covers every warehouse, the badge labs' included, so that's
+> Danny's decision.
 
 **Lesson: what this does *not* protect.** Resource monitors only limit
 **warehouses**. Serverless compute (tasks without a warehouse, dynamic table refresh,
@@ -235,7 +252,7 @@ each row marked *probe* gets one before it gets a design.
 | **Experiment tracking** | SageMaker MLflow App (serverless) | Snowflake experiment tracking if the trial has it; otherwise metrics on registry versions | *probe*; no Tracking-Server cost trap to avoid |
 | **Registry + human gate** | Model Registry, `PendingManualApproval` | Model Registry; `PRODUCTION` alias/tag set only by an approver role | No approval status; privilege split is a *probe* (§0, point 4) |
 | **Evaluation** (bootstrap CI, slices, plots) | Python in `train.py` | Same Python, unchanged | Platform-neutral; it's the parity check |
-| **LLM** | Bedrock, Haiku 4.5 via `us.` inference profile | Cortex, Claude via cross-region inference (D2) | Blocked until D4 |
+| **LLM** | Bedrock, Haiku 4.5 via `us.` inference profile | Cortex, Claude (region notes in D2) | Blocked in the first account (D4); untested in the current one |
 | **Agent loop** | AgentCore Harness | **Cortex Agent** | Managed on both |
 | **Tools** | Gateway (MCP) → one Lambda | Cortex Search over `northstar-policy-docs/` (`query_policy`); SQL over orders (`lookup_order`); stored procedures (`initiate_return`, `apply_loyalty_credit`, `escalate_to_human`) | Custom procedure tools: *probe* |
 | **$50 cap** | Cedar `forbid`, per call; split-credit hole open | Owner's-rights procedure + `CREDIT_LEDGER`, cumulative check in one transaction | **Hole closes** (§0, point 1) |
@@ -255,7 +272,7 @@ because each lab uses the one before it.
 | 6. Monitoring, SLOs, runbooks | Drift checks, alarms, dashboard, two runbooks | PSI results table, alerts, dashboard, the same SLOs and runbooks | PSI query in `sql/92-model-review.sql` |
 | 7. Metrics and value | Metric pyramid, unit cost, executive scorecard | Cost per 1,000 predictions from real warehouse credits, next to the AWS $0.0039; updated scorecard | Nothing yet |
 
-Alerts and email notifications haven't been tested on this trial account.
+Alerts and email notifications haven't been tested in either account.
 
 Trial risks carried over from the earlier draft: a real-time endpoint needs Snowpark Container
 Services, which isn't available on trials beyond notebooks, so Lab 5 uses batch scoring. Drift
@@ -335,9 +352,9 @@ graded repo. See the decision in §9.
 | # | Decision | Options | Status |
 |---|---|---|---|
 | D1 | Edition | Standard / **Enterprise** / Business Critical | **Enterprise**: Feature Store, DMFs, masking, lineage all in scope |
-| D2 | Cloud + region | **AWS us-east-2 (Ohio)**: an "extended" Cortex region. Only AI_EMBED/AI_EXTRACT run natively; AI_COMPLETE (Claude) needs cross-region inference. Recommend `CORTEX_ENABLED_CROSS_REGION = 'AWS_US'` (keeps prompts inside the US; relevant to the GDPR/CCPA constraints) | **decided** |
-| D3 | Real trial end date | 30 days vs 120 days | **120 days: started 2026-10-04, ends 2027-02-01** (or when the $400 runs out) |
-| D4 | Add a credit card to unlock Cortex? | Yes (unlocks Lab 3+ AI; credits still apply) / No (AI labs become paper designs) | _open. Confirmed blocking 2026-12-11: AI_COMPLETE, AI_EMBED and Cortex Search all return "not available for trial accounts"_ |
+| D2 | Cloud + region | **AWS us-east-2 (Ohio)**: an "extended" Cortex region. Only AI_EMBED/AI_EXTRACT run natively; AI_COMPLETE (Claude) needs cross-region inference. Recommend `CORTEX_ENABLED_CROSS_REGION = 'AWS_US'` (keeps prompts inside the US; relevant to the GDPR/CCPA constraints) | **decided** for the first account. The current account is in AWS us-west-2 (Oregon), a main Cortex region, so cross-region inference matters less there |
+| D3 | Real trial end date | 30 days vs 120 days | **First account: 120 days, started 2026-10-04, ends 2027-02-01** (or when the $400 runs out). Current account: not yet checked (Admin → Billing) |
+| D4 | Add a credit card to unlock Cortex? | Yes (unlocks Lab 3+ AI; credits still apply) / No (AI labs become paper designs) | _open. Untested in the current account. Confirmed blocking in the first account, 2026-12-11: AI_COMPLETE, AI_EMBED and Cortex Search all return "not available for trial accounts"_ |
 | D5 | Where the code lives | `snowflake/` in this repo / separate repo / separate branch | **separate repo**, with the course repo as an upstream remote |
 | D6 | IaC tooling | DCM Projects only / Terraform (account level) + DCM (inside the database) / Terraform only. ML objects (Feature Store, Registry) are created in Python either way | _open: probe whether DCM can define the Lab 1 objects (DB, schemas, stages, roles, grants, warehouse, resource monitor). The existing monitor was created by hand and must be adopted by whichever tool wins_ |
 | D8 | When to upgrade off the trial | Before the Lab 2 rebuild (DMFs need it) / later, with DMFs as a documented gap until then | _open: probe whether calling a system DMF directly (unscheduled) works on the trial, e.g. `SELECT SNOWFLAKE.CORE.NULL_COUNT(SELECT customer_id FROM t);`_ |

@@ -1,7 +1,15 @@
 # Core build results
 
-What ran on Snowflake, and what didn't. Account: Enterprise trial, AWS us-east-2. Built
-2026-12-11 with the Snowflake CLI, as a key-pair service user without ACCOUNTADMIN.
+What ran on Snowflake, and what didn't. Built with the Snowflake CLI, as a key-pair service
+user without ACCOUNTADMIN:
+
+- **First build:** 2026-12-11, in `GDTDAUY-SP96076` (Enterprise trial, AWS us-east-2).
+- **Rebuild:** 2026-12-23, in `IFYVIIU-XZB26474` (AWS us-west-2), the current account. See
+  the section below.
+
+The status table describes the current account. The findings come from the first build,
+and the rebuild reproduced every number they rely on.
+To check the build yourself: [checking-guide.md](checking-guide.md).
 
 ## Status
 
@@ -12,16 +20,16 @@ What ran on Snowflake, and what didn't. Account: Enterprise trial, AWS us-east-2
 | Clean + contract gate | `03-transform-and-gate.sql` | ran, 157,627 rows published, 10 of 10 checks pass |
 | Features and labels | `04-features.sql` | ran, 9,999 customers, 22.0% churn |
 | Feature Store | `05-feature-store.sql` | ran, registered `CUSTOMER_CHURN_FEATURES` V1 |
-| Training + registry | `06-train.sql` | ran, all gates pass, version `V20261211_174431` |
-| Weekly scoring | `07-scoring.sql` | ran end to end with a test promotion, which was then removed |
-| Promotion to production | `08-promote-model.sql` | **waiting for a person to approve.** Scoring refuses to run until then. Runs in Snowsight (rewritten 2026-12-11); first promotion, adding a version, rollback and unknown-version refusal tested on a throwaway model |
+| Training + registry | `06-train.sql` | ran, all gates pass, version `V20261223_224142` (first account: `V20261211_174431`) |
+| Weekly scoring | `07-scoring.sql` | built. In the first account it ran end to end with a test promotion, which was then removed. In the current account it waits for promotion |
+| Promotion to production | `08-promote-model.sql` | **waiting for a person to approve** `V20261223_224142`. Scoring refuses to run until then. Runs in Snowsight (rewritten 2026-12-11); first promotion, adding a version, rollback and unknown-version refusal tested on a throwaway model |
 | Agent tools + credit cap | `09-service-tools.sql` | ran, 10 of 10 checks pass |
 | Reports for analysts | `10-reporting.sql` | ran, 15 months, all 157,627 orders |
-| Day-1 account setup | `98-merge-day1-setup.sql`, `docs/day1-activation/` | merged 2026-12-11; spending caps, cost views and retiring the demo copies wait for an ACCOUNTADMIN |
-| Policy search, Cortex Agent | not written | **blocked:** `AI function EMBED_TEXT_768 is not available for trial accounts` (D4) |
+| Day-1 account setup | `98-merge-day1-setup.sql`, `docs/day1-activation/` | first account: merged 2026-12-11. Current account: built directly in its merged form, with caps from `11` (the account-wide one isn't attached). `98` and `99` were first-account only |
+| Policy search, Cortex Agent | not written | **blocked in the first account:** `AI function EMBED_TEXT_768 is not available for trial accounts` (D4). Untested in the current account |
 
-Both weekly tasks were run once by hand and succeeded. They are left suspended because the
-sample data never changes.
+In the first account, both weekly tasks were run once by hand and succeeded. In both accounts they
+are left suspended, because the sample data never changes.
 
 ## Rebuild in a second account (2026-12-23)
 

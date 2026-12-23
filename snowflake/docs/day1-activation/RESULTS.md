@@ -1,7 +1,7 @@
 # RESULTS: NorthStar Day-1 account setup
 
 `ran ✓` means I ran it and saw it succeed. Run with the Snowflake CLI as a service user that holds
-SYSADMIN and USERADMIN but **not** ACCOUNTADMIN, on an Enterprise trial (AWS us-east-2).
+SYSADMIN and USERADMIN but **not** ACCOUNTADMIN, on an Enterprise trial (AWS us-east-2), the first account, `GDTDAUY-SP96076`.
 
 ## History
 

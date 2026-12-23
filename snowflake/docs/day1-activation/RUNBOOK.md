@@ -1,5 +1,9 @@
 # Runbook: NorthStar Day-1 account setup
 
+*As run in the first account (`GDTDAUY-SP96076`), 2026-12-10 to 2026-12-11. The current account
+has the same setup, but not the 80-credit trial cap mentioned below
+([build-results.md](../build-results.md)).*
+
 ## Customer situation
 
 NorthStar is a fictional retailer with four kinds of work sharing one Snowflake account.

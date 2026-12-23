@@ -10,8 +10,10 @@
 -- Monitors cap warehouses only. Serverless features (tasks without a warehouse, Snowpipe,
 -- Cortex) and storage are not covered: a budget is (12-budget.sql).
 --
--- The account already has NORTHSTAR_TRIAL_GUARD (80 credits for the whole trial,
--- probes/01-resource-monitor.sql). An account has only one account-level monitor.
+-- An account has only one account-level monitor. The first account already had one,
+-- NORTHSTAR_TRIAL_GUARD (80 credits for the whole trial, probes/01-resource-monitor.sql). In the
+-- current account (IFYVIIU-XZB26474), NORTHSTAR_ACCOUNT_RM isn't attached: it waits on the
+-- ALTER ACCOUNT line below.
 --
 -- A monitor does nothing until it is assigned. The warehouse monitor is
 -- assigned below. The account monitor needs the ALTER ACCOUNT line,

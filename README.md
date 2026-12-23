@@ -13,6 +13,8 @@ each Snowflake piece is checked against what the AWS one achieved.
 
 - [snowflake/docs/build-results.md](snowflake/docs/build-results.md): what has been built,
   what was verified, and what is still open.
+- [snowflake/docs/checking-guide.md](snowflake/docs/checking-guide.md): a walkthrough for
+  checking the build yourself in Snowsight, with the expected result at each step.
 - [snowflake/PLAN.md](snowflake/PLAN.md): the design, the AWS-to-Snowflake mapping, the
   decision log and the Labs 4-7 roadmap.
 - [snowflake/docs/day1-activation/RUNBOOK.md](snowflake/docs/day1-activation/RUNBOOK.md):
