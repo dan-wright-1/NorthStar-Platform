@@ -42,6 +42,13 @@ CREATE RESOURCE MONITOR IF NOT EXISTS NORTHSTAR_BI_RM
            ON 100 PERCENT DO SUSPEND;
 
 -- Attach the BI monitor to the BI warehouse only. This is a NORTHSTAR object.
+-- In a new account the warehouse doesn't exist yet (01-foundation.sql makes it), so create
+-- it here first, with the same settings and owned by SYSADMIN, as 01 would. 01 then finds
+-- it and leaves it as it is.
+USE ROLE SYSADMIN;
+CREATE WAREHOUSE IF NOT EXISTS NORTHSTAR_BI_WH
+  WAREHOUSE_SIZE = XSMALL AUTO_SUSPEND = 60 AUTO_RESUME = TRUE INITIALLY_SUSPENDED = TRUE;
+USE ROLE ACCOUNTADMIN;
 ALTER WAREHOUSE NORTHSTAR_BI_WH SET RESOURCE_MONITOR = NORTHSTAR_BI_RM;
 
 -- ============================================================================

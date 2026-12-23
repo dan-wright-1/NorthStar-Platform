@@ -14,7 +14,9 @@
 -- Running it again with an older version that is already in production makes that version
 -- the default again: that is the rollback.
 
-SET version = 'V20261211_174431';
+-- The version to promote. V20261223_224142 is the one trained in the second account
+-- (the first account's was V20261211_174431).
+SET version = 'V20261223_224142';
 
 USE SECONDARY ROLES NONE;
 

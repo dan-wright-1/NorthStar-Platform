@@ -33,8 +33,8 @@ the AWS platform looks like, so this diagram follows its layout and its step num
 - Steps 11-13 (Glue workers in the VPC, private egress, NAT) have no equivalent and are
   listed in the "Not needed on Snowflake" box.
 - The reference's columns map to: S3 prefixes -> schemas in `NORTHSTAR_DEV`; Glue -> SQL
-  objects (task, gate procedure, feature view); VPC -> warehouses, resource monitor and an
-  optional network policy; SageMaker Feature Store -> Snowflake Feature Store; the IAM and
+  objects (task, gate procedure, feature view); VPC -> warehouses and resource monitor (no
+  network policy, PLAN.md D13); SageMaker Feature Store -> Snowflake Feature Store; the IAM and
   CloudWatch strip -> roles with grants and Snowflake monitoring.
 - The reference's orange network-path note has a counterpart ("Where the control lives").
 - The data already lives in Snowflake (assumption A1 in `../PLAN.md`), so getting it there is

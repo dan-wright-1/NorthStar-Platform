@@ -49,3 +49,7 @@ Each script's header says which role runs it and anything it needs, such as
 `-D "repo=..."` for scripts that upload files. Scripts marked ACCOUNTADMIN (monitors,
 budget, cost views) are meant for a Snowsight worksheet. Connection settings and keys
 stay in `~/.snowflake`, never in this repo.
+
+To build in a new account: as ACCOUNTADMIN in Snowsight, run `00-cli-user.sql`, then
+`11-resource-monitors.sql`. That creates the CLI's service user and puts the spending caps
+in place before any data is loaded. Then run `01` through `10` with the CLI, in order.

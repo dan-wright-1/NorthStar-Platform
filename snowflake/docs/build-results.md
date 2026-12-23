@@ -23,6 +23,31 @@ What ran on Snowflake, and what didn't. Account: Enterprise trial, AWS us-east-2
 Both weekly tasks were run once by hand and succeeded. They are left suspended because the
 sample data never changes.
 
+## Rebuild in a second account (2026-12-23)
+
+A network policy on Danny's login locked him out of the first account. Only ACCOUNTADMIN
+could remove it, and that was the same login (PLAN.md D13). NorthStar was rebuilt from this
+repo in his second account: AWS us-west-2, where Cortex AI runs without cross-region
+inference. That account already held the badge labs' `TB_*` roles, warehouses and
+databases; none of their names clash with NorthStar's, and none were changed.
+
+- **Danny, once, in Snowsight as ACCOUNTADMIN:** `11-resource-monitors.sql`, then
+  `00-cli-user.sql`, with a new key pair for this account.
+- **The CLI, as before, with no errors:** `01` to `07`, `09` and `10`.
+
+Every result matches the first account:
+
+| Result | Value |
+|---|---|
+| Rows | 163,255 raw; 157,627 published; contract checks 10 of 10 |
+| Features | 9,999 customers, 22.0% churn |
+| Model `V20261223_224142` | All gates pass. AUC 0.7806, precision in the top 10% 0.71 (213 of 300), recall 0.3227 |
+| Model review (`92`) | Same tier, leakage and PSI results |
+| Checks `90` | 19 pass, 1 skip (nothing scored until promotion) |
+| Checks `91` | 10 of 10 pass |
+
+Still waiting for a person: promoting the new version with `08`.
+
 ## Findings
 
 **1. Parity with AWS is proven, but not by the hash.** The plan's test was an identical
