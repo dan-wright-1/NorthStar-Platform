@@ -208,9 +208,9 @@ SELECT * FROM NORTHSTAR_DEV.REPORTING.MONTHLY_REVENUE ORDER BY revenue_month;
 --      it with Run All. Expect the last result to list one version in
 --      CHURN_MODEL_PRODUCTION. To undo it, see the rollback notes at the top of 08.
 --   2. Remove the -- at the start of the lines below and run them.
--- Expect 1,000 customers on the list (the top 10%), none gone more than 180 days. These
--- numbers come from the first account: with the same model metrics, 9,999 were scored,
--- 716 were marked lapsed and 1,000 were listed. They aren't confirmed in this account yet.
+-- Expect 1,000 customers on the list (the top 10%), none gone more than 180 days: 9,999
+-- scored, 716 marked lapsed and left off, 1,000 listed. Confirmed in this account on
+-- 2026-12-23, the same as the first account.
 -- Afterwards, rerun the contact-list check in 90-verify.sql: it should change from SKIP to PASS.
 ------------------------------------------------------------------------------
 -- Score the June snapshot.

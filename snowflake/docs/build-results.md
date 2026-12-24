@@ -21,8 +21,8 @@ To check the build yourself: [95-checking-guide.sql](../sql/95-checking-guide.sq
 | Features and labels | `04-features.sql` | ran, 9,999 customers, 22.0% churn |
 | Feature Store | `05-feature-store.sql` | ran, registered `CUSTOMER_CHURN_FEATURES` V1 |
 | Training + registry | `06-train.sql` | ran, all gates pass, version `V20261223_224142` (first account: `V20261211_174431`) |
-| Weekly scoring | `07-scoring.sql` | built. In the first account it ran end to end with a test promotion, which was then removed. In the current account it waits for promotion |
-| Promotion to production | `08-promote-model.sql` | **waiting for a person to approve** `V20261223_224142`. Scoring refuses to run until then. Runs in Snowsight (rewritten 2026-12-11); first promotion, adding a version, rollback and unknown-version refusal tested on a throwaway model |
+| Weekly scoring | `07-scoring.sql` | ran 2026-12-23 after promotion: 9,999 scored as of 2026-06-30, 1,000 on the contact list, none lapsed (716 lapsed left off). In the first account it ran end to end with a test promotion, which was then removed |
+| Promotion to production | `08-promote-model.sql` | Danny promoted `V20261223_224142` on 2026-12-23; it is the production default. Before that, scoring refused to run with `NO_MODEL`, as designed. Runs in Snowsight (rewritten 2026-12-11); first promotion, adding a version, rollback and unknown-version refusal tested on a throwaway model |
 | Agent tools + credit cap | `09-service-tools.sql` | ran, 10 of 10 checks pass |
 | Reports for analysts | `10-reporting.sql` | ran, 15 months, all 157,627 orders |
 | Day-1 account setup | `98-merge-day1-setup.sql`, `docs/day1-activation/` | first account: merged 2026-12-11. Current account: built directly in its merged form, with caps from `11` (the account-wide one isn't attached). `98` and `99` were first-account only |
@@ -51,10 +51,12 @@ Every result matches the first account:
 | Features | 9,999 customers, 22.0% churn |
 | Model `V20261223_224142` | All gates pass. AUC 0.7806, precision in the top 10% 0.71 (213 of 300), recall 0.3227 |
 | Model review (`92`) | Same tier, leakage and PSI results |
-| Checks `90` | 19 pass, 1 skip (nothing scored until promotion) |
+| Checks `90` | 19 pass, 1 skip before promotion; after it, the marketing and contact-list checks rerun: both pass |
+| Weekly list | 1,000 customers, ranks 1 to 1,000, none lapsed. Silver 612, Bronze 288, Platinum 58, Gold 42 |
 | Checks `91` | 10 of 10 pass |
 
-Still waiting for a person: promoting the new version with `08`.
+Danny promoted `V20261223_224142` with `08` on 2026-12-23, and scoring then ran. The list matches
+the first account: 1,000 listed, 716 lapsed customers left off.
 
 ## Findings
 
