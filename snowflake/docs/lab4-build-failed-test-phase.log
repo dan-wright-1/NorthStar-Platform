@@ -1,0 +1,579 @@
+test-train-evaluate	Set up job	﻿2026-12-24T04:42:50.2962187Z Current runner version: '2.338.2'
+test-train-evaluate	Set up job	2026-12-24T04:42:50.2987749Z ##[group]Runner Image Provisioner
+test-train-evaluate	Set up job	2026-12-24T04:42:50.2988486Z Hosted Compute Agent
+test-train-evaluate	Set up job	2026-12-24T04:42:50.2989092Z Version: 20261207.648
+test-train-evaluate	Set up job	2026-12-24T04:42:50.2989697Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+test-train-evaluate	Set up job	2026-12-24T04:42:50.2990345Z Build Date: 2026-12-07T12:11:09Z
+test-train-evaluate	Set up job	2026-12-24T04:42:50.2991039Z Worker ID: {72288807-c006-4969-bfcb-35cde8f0b326}
+test-train-evaluate	Set up job	2026-12-24T04:42:50.2991641Z Region: eastus2
+test-train-evaluate	Set up job	2026-12-24T04:42:50.2992204Z Cloud: Azure
+test-train-evaluate	Set up job	2026-12-24T04:42:50.2992658Z ##[endgroup]
+test-train-evaluate	Set up job	2026-12-24T04:42:50.2994019Z ##[group]Operating System
+test-train-evaluate	Set up job	2026-12-24T04:42:50.2995081Z Ubuntu
+test-train-evaluate	Set up job	2026-12-24T04:42:50.2995526Z 26.04.1
+test-train-evaluate	Set up job	2026-12-24T04:42:50.2995990Z LTS
+test-train-evaluate	Set up job	2026-12-24T04:42:50.2996466Z ##[endgroup]
+test-train-evaluate	Set up job	2026-12-24T04:42:50.2996978Z ##[group]Runner Image
+test-train-evaluate	Set up job	2026-12-24T04:42:50.2997807Z Image: ubuntu-26.04
+test-train-evaluate	Set up job	2026-12-24T04:42:50.2998316Z Version: 20261214.36.1
+test-train-evaluate	Set up job	2026-12-24T04:42:50.2999269Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+test-train-evaluate	Set up job	2026-12-24T04:42:50.3000846Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+test-train-evaluate	Set up job	2026-12-24T04:42:50.3001818Z ##[endgroup]
+test-train-evaluate	Set up job	2026-12-24T04:42:50.3002824Z ##[group]GITHUB_TOKEN Permissions
+test-train-evaluate	Set up job	2026-12-24T04:42:50.3005011Z Contents: read
+test-train-evaluate	Set up job	2026-12-24T04:42:50.3005563Z Metadata: read
+test-train-evaluate	Set up job	2026-12-24T04:42:50.3006115Z ##[endgroup]
+test-train-evaluate	Set up job	2026-12-24T04:42:50.3009163Z Secret source: Actions
+test-train-evaluate	Set up job	2026-12-24T04:42:50.3009966Z Cache mode: write
+test-train-evaluate	Set up job	2026-12-24T04:42:50.3011059Z Prepare workflow directory
+test-train-evaluate	Set up job	2026-12-24T04:42:50.3375482Z Prepare all required actions
+test-train-evaluate	Set up job	2026-12-24T04:42:50.3420326Z Getting action download info
+test-train-evaluate	Set up job	2026-12-24T04:42:50.6144486Z Download action repository 'actions/checkout@v5' (SHA:fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09)
+test-train-evaluate	Set up job	2026-12-24T04:42:50.7510054Z Download action repository 'snowflakedb/snowflake-actions@v3' (SHA:39282d1b227a23e62b8bf4884d424eee3f64b123)
+test-train-evaluate	Set up job	2026-12-24T04:42:50.8741889Z Download action repository 'actions/setup-python@v6' (SHA:ece7cb06caefa5fff74198d8649806c4678c61a1)
+test-train-evaluate	Set up job	2026-12-24T04:42:51.0181572Z Getting action download info
+test-train-evaluate	Set up job	2026-12-24T04:42:51.1822496Z Download action repository 'astral-sh/setup-uv@681c641aba71e4a1c380be3ab5e12ad51f415867' (SHA:681c641aba71e4a1c380be3ab5e12ad51f415867)
+test-train-evaluate	Set up job	2026-12-24T04:42:51.4208084Z Complete job name: test-train-evaluate
+test-train-evaluate	Run actions/checkout@v5	﻿2026-12-24T04:42:51.4888014Z ##[group]Run actions/checkout@v5
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:42:51.4888885Z with:
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:42:51.4889420Z   persist-credentials: false
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:42:51.4890221Z   repository: dan-wright-1/NorthStar-Platform
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:42:51.4895211Z   token: ***
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:42:51.4895727Z   ssh-strict: true
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:42:51.4896264Z   ssh-user: git
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:42:51.4896770Z   clean: true
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:42:51.4897513Z   sparse-checkout-cone-mode: true
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:42:51.4898164Z   fetch-depth: 1
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:42:51.4898681Z   fetch-tags: false
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:42:51.4899215Z   show-progress: true
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:42:51.4899754Z   lfs: false
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:42:51.4900254Z   submodules: false
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:42:51.4900832Z   set-safe-directory: true
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:42:51.4901446Z   allow-unsafe-pr-checkout: false
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:42:51.4902328Z env:
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:42:51.4902848Z   SNOWFLAKE_ACCOUNT: IFYVIIU-XZB26474
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:42:51.4903507Z   SNOWFLAKE_USER: NORTHSTAR_CI
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:42:51.4904093Z ##[endgroup]
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:42:51.5706736Z Syncing repository: dan-wright-1/NorthStar-Platform
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:42:51.5709574Z ##[group]Getting Git version info
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:42:51.5710988Z Working directory is '/home/runner/work/NorthStar-Platform/NorthStar-Platform'
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:42:51.5713073Z [command]/usr/bin/git version
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:42:51.5716087Z git version 2.56.1
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:42:51.5727464Z ##[endgroup]
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:42:51.5733051Z Temporarily overriding HOME='/home/runner/work/_temp/317618a4-6d9d-4ba3-802b-811d66c6022c' before making global git config changes
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:42:51.5735467Z Adding repository directory to the temporary git global config as a safe directory
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:42:51.5737925Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/NorthStar-Platform/NorthStar-Platform
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:42:51.5795303Z Deleting the contents of '/home/runner/work/NorthStar-Platform/NorthStar-Platform'
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:42:51.5797600Z ##[group]Initializing the repository
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:42:51.5800516Z [command]/usr/bin/git init /home/runner/work/NorthStar-Platform/NorthStar-Platform
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:42:51.5888615Z hint: Using 'master' as the name for the initial branch. This default branch name
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:42:51.5890941Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:42:51.5892904Z hint: to use in all of your new repositories, which will suppress this warning,
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:42:51.5894461Z hint: call:
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:42:51.5895525Z hint:
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:42:51.5896541Z hint: 	git config --global init.defaultBranch <name>
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:42:51.5898032Z hint:
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:42:51.5899266Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:42:51.5901152Z hint: 'development'. The just-created branch can be renamed via this command:
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:42:51.5902682Z hint:
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:42:51.5903672Z hint: 	git branch -m <name>
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:42:51.5904621Z hint:
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:42:51.5905989Z hint: Disable this message with "git config set advice.defaultBranchName false"
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:42:51.5907535Z Initialized empty Git repository in /home/runner/work/NorthStar-Platform/NorthStar-Platform/.git/
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:42:51.5909698Z [command]/usr/bin/git remote add origin https://github.com/dan-wright-1/NorthStar-Platform
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:42:51.6089637Z ##[endgroup]
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:42:51.6091058Z ##[group]Disabling automatic garbage collection
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:42:51.6093307Z [command]/usr/bin/git config --local gc.auto 0
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:42:51.6129247Z ##[endgroup]
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:42:51.6130507Z ##[group]Setting up auth
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:42:51.6134665Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:42:51.6172375Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:42:51.6522359Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:42:51.6551247Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:42:51.6765244Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:42:51.6794393Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:42:51.7007674Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:42:51.7049658Z ##[endgroup]
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:42:51.7051096Z ##[group]Fetching the repository
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:42:51.7056701Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +3add5fcc779bdd1123183e1637de8edfef676b9e:refs/remotes/origin/main
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:42:52.1141812Z From https://github.com/dan-wright-1/NorthStar-Platform
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:42:52.1148435Z  * [new ref]         3add5fcc779bdd1123183e1637de8edfef676b9e -> origin/main
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:42:52.1151732Z ##[endgroup]
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:42:52.1153050Z ##[group]Determining the checkout info
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:42:52.1154500Z ##[endgroup]
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:42:52.1155705Z [command]/usr/bin/git sparse-checkout disable
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:42:52.1211642Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:42:52.1238655Z ##[group]Checking out the ref
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:42:52.1240734Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:42:52.1869217Z Switched to a new branch 'main'
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:42:52.1871026Z branch 'main' set up to track 'origin/main'.
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:42:52.1879024Z ##[endgroup]
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:42:52.1918903Z [command]/usr/bin/git log -1 --format=%H
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:42:52.1939051Z 3add5fcc779bdd1123183e1637de8edfef676b9e
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:42:52.1946897Z ##[group]Removing auth
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:42:52.1950034Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:42:52.1975296Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:42:52.2186254Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:42:52.2204401Z http.https://github.com/.extraheader
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:42:52.2210931Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:42:52.2236752Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:42:52.2441477Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:42:52.2468365Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:42:52.2683167Z ##[endgroup]
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	﻿2026-12-24T04:42:52.3293634Z ##[group]Run snowflakedb/snowflake-actions@v3
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:52.3294709Z with:
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:52.3295402Z   use-oidc: true
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:52.3296152Z   cli-version: 3.31.0
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:52.3296936Z   snowflake-cli: true
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:52.3297896Z   cortex-code: false
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:52.3298739Z   default-config-file-path: ./config.toml
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:52.3299717Z   cortex-channel: stable
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:52.3300565Z   cortex-version: latest
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:52.3301395Z   connection-name: default
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:52.3302304Z   oidc-token-name: SNOWFLAKE_TOKEN
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:52.3303182Z env:
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:52.3303917Z   SNOWFLAKE_ACCOUNT: IFYVIIU-XZB26474
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:52.3304872Z   SNOWFLAKE_USER: NORTHSTAR_CI
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:52.3305719Z ##[endgroup]
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:52.3377228Z ##[start-action display=Set up action environment;id=__snowflakedb_snowflake-actions.__run]
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:52.3503592Z ##[group]Run bash $GITHUB_ACTION_PATH/scripts/setup-environment.sh
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:52.3504739Z ^[[36;1mbash $GITHUB_ACTION_PATH/scripts/setup-environment.sh^[[0m
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:52.3541741Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:52.3542469Z env:
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:52.3542965Z   SNOWFLAKE_ACCOUNT: IFYVIIU-XZB26474
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:52.3543587Z   SNOWFLAKE_USER: NORTHSTAR_CI
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:52.3544148Z ##[endgroup]
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:52.3709340Z ##[end-action id=__snowflakedb_snowflake-actions.__run;outcome=success;conclusion=success;duration_ms=33]
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:52.3720009Z ##[start-action display=Plan Snowflake CLI install;id=__snowflakedb_snowflake-actions.snow-plan]
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:52.3776008Z ##[group]Run bash $GITHUB_ACTION_PATH/scripts/plan-snowflake-cli-install.sh
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:52.3777694Z ^[[36;1mbash $GITHUB_ACTION_PATH/scripts/plan-snowflake-cli-install.sh^[[0m
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:52.3815576Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:52.3816282Z env:
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:52.3816767Z   SNOWFLAKE_ACCOUNT: IFYVIIU-XZB26474
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:52.3817558Z   SNOWFLAKE_USER: NORTHSTAR_CI
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:52.3818109Z   SF_GITHUB_ACTION: true
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:52.3818663Z   SF_CICD_INTEGRATION_VERSION: v3.5.3
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:52.3819256Z   CLI_VERSION: 3.31.0
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:52.3819748Z   CUSTOM_GITHUB_REF: 
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:52.3820233Z   CLI_ARTIFACT: 
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:52.3820695Z ##[endgroup]
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:52.3939591Z ##[end-action id=__snowflakedb_snowflake-actions.snow-plan;outcome=success;conclusion=success;duration_ms=21]
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:52.3945811Z ##[start-action display=Run astral-sh/setup-uv@681c641aba71e4a1c380be3ab5e12ad51f415867;id=__snowflakedb_snowflake-actions.__astral-sh_setup-uv]
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:52.4062121Z ##[group]Run astral-sh/setup-uv@681c641aba71e4a1c380be3ab5e12ad51f415867
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:52.4062910Z with:
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:52.4063355Z   version: 0.13.5
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:52.4063864Z   activate-environment: false
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:52.4064668Z   working-directory: /home/runner/work/NorthStar-Platform/NorthStar-Platform
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:52.4069828Z   github-token: ***
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:52.4070327Z   enable-cache: auto
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:52.4071443Z   cache-dependency-glob: **/*requirements*.txt
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	**/*requirements*.in
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	**/*constraints*.txt
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	**/*constraints*.in
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	**/pyproject.toml
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	**/uv.lock
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	**/*.py.lock
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:52.4072682Z   restore-cache: true
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:52.4073185Z   save-cache: true
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:52.4073666Z   prune-cache: true
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:52.4074153Z   cache-python: false
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:52.4074706Z   ignore-nothing-to-cache: false
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:52.4075325Z   ignore-empty-workdir: false
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:52.4075918Z   add-problem-matchers: true
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:52.4076501Z   resolution-strategy: highest
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:52.4077197Z env:
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:52.4077692Z   SNOWFLAKE_ACCOUNT: IFYVIIU-XZB26474
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:52.4078313Z   SNOWFLAKE_USER: NORTHSTAR_CI
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:52.4078873Z   SF_GITHUB_ACTION: true
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:52.4079432Z   SF_CICD_INTEGRATION_VERSION: v3.5.3
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:52.4080170Z ##[endgroup]
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:52.5054756Z (node:2199) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:52.5056480Z (Use `node --trace-deprecation ...` to show where the warning was created)
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:52.5173030Z manifest-file not provided, reading from local file.
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:52.5215538Z manifest-file does not contain version 0.13.5, arch x86_64, platform unknown-linux-gnu. Falling back to GitHub releases.
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:52.5223784Z Downloading uv from "https://github.com/astral-sh/uv/releases/download/0.13.5/uv-x86_64-unknown-linux-gnu.tar.gz" ...
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:52.7799762Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/33b2f9db-0a11-4f0e-bd24-9088813c3ffe -f /home/runner/work/_temp/cee89de3-f711-4676-97b5-d9e81342bbe4
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:53.1366821Z Added /home/runner/.local/bin to the path
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:53.1369686Z Added /opt/hostedtoolcache/uv/0.13.5/x86_64 to the path
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:53.1370845Z Set UV_PYTHON_INSTALL_DIR to /home/runner/work/_temp/uv-python-dir
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:53.1371343Z Added /home/runner/work/_temp/uv-python-dir to the path
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:53.1387873Z Set UV_CACHE_DIR to /home/runner/work/_temp/setup-uv-cache
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:53.1388213Z Successfully installed uv version 0.13.5
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:53.1390164Z Searching files using cache dependency glob: /home/runner/work/NorthStar-Platform/NorthStar-Platform/**/*requirements*.txt,/home/runner/work/NorthStar-Platform/NorthStar-Platform/**/*requirements*.in,/home/runner/work/NorthStar-Platform/NorthStar-Platform/**/*constraints*.txt,/home/runner/work/NorthStar-Platform/NorthStar-Platform/**/*constraints*.in,/home/runner/work/NorthStar-Platform/NorthStar-Platform/**/pyproject.toml,/home/runner/work/NorthStar-Platform/NorthStar-Platform/**/uv.lock,/home/runner/work/NorthStar-Platform/NorthStar-Platform/**/*.py.lock
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:53.1693999Z /home/runner/work/NorthStar-Platform/NorthStar-Platform/snowflake/tests/requirements.txt
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:53.1709054Z Found 1 files to hash.
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:53.2209768Z Trying to restore uv cache from GitHub Actions cache with key: setup-uv-2-x86_64-unknown-linux-gnu-ubuntu-26.04-3.14.4-pruned-a1fe10ffc8d0bdd3aed52a36605645ff5e8368b5e18b8c86d657de5aecdbf29a
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:53.2882237Z Cache hit for: setup-uv-2-x86_64-unknown-linux-gnu-ubuntu-26.04-3.14.4-pruned-a1fe10ffc8d0bdd3aed52a36605645ff5e8368b5e18b8c86d657de5aecdbf29a
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:53.2946355Z (node:2199) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:53.3881403Z Received 5629481 of 5629481 (100.0%), 74.6 MBs/sec
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:53.3881897Z Cache Size: ~5 MB (5629481 B)
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:53.3974036Z [command]/usr/bin/tar -xf /home/runner/work/_temp/3e3a47e5-46a2-4c62-82c5-7db7acc58a9d/cache.tzst -P -C /home/runner/work/NorthStar-Platform/NorthStar-Platform --use-compress-program unzstd
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:53.4191353Z Cache restored successfully
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:53.4196718Z uv cache restored from GitHub Actions cache with key: setup-uv-2-x86_64-unknown-linux-gnu-ubuntu-26.04-3.14.4-pruned-a1fe10ffc8d0bdd3aed52a36605645ff5e8368b5e18b8c86d657de5aecdbf29a
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:53.4821375Z ##[end-action id=__snowflakedb_snowflake-actions.__astral-sh_setup-uv;outcome=success;conclusion=success;duration_ms=1087]
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:53.4825949Z ##[start-action display=Install Snowflake CLI;id=__snowflakedb_snowflake-actions.__run_2]
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:53.4845695Z ##[group]Run bash $GITHUB_ACTION_PATH/scripts/install-snowflake-cli.sh
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:53.4846056Z ^[[36;1mbash $GITHUB_ACTION_PATH/scripts/install-snowflake-cli.sh^[[0m
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:53.4881280Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:53.4881526Z env:
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:53.4881698Z   SNOWFLAKE_ACCOUNT: IFYVIIU-XZB26474
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:53.4881906Z   SNOWFLAKE_USER: NORTHSTAR_CI
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:53.4882246Z   SF_GITHUB_ACTION: true
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:53.4882436Z   SF_CICD_INTEGRATION_VERSION: v3.5.3
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:53.4882680Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:53.4882949Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:53.4883159Z   CLI_VERSION: 3.31.0
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:53.4883326Z   CUSTOM_GITHUB_REF: 
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:53.4883485Z   CLI_ARTIFACT: 
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:53.4883645Z ##[endgroup]
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:53.4978869Z Installing Snowflake CLI 3.31.0
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:53.5833848Z Downloading cpython-3.11.17-linux-x86_64-gnu (download) (29.1MiB)
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:53.9691536Z  Downloaded cpython-3.11.17-linux-x86_64-gnu (download)
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:54.3056944Z Resolved 70 packages in 254ms
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:54.3448217Z Downloading snowflake-snowpark-python (1.8MiB)
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:54.3451602Z Downloading botocore (16.9MiB)
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:54.3455354Z Downloading cryptography (4.7MiB)
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:54.3461831Z Downloading pygments (1.2MiB)
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:54.3466280Z Downloading pydantic-core (2.0MiB)
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:54.3475190Z Downloading pip (1.7MiB)
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:54.3475904Z Downloading snowflake-cli (1.1MiB)
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:54.3476337Z Downloading snowflake-core (1.5MiB)
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:54.3502251Z Downloading snowflake-connector-python (2.8MiB)
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:54.5018356Z  Downloaded snowflake-cli
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:54.5155260Z  Downloaded pydantic-core
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:54.5177505Z  Downloaded snowflake-snowpark-python
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:54.5187240Z  Downloaded pip
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:54.5286333Z  Downloaded pygments
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:54.5322142Z  Downloaded snowflake-core
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:54.5359143Z  Downloaded snowflake-connector-python
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:54.5452578Z  Downloaded cryptography
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:54.6046277Z  Downloaded botocore
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:54.6168179Z Prepared 70 packages in 309ms
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:54.7551426Z Installed 70 packages in 138ms
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:54.7551956Z  + annotated-types==0.8.0
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:54.7554911Z  + asn1crypto==1.5.1
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:54.7555157Z  + backports-tarfile==1.2.0
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:54.7555387Z  + boto3==1.45.8
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:54.7555597Z  + botocore==1.45.8
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:54.7576945Z  + certifi==2026.11.20
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:54.7577413Z  + cffi==2.1.1
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:54.7577735Z  + charset-normalizer==3.5.3
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:54.7578151Z  + click==8.1.8
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:54.7578459Z  + cloudpickle==3.1.1
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:54.7578676Z  + configobj==5.0.9
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:54.7579119Z  + cryptography==51.0.1
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:54.7579370Z  + filelock==3.32.7
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:54.7579580Z  + gitdb==4.0.12
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:54.7579789Z  + gitpython==3.2.0
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:54.7579983Z  + id==1.5.0
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:54.7580161Z  + idna==3.22
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:54.7580382Z  + importlib-metadata==10.2.0
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:54.7580621Z  + jaraco-classes==3.4.0
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:54.7580863Z  + jaraco-context==6.1.2
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:54.7581083Z  + jaraco-functools==4.6.0
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:54.7581329Z  + jeepney==0.9.0
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:54.7581567Z  + jinja2==3.1.6
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:54.7581746Z  + jmespath==1.1.0
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:54.7581905Z  + keyring==25.7.0
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:54.7582109Z  + lazy-importer==0.1.0
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:54.7582329Z  + markdown-it-py==4.4.0
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:54.7582609Z  + markupsafe==3.0.4
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:54.7582744Z  + mdurl==0.1.2
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:54.7582940Z  + more-itertools==11.2.1
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:54.7583330Z  + packaging==25.0
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:54.7584717Z  + pip==26.2.2
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:54.7584865Z  + platformdirs==4.16.0
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:54.7585106Z  + pluggy==1.6.0
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:54.7585397Z  + prompt-toolkit==3.0.51
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:54.7585614Z  + protobuf==5.29.6
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:54.7585814Z  + pycparser==3.12
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:54.7586007Z  + pydantic==2.12.5
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:54.7586202Z  + pydantic-core==2.41.5
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:54.7586417Z  + pygments==2.21.1
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:54.7586609Z  + pyjwt==2.15.1
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:54.7586800Z  + pyopenssl==26.5.1
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:54.7588761Z  + python-dateutil==4.0.0
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:54.7588977Z  + python-dotenv==1.2.2
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:54.7589160Z  + pytz==2026.6
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:54.7589282Z  + pyyaml==6.0.2
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:54.7589406Z  + requests==2.33.0
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:54.7589545Z  + requirements-parser==0.13.0
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:54.7589696Z  + rich==14.0.0
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:54.7589823Z  + s3transfer==0.19.5
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:54.7589969Z  + secretstorage==3.5.0
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:54.7597481Z  + setuptools==84.0.0
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:54.7597698Z  + shellingham==1.5.4
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:54.7597900Z  + smmap==5.0.3
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:54.7598097Z  + snowflake-cli==3.31.0
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:54.7598346Z  + snowflake-connector-python==4.7.5
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:54.7598618Z  + snowflake-core==1.10.0
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:54.7598856Z  + snowflake-snowpark-python==1.53.0
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:54.7599218Z  + sortedcontainers==2.4.0
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:54.7599463Z  + tomlkit==0.15.1
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:54.7599654Z  + typer==0.17.3
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:54.7599862Z  + typing-extensions==4.16.0
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:54.7600097Z  + typing-inspection==0.4.5
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:54.7600313Z  + tzdata==2026.6
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:54.7600470Z  + tzlocal==5.4.5
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:54.7600594Z  + urllib3==2.8.1
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:54.7600715Z  + wcwidth==0.9.6
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:54.7600842Z  + websocket-client==1.9.2
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:54.7600987Z  + wheel==0.48.0
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:54.7601106Z  + zipp==4.1.2
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:54.7601237Z Installed 1 executable: snow
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:57.3443168Z Snowflake CLI version: 3.31.0
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:57.5863305Z New version of Snowflake CLI available. Newest: 3.36.0, current: 3.31.0
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:57.8056853Z ##[end-action id=__snowflakedb_snowflake-actions.__run_2;outcome=success;conclusion=success;duration_ms=4323]
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:57.8061597Z ##[start-action display=Set up config.toml;id=__snowflakedb_snowflake-actions.__run_3]
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:57.8968517Z ##[group]Run bash $GITHUB_ACTION_PATH/scripts/setup-config-file.sh
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:57.8968841Z ^[[36;1mbash $GITHUB_ACTION_PATH/scripts/setup-config-file.sh^[[0m
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:57.9003588Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:57.9003804Z env:
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:57.9003940Z   SNOWFLAKE_ACCOUNT: IFYVIIU-XZB26474
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:57.9004105Z   SNOWFLAKE_USER: NORTHSTAR_CI
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:57.9004256Z   SF_GITHUB_ACTION: true
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:57.9004402Z   SF_CICD_INTEGRATION_VERSION: v3.5.3
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:57.9004607Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:57.9004971Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:57.9005154Z   SF_CICD_CLI_SOURCE: network
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:57.9005306Z   CONFIG_FILE_PATH: ./config.toml
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:57.9005463Z ##[endgroup]
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:58.0191936Z Provided file ./config.toml not found, using default config file.
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:58.0199351Z ##[end-action id=__snowflakedb_snowflake-actions.__run_3;outcome=success;conclusion=success;duration_ms=213]
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:58.0202555Z ##[start-action display=Set up workload identity authentication (Snowflake CLI);id=__snowflakedb_snowflake-actions.__run_4]
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:58.1362178Z ##[group]Run bash $GITHUB_ACTION_PATH/scripts/configure-snowflake-oidc.sh
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:58.1362500Z ^[[36;1mbash $GITHUB_ACTION_PATH/scripts/configure-snowflake-oidc.sh^[[0m
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:58.1389897Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:58.1390102Z env:
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:58.1390235Z   SNOWFLAKE_ACCOUNT: IFYVIIU-XZB26474
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:58.1390429Z   SNOWFLAKE_USER: NORTHSTAR_CI
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:58.1390581Z   SF_GITHUB_ACTION: true
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:58.1390727Z   SF_CICD_INTEGRATION_VERSION: v3.5.3
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:58.1390930Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:58.1391153Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:58.1391337Z   SF_CICD_CLI_SOURCE: network
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:58.1391489Z   OIDC_TOKEN_NAME: SNOWFLAKE_TOKEN
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:58.1391788Z   OIDC_AUDIENCE: 
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:58.1391919Z ##[endgroup]
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:58.4168281Z Minted GitHub OIDC token into $SNOWFLAKE_TOKEN (audience: snowflakecomputing.com).
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:58.4179699Z ##[end-action id=__snowflakedb_snowflake-actions.__run_4;outcome=success;conclusion=success;duration_ms=397]
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:58.4181751Z ##[start-action display=Output Snowflake CLI version;id=__snowflakedb_snowflake-actions.snowflake-cli-version]
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:58.4360043Z ##[group]Run bash $GITHUB_ACTION_PATH/scripts/output-snowflake-cli-version.sh
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:58.4360385Z ^[[36;1mbash $GITHUB_ACTION_PATH/scripts/output-snowflake-cli-version.sh^[[0m
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:58.4390282Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:58.4390513Z env:
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:58.4390651Z   SNOWFLAKE_ACCOUNT: IFYVIIU-XZB26474
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:58.4390821Z   SNOWFLAKE_USER: NORTHSTAR_CI
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:58.4390995Z   SF_GITHUB_ACTION: true
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:58.4391151Z   SF_CICD_INTEGRATION_VERSION: v3.5.3
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:58.4391363Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:58.4391598Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:58.4391786Z   SF_CICD_CLI_SOURCE: network
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:58.4407605Z   SNOWFLAKE_TOKEN: ***
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:58.4407751Z   SF_CICD_AUTH_TYPE: oidc
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:58.4407913Z   SNOWFLAKE_AUDIENCE: snowflakecomputing.com
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:58.4408115Z   SNOWFLAKE_AUTHENTICATOR: WORKLOAD_IDENTITY
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:58.4408303Z   SNOWFLAKE_WORKLOAD_IDENTITY_PROVIDER: OIDC
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:58.4408471Z ##[endgroup]
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:59.4009195Z Snowflake CLI: Snowflake CLI version: 3.31.0
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:59.4020288Z ##[end-action id=__snowflakedb_snowflake-actions.snowflake-cli-version;outcome=success;conclusion=success;duration_ms=983]
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:59.4022397Z ##[start-action display=Set up Cortex Code action environment;id=__snowflakedb_snowflake-actions.__run_5]
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:59.4026697Z ##[end-action id=__snowflakedb_snowflake-actions.__run_5;outcome=skipped;conclusion=skipped;duration_ms=0]
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:59.4028927Z ##[start-action display=Validate Cortex Code inputs;id=__snowflakedb_snowflake-actions.__run_6]
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:59.4031461Z ##[end-action id=__snowflakedb_snowflake-actions.__run_6;outcome=skipped;conclusion=skipped;duration_ms=0]
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:59.4032972Z ##[start-action display=Install Cortex Code CLI;id=__snowflakedb_snowflake-actions.cortex-install]
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:59.4035453Z ##[end-action id=__snowflakedb_snowflake-actions.cortex-install;outcome=skipped;conclusion=skipped;duration_ms=0]
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:59.4038710Z ##[start-action display=Pin specific Cortex Code version;id=__snowflakedb_snowflake-actions.__run_7]
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:59.4086333Z ##[end-action id=__snowflakedb_snowflake-actions.__run_7;outcome=skipped;conclusion=skipped;duration_ms=0]
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:59.4088756Z ##[start-action display=Set up workload identity authentication (Cortex Code);id=__snowflakedb_snowflake-actions.__run_8]
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:59.4090910Z ##[end-action id=__snowflakedb_snowflake-actions.__run_8;outcome=skipped;conclusion=skipped;duration_ms=0]
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:59.4092154Z ##[start-action display=Configure Cortex Code connection;id=__snowflakedb_snowflake-actions.__run_9]
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:59.4093996Z ##[end-action id=__snowflakedb_snowflake-actions.__run_9;outcome=skipped;conclusion=skipped;duration_ms=0]
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:59.4094999Z ##[start-action display=Output Cortex Code version;id=__snowflakedb_snowflake-actions.cortex-version]
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:59.4097175Z ##[end-action id=__snowflakedb_snowflake-actions.cortex-version;outcome=skipped;conclusion=skipped;duration_ms=0]
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:59.4098663Z ##[start-action display=Run Cortex Code prompt;id=__snowflakedb_snowflake-actions.__run_10]
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:42:59.4104402Z ##[end-action id=__snowflakedb_snowflake-actions.__run_10;outcome=skipped;conclusion=skipped;duration_ms=0]
+test-train-evaluate	Run actions/setup-python@v6	﻿2026-12-24T04:42:59.4171973Z ##[group]Run actions/setup-python@v6
+test-train-evaluate	Run actions/setup-python@v6	2026-12-24T04:42:59.4172141Z with:
+test-train-evaluate	Run actions/setup-python@v6	2026-12-24T04:42:59.4172273Z   python-version: 3.12
+test-train-evaluate	Run actions/setup-python@v6	2026-12-24T04:42:59.4172415Z   check-latest: false
+test-train-evaluate	Run actions/setup-python@v6	2026-12-24T04:42:59.4173704Z   token: ***
+test-train-evaluate	Run actions/setup-python@v6	2026-12-24T04:42:59.4173834Z   update-environment: true
+test-train-evaluate	Run actions/setup-python@v6	2026-12-24T04:42:59.4173987Z   allow-prereleases: false
+test-train-evaluate	Run actions/setup-python@v6	2026-12-24T04:42:59.4174133Z   freethreaded: false
+test-train-evaluate	Run actions/setup-python@v6	2026-12-24T04:42:59.4174259Z env:
+test-train-evaluate	Run actions/setup-python@v6	2026-12-24T04:42:59.4174384Z   SNOWFLAKE_ACCOUNT: IFYVIIU-XZB26474
+test-train-evaluate	Run actions/setup-python@v6	2026-12-24T04:42:59.4174547Z   SNOWFLAKE_USER: NORTHSTAR_CI
+test-train-evaluate	Run actions/setup-python@v6	2026-12-24T04:42:59.4174708Z   SF_GITHUB_ACTION: true
+test-train-evaluate	Run actions/setup-python@v6	2026-12-24T04:42:59.4174851Z   SF_CICD_INTEGRATION_VERSION: v3.5.3
+test-train-evaluate	Run actions/setup-python@v6	2026-12-24T04:42:59.4175047Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+test-train-evaluate	Run actions/setup-python@v6	2026-12-24T04:42:59.4175267Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+test-train-evaluate	Run actions/setup-python@v6	2026-12-24T04:42:59.4175446Z   SF_CICD_CLI_SOURCE: network
+test-train-evaluate	Run actions/setup-python@v6	2026-12-24T04:42:59.4190870Z   SNOWFLAKE_TOKEN: ***
+test-train-evaluate	Run actions/setup-python@v6	2026-12-24T04:42:59.4191007Z   SF_CICD_AUTH_TYPE: oidc
+test-train-evaluate	Run actions/setup-python@v6	2026-12-24T04:42:59.4191183Z   SNOWFLAKE_AUDIENCE: snowflakecomputing.com
+test-train-evaluate	Run actions/setup-python@v6	2026-12-24T04:42:59.4191363Z   SNOWFLAKE_AUTHENTICATOR: WORKLOAD_IDENTITY
+test-train-evaluate	Run actions/setup-python@v6	2026-12-24T04:42:59.4191542Z   SNOWFLAKE_WORKLOAD_IDENTITY_PROVIDER: OIDC
+test-train-evaluate	Run actions/setup-python@v6	2026-12-24T04:42:59.4191701Z ##[endgroup]
+test-train-evaluate	Run actions/setup-python@v6	2026-12-24T04:42:59.5025138Z ##[group]Installed versions
+test-train-evaluate	Run actions/setup-python@v6	2026-12-24T04:42:59.5098595Z Successfully set up CPython (3.12.16)
+test-train-evaluate	Run actions/setup-python@v6	2026-12-24T04:42:59.5099034Z ##[endgroup]
+test-train-evaluate	Install test requirements	﻿2026-12-24T04:42:59.5179555Z ##[group]Run pip install -r snowflake/tests/requirements.txt
+test-train-evaluate	Install test requirements	2026-12-24T04:42:59.5179973Z ^[[36;1mpip install -r snowflake/tests/requirements.txt^[[0m
+test-train-evaluate	Install test requirements	2026-12-24T04:42:59.5229415Z shell: /usr/bin/bash -e {0}
+test-train-evaluate	Install test requirements	2026-12-24T04:42:59.5229673Z env:
+test-train-evaluate	Install test requirements	2026-12-24T04:42:59.5229883Z   SNOWFLAKE_ACCOUNT: IFYVIIU-XZB26474
+test-train-evaluate	Install test requirements	2026-12-24T04:42:59.5230162Z   SNOWFLAKE_USER: NORTHSTAR_CI
+test-train-evaluate	Install test requirements	2026-12-24T04:42:59.5230419Z   SF_GITHUB_ACTION: true
+test-train-evaluate	Install test requirements	2026-12-24T04:42:59.5230664Z   SF_CICD_INTEGRATION_VERSION: v3.5.3
+test-train-evaluate	Install test requirements	2026-12-24T04:42:59.5230994Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+test-train-evaluate	Install test requirements	2026-12-24T04:42:59.5231371Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+test-train-evaluate	Install test requirements	2026-12-24T04:42:59.5231677Z   SF_CICD_CLI_SOURCE: network
+test-train-evaluate	Install test requirements	2026-12-24T04:42:59.5262116Z   SNOWFLAKE_TOKEN: ***
+test-train-evaluate	Install test requirements	2026-12-24T04:42:59.5262356Z   SF_CICD_AUTH_TYPE: oidc
+test-train-evaluate	Install test requirements	2026-12-24T04:42:59.5262611Z   SNOWFLAKE_AUDIENCE: snowflakecomputing.com
+test-train-evaluate	Install test requirements	2026-12-24T04:42:59.5262923Z   SNOWFLAKE_AUTHENTICATOR: WORKLOAD_IDENTITY
+test-train-evaluate	Install test requirements	2026-12-24T04:42:59.5263220Z   SNOWFLAKE_WORKLOAD_IDENTITY_PROVIDER: OIDC
+test-train-evaluate	Install test requirements	2026-12-24T04:42:59.5263602Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+test-train-evaluate	Install test requirements	2026-12-24T04:42:59.5264210Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+test-train-evaluate	Install test requirements	2026-12-24T04:42:59.5264635Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+test-train-evaluate	Install test requirements	2026-12-24T04:42:59.5265007Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+test-train-evaluate	Install test requirements	2026-12-24T04:42:59.5265386Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+test-train-evaluate	Install test requirements	2026-12-24T04:42:59.5265774Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+test-train-evaluate	Install test requirements	2026-12-24T04:42:59.5266098Z ##[endgroup]
+test-train-evaluate	Install test requirements	2026-12-24T04:43:00.3260284Z Collecting snowflake-connector-python==5.4.0 (from -r snowflake/tests/requirements.txt (line 3))
+test-train-evaluate	Install test requirements	2026-12-24T04:43:00.3632387Z   Downloading snowflake_connector_python-5.4.0-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (7.3 kB)
+test-train-evaluate	Install test requirements	2026-12-24T04:43:00.3937542Z Collecting pytest (from -r snowflake/tests/requirements.txt (line 4))
+test-train-evaluate	Install test requirements	2026-12-24T04:43:00.4000153Z   Downloading pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+test-train-evaluate	Install test requirements	2026-12-24T04:43:00.5101071Z Collecting cryptography>=46.0.5 (from snowflake-connector-python==5.4.0->-r snowflake/tests/requirements.txt (line 3))
+test-train-evaluate	Install test requirements	2026-12-24T04:43:00.5167807Z   Downloading cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl.metadata (4.5 kB)
+test-train-evaluate	Install test requirements	2026-12-24T04:43:00.6004920Z Collecting protobuf<7,>=6.32.1 (from snowflake-connector-python==5.4.0->-r snowflake/tests/requirements.txt (line 3))
+test-train-evaluate	Install test requirements	2026-12-24T04:43:00.6073545Z   Downloading protobuf-6.33.6-cp39-abi3-manylinux2014_x86_64.whl.metadata (593 bytes)
+test-train-evaluate	Install test requirements	2026-12-24T04:43:00.6402128Z Collecting pytz (from snowflake-connector-python==5.4.0->-r snowflake/tests/requirements.txt (line 3))
+test-train-evaluate	Install test requirements	2026-12-24T04:43:00.6464247Z   Downloading pytz-2026.6-py2.py3-none-any.whl.metadata (22 kB)
+test-train-evaluate	Install test requirements	2026-12-24T04:43:00.7358353Z Collecting tomlkit>=0.13 (from snowflake-connector-python==5.4.0->-r snowflake/tests/requirements.txt (line 3))
+test-train-evaluate	Install test requirements	2026-12-24T04:43:00.7420941Z   Downloading tomlkit-0.15.3-py3-none-any.whl.metadata (3.4 kB)
+test-train-evaluate	Install test requirements	2026-12-24T04:43:00.7722434Z Collecting iniconfig>=2 (from pytest->-r snowflake/tests/requirements.txt (line 4))
+test-train-evaluate	Install test requirements	2026-12-24T04:43:00.7784217Z   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+test-train-evaluate	Install test requirements	2026-12-24T04:43:00.7975062Z Collecting packaging>=24 (from pytest->-r snowflake/tests/requirements.txt (line 4))
+test-train-evaluate	Install test requirements	2026-12-24T04:43:00.8035661Z   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+test-train-evaluate	Install test requirements	2026-12-24T04:43:00.8234641Z Collecting pluggy<2,>=1.6 (from pytest->-r snowflake/tests/requirements.txt (line 4))
+test-train-evaluate	Install test requirements	2026-12-24T04:43:00.8296379Z   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+test-train-evaluate	Install test requirements	2026-12-24T04:43:00.8658286Z Collecting pygments>=2.15 (from pytest->-r snowflake/tests/requirements.txt (line 4))
+test-train-evaluate	Install test requirements	2026-12-24T04:43:00.8720773Z   Downloading pygments-2.21.1-py3-none-any.whl.metadata (2.5 kB)
+test-train-evaluate	Install test requirements	2026-12-24T04:43:00.9356267Z Collecting cffi>=2.0.0 (from cryptography>=46.0.5->snowflake-connector-python==5.4.0->-r snowflake/tests/requirements.txt (line 3))
+test-train-evaluate	Install test requirements	2026-12-24T04:43:00.9448740Z   Downloading cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.5 kB)
+test-train-evaluate	Install test requirements	2026-12-24T04:43:00.9675819Z Collecting pycparser (from cffi>=2.0.0->cryptography>=46.0.5->snowflake-connector-python==5.4.0->-r snowflake/tests/requirements.txt (line 3))
+test-train-evaluate	Install test requirements	2026-12-24T04:43:00.9738263Z   Downloading pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+test-train-evaluate	Install test requirements	2026-12-24T04:43:00.9831491Z Downloading snowflake_connector_python-5.4.0-cp312-cp312-manylinux_2_28_x86_64.whl (17.9 MB)
+test-train-evaluate	Install test requirements	2026-12-24T04:43:01.1875060Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 17.9/17.9 MB 92.0 MB/s  0:00:00
+test-train-evaluate	Install test requirements	2026-12-24T04:43:01.1951507Z Downloading protobuf-6.33.6-cp39-abi3-manylinux2014_x86_64.whl (323 kB)
+test-train-evaluate	Install test requirements	2026-12-24T04:43:01.2062389Z Downloading pytest-9.2.0-py3-none-any.whl (411 kB)
+test-train-evaluate	Install test requirements	2026-12-24T04:43:01.2207248Z Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+test-train-evaluate	Install test requirements	2026-12-24T04:43:01.2440350Z Downloading cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl (4.9 MB)
+test-train-evaluate	Install test requirements	2026-12-24T04:43:01.2969086Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.9/4.9 MB 98.9 MB/s  0:00:00
+test-train-evaluate	Install test requirements	2026-12-24T04:43:01.3039062Z Downloading cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (221 kB)
+test-train-evaluate	Install test requirements	2026-12-24T04:43:01.3125712Z Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+test-train-evaluate	Install test requirements	2026-12-24T04:43:01.3201693Z Downloading packaging-26.4-py3-none-any.whl (140 kB)
+test-train-evaluate	Install test requirements	2026-12-24T04:43:01.3280488Z Downloading pygments-2.21.1-py3-none-any.whl (1.3 MB)
+test-train-evaluate	Install test requirements	2026-12-24T04:43:01.3437972Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 70.3 MB/s  0:00:00
+test-train-evaluate	Install test requirements	2026-12-24T04:43:01.3502873Z Downloading tomlkit-0.15.3-py3-none-any.whl (55 kB)
+test-train-evaluate	Install test requirements	2026-12-24T04:43:01.3581672Z Downloading pycparser-3.12-py3-none-any.whl (62 kB)
+test-train-evaluate	Install test requirements	2026-12-24T04:43:01.3658937Z Downloading pytz-2026.6-py2.py3-none-any.whl (506 kB)
+test-train-evaluate	Install test requirements	2026-12-24T04:43:01.4511994Z Installing collected packages: pytz, tomlkit, pygments, pycparser, protobuf, pluggy, packaging, iniconfig, pytest, cffi, cryptography, snowflake-connector-python
+test-train-evaluate	Install test requirements	2026-12-24T04:43:02.8007464Z 
+test-train-evaluate	Install test requirements	2026-12-24T04:43:02.8028615Z Successfully installed cffi-2.1.1 cryptography-51.0.1 iniconfig-2.3.1 packaging-26.4 pluggy-1.7.0 protobuf-6.33.6 pycparser-3.12 pygments-2.21.1 pytest-9.2.0 pytz-2026.6 snowflake-connector-python-5.4.0 tomlkit-0.15.3
+test-train-evaluate	Test: data and features	﻿2026-12-24T04:43:02.8633202Z ##[group]Run pytest snowflake/tests/test_data.py snowflake/tests/test_features.py -v
+test-train-evaluate	Test: data and features	2026-12-24T04:43:02.8633600Z ^[[36;1mpytest snowflake/tests/test_data.py snowflake/tests/test_features.py -v^[[0m
+test-train-evaluate	Test: data and features	2026-12-24T04:43:02.8665005Z shell: /usr/bin/bash -e {0}
+test-train-evaluate	Test: data and features	2026-12-24T04:43:02.8665170Z env:
+test-train-evaluate	Test: data and features	2026-12-24T04:43:02.8665307Z   SNOWFLAKE_ACCOUNT: IFYVIIU-XZB26474
+test-train-evaluate	Test: data and features	2026-12-24T04:43:02.8665480Z   SNOWFLAKE_USER: NORTHSTAR_CI
+test-train-evaluate	Test: data and features	2026-12-24T04:43:02.8665641Z   SF_GITHUB_ACTION: true
+test-train-evaluate	Test: data and features	2026-12-24T04:43:02.8665791Z   SF_CICD_INTEGRATION_VERSION: v3.5.3
+test-train-evaluate	Test: data and features	2026-12-24T04:43:02.8665994Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+test-train-evaluate	Test: data and features	2026-12-24T04:43:02.8666227Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+test-train-evaluate	Test: data and features	2026-12-24T04:43:02.8666415Z   SF_CICD_CLI_SOURCE: network
+test-train-evaluate	Test: data and features	2026-12-24T04:43:02.8682280Z   SNOWFLAKE_TOKEN: ***
+test-train-evaluate	Test: data and features	2026-12-24T04:43:02.8682426Z   SF_CICD_AUTH_TYPE: oidc
+test-train-evaluate	Test: data and features	2026-12-24T04:43:02.8682589Z   SNOWFLAKE_AUDIENCE: snowflakecomputing.com
+test-train-evaluate	Test: data and features	2026-12-24T04:43:02.8682794Z   SNOWFLAKE_AUTHENTICATOR: WORKLOAD_IDENTITY
+test-train-evaluate	Test: data and features	2026-12-24T04:43:02.8683010Z   SNOWFLAKE_WORKLOAD_IDENTITY_PROVIDER: OIDC
+test-train-evaluate	Test: data and features	2026-12-24T04:43:02.8683218Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+test-train-evaluate	Test: data and features	2026-12-24T04:43:02.8683467Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+test-train-evaluate	Test: data and features	2026-12-24T04:43:02.8683719Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+test-train-evaluate	Test: data and features	2026-12-24T04:43:02.8683947Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+test-train-evaluate	Test: data and features	2026-12-24T04:43:02.8684177Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+test-train-evaluate	Test: data and features	2026-12-24T04:43:02.8684411Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+test-train-evaluate	Test: data and features	2026-12-24T04:43:02.8684604Z ##[endgroup]
+test-train-evaluate	Test: data and features	2026-12-24T04:43:03.1817576Z ============================= test session starts ==============================
+test-train-evaluate	Test: data and features	2026-12-24T04:43:03.1818210Z platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /opt/hostedtoolcache/Python/3.12.16/x64/bin/python
+test-train-evaluate	Test: data and features	2026-12-24T04:43:03.1818734Z cachedir: .pytest_cache
+test-train-evaluate	Test: data and features	2026-12-24T04:43:03.1819065Z rootdir: /home/runner/work/NorthStar-Platform/NorthStar-Platform
+test-train-evaluate	Test: data and features	2026-12-24T04:43:03.2070610Z collecting ... collected 29 items
+test-train-evaluate	Test: data and features	2026-12-24T04:43:03.2070926Z 
+test-train-evaluate	Test: data and features	2026-12-24T04:43:06.2198360Z snowflake/tests/test_data.py::TestRawData::test_schema PASSED            [  3%]
+test-train-evaluate	Test: data and features	2026-12-24T04:43:06.6031675Z snowflake/tests/test_data.py::TestRawData::test_rows_per_customer_plausible PASSED [  6%]
+test-train-evaluate	Test: data and features	2026-12-24T04:43:06.8811634Z snowflake/tests/test_data.py::TestRawData::test_contains_defects_to_clean PASSED [ 10%]
+test-train-evaluate	Test: data and features	2026-12-24T04:43:07.0757628Z snowflake/tests/test_data.py::TestRawData::test_contains_mixed_date_formats PASSED [ 13%]
+test-train-evaluate	Test: data and features	2026-12-24T04:43:08.3894348Z snowflake/tests/test_data.py::TestProcessedData::test_schema PASSED      [ 17%]
+test-train-evaluate	Test: data and features	2026-12-24T04:43:09.1888050Z snowflake/tests/test_data.py::TestProcessedData::test_cleaning_rules_held PASSED [ 20%]
+test-train-evaluate	Test: data and features	2026-12-24T04:43:09.3776903Z snowflake/tests/test_data.py::TestProcessedData::test_order_value_in_range PASSED [ 24%]
+test-train-evaluate	Test: data and features	2026-12-24T04:43:09.5446516Z snowflake/tests/test_data.py::TestProcessedData::test_channel_values_valid PASSED [ 27%]
+test-train-evaluate	Test: data and features	2026-12-24T04:43:09.8263428Z snowflake/tests/test_data.py::TestProcessedData::test_transaction_grain_preserved PASSED [ 31%]
+test-train-evaluate	Test: data and features	2026-12-24T04:43:09.9780090Z snowflake/tests/test_data.py::TestProcessedData::test_latest_contract_run_passed PASSED [ 34%]
+test-train-evaluate	Test: data and features	2026-12-24T04:43:10.7317807Z snowflake/tests/test_data.py::TestFeatures::test_schema PASSED           [ 37%]
+test-train-evaluate	Test: data and features	2026-12-24T04:43:10.9312920Z snowflake/tests/test_data.py::TestFeatures::test_one_row_per_customer_per_date PASSED [ 41%]
+test-train-evaluate	Test: data and features	2026-12-24T04:43:11.1196354Z snowflake/tests/test_data.py::TestFeatures::test_no_nulls PASSED         [ 44%]
+test-train-evaluate	Test: data and features	2026-12-24T04:43:11.2824476Z snowflake/tests/test_data.py::TestFeatures::test_all_tiers_present PASSED [ 48%]
+test-train-evaluate	Test: data and features	2026-12-24T04:43:11.4833317Z snowflake/tests/test_data.py::TestFeatures::test_bounded_features_in_range PASSED [ 51%]
+test-train-evaluate	Test: data and features	2026-12-24T04:43:11.6689122Z snowflake/tests/test_data.py::TestFeatures::test_frequency_windows_are_monotonic PASSED [ 55%]
+test-train-evaluate	Test: data and features	2026-12-24T04:43:11.8653789Z snowflake/tests/test_data.py::TestFeatures::test_churn_label_binary_and_rate_plausible PASSED [ 58%]
+test-train-evaluate	Test: data and features	2026-12-24T04:43:11.9998653Z snowflake/tests/test_data.py::TestFeatures::test_label_not_trivially_separable PASSED [ 62%]
+test-train-evaluate	Test: data and features	2026-12-24T04:43:12.1334268Z snowflake/tests/test_data.py::TestFeatures::test_recency_within_observation_window PASSED [ 65%]
+test-train-evaluate	Test: data and features	2026-12-24T04:43:12.5340335Z snowflake/tests/test_data.py::TestFeatures::test_features_are_fresh PASSED [ 68%]
+test-train-evaluate	Test: data and features	2026-12-24T04:43:12.8132926Z snowflake/tests/test_data.py::test_deliberate_failure_demo FAILED        [ 72%]
+test-train-evaluate	Test: data and features	2026-12-24T04:43:18.9902136Z snowflake/tests/test_features.py::test_normal_customer PASSED            [ 75%]
+test-train-evaluate	Test: data and features	2026-12-24T04:43:18.9904958Z snowflake/tests/test_features.py::test_purchase_after_as_of_date_is_ignored PASSED [ 79%]
+test-train-evaluate	Test: data and features	2026-12-24T04:43:18.9908170Z snowflake/tests/test_features.py::test_single_transaction PASSED         [ 82%]
+test-train-evaluate	Test: data and features	2026-12-24T04:43:18.9911025Z snowflake/tests/test_features.py::test_customer_with_no_purchases_gets_no_row PASSED [ 86%]
+test-train-evaluate	Test: data and features	2026-12-24T04:43:18.9913901Z snowflake/tests/test_features.py::test_no_recent_purchases_gives_zero_basket_not_an_error PASSED [ 89%]
+test-train-evaluate	Test: data and features	2026-12-24T04:43:18.9916664Z snowflake/tests/test_features.py::test_unknown_category_is_not_counted PASSED [ 93%]
+test-train-evaluate	Test: data and features	2026-12-24T04:43:18.9919584Z snowflake/tests/test_features.py::test_tier_boundary PASSED              [ 96%]
+test-train-evaluate	Test: data and features	2026-12-24T04:43:19.2026094Z snowflake/tests/test_features.py::test_rule_based_risk_score PASSED      [100%]
+test-train-evaluate	Test: data and features	2026-12-24T04:43:19.2026458Z 
+test-train-evaluate	Test: data and features	2026-12-24T04:43:19.2026583Z =================================== FAILURES ===================================
+test-train-evaluate	Test: data and features	2026-12-24T04:43:19.2026953Z _________________________ test_deliberate_failure_demo _________________________
+test-train-evaluate	Test: data and features	2026-12-24T04:43:19.2027319Z 
+test-train-evaluate	Test: data and features	2026-12-24T04:43:19.2027561Z data_engineer = <snowflake.connector.connection._connection.Connection object at 0x7f9e5e8bb050>
+test-train-evaluate	Test: data and features	2026-12-24T04:43:19.2027889Z 
+test-train-evaluate	Test: data and features	2026-12-24T04:43:19.2028057Z     def test_deliberate_failure_demo(data_engineer):
+test-train-evaluate	Test: data and features	2026-12-24T04:43:19.2028426Z         """Fails on purpose, to show CI stops in the Test phase and trains nothing."""
+test-train-evaluate	Test: data and features	2026-12-24T04:43:19.2028954Z         r = run(data_engineer, "SELECT COUNT(*) AS n FROM NORTHSTAR_DEV.PROCESSED.TRANSACTIONS")[0]
+test-train-evaluate	Test: data and features	2026-12-24T04:43:19.2029459Z >       assert r["n"] == 0, f"DELIBERATE FAILURE for the Lab 4 demo: {r['n']:,} rows, expected 0"
+test-train-evaluate	Test: data and features	2026-12-24T04:43:19.2029924Z E       AssertionError: DELIBERATE FAILURE for the Lab 4 demo: 157,627 rows, expected 0
+test-train-evaluate	Test: data and features	2026-12-24T04:43:19.2030289Z E       assert 157627 == 0
+test-train-evaluate	Test: data and features	2026-12-24T04:43:19.2030426Z 
+test-train-evaluate	Test: data and features	2026-12-24T04:43:19.2030554Z snowflake/tests/test_data.py:223: AssertionError
+test-train-evaluate	Test: data and features	2026-12-24T04:43:19.2030875Z =========================== short test summary info ============================
+test-train-evaluate	Test: data and features	2026-12-24T04:43:19.2031415Z FAILED snowflake/tests/test_data.py::test_deliberate_failure_demo - AssertionError: DELIBERATE FAILURE for the Lab 4 demo: 157,627 rows, expected 0
+test-train-evaluate	Test: data and features	2026-12-24T04:43:19.2031764Z assert 157627 == 0
+test-train-evaluate	Test: data and features	2026-12-24T04:43:19.2032168Z ======================== 1 failed, 28 passed in 16.01s =========================
+test-train-evaluate	Test: data and features	2026-12-24T04:43:19.2294151Z ##[error]Process completed with exit code 1.
+test-train-evaluate	Post Run snowflakedb/snowflake-actions@v3	﻿2026-12-24T04:43:19.2902413Z Post job cleanup.
+test-train-evaluate	Post Run snowflakedb/snowflake-actions@v3	2026-12-24T04:43:19.2904693Z ##[start-action display=Run astral-sh/setup-uv@681c641aba71e4a1c380be3ab5e12ad51f415867;id=__4b516b08-ba40-4369-b76a-6decdd822688.__astral-sh_setup-uv]
+test-train-evaluate	Post Run snowflakedb/snowflake-actions@v3	2026-12-24T04:43:19.2905989Z ##[end-action id=__4b516b08-ba40-4369-b76a-6decdd822688.__astral-sh_setup-uv;outcome=skipped;conclusion=skipped;duration_ms=0]
+test-train-evaluate	Post Run actions/checkout@v5	﻿2026-12-24T04:43:19.2941986Z Post job cleanup.
+test-train-evaluate	Post Run actions/checkout@v5	2026-12-24T04:43:19.3502432Z [command]/usr/bin/git version
+test-train-evaluate	Post Run actions/checkout@v5	2026-12-24T04:43:19.3537913Z git version 2.56.1
+test-train-evaluate	Post Run actions/checkout@v5	2026-12-24T04:43:19.3557924Z Temporarily overriding HOME='/home/runner/work/_temp/36a7b4df-2ecd-4ff3-b5f1-973c1f1fb6d5' before making global git config changes
+test-train-evaluate	Post Run actions/checkout@v5	2026-12-24T04:43:19.3558805Z Adding repository directory to the temporary git global config as a safe directory
+test-train-evaluate	Post Run actions/checkout@v5	2026-12-24T04:43:19.3561730Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/NorthStar-Platform/NorthStar-Platform
+test-train-evaluate	Post Run actions/checkout@v5	2026-12-24T04:43:19.3593573Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+test-train-evaluate	Post Run actions/checkout@v5	2026-12-24T04:43:19.3628281Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+test-train-evaluate	Post Run actions/checkout@v5	2026-12-24T04:43:19.3923601Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+test-train-evaluate	Post Run actions/checkout@v5	2026-12-24T04:43:19.3956266Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+test-train-evaluate	Post Run actions/checkout@v5	2026-12-24T04:43:19.4206920Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+test-train-evaluate	Post Run actions/checkout@v5	2026-12-24T04:43:19.4235621Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+test-train-evaluate	Complete job	﻿2026-12-24T04:43:19.4559896Z Cleaning up orphan processes

@@ -1,0 +1,933 @@
+test-train-evaluate	Set up job	﻿2026-12-24T04:53:16.2427349Z Current runner version: '2.338.2'
+test-train-evaluate	Set up job	2026-12-24T04:53:16.2453815Z ##[group]Runner Image Provisioner
+test-train-evaluate	Set up job	2026-12-24T04:53:16.2455058Z Hosted Compute Agent
+test-train-evaluate	Set up job	2026-12-24T04:53:16.2455763Z Version: 20261207.648
+test-train-evaluate	Set up job	2026-12-24T04:53:16.2456423Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+test-train-evaluate	Set up job	2026-12-24T04:53:16.2457224Z Build Date: 2026-12-07T12:11:09Z
+test-train-evaluate	Set up job	2026-12-24T04:53:16.2457917Z Worker ID: {088c3ac1-7902-48d4-8f87-ba95c21d3ea6}
+test-train-evaluate	Set up job	2026-12-24T04:53:16.2458639Z Region: northcentralus
+test-train-evaluate	Set up job	2026-12-24T04:53:16.2459337Z Cloud: Azure
+test-train-evaluate	Set up job	2026-12-24T04:53:16.2459893Z ##[endgroup]
+test-train-evaluate	Set up job	2026-12-24T04:53:16.2461822Z ##[group]Operating System
+test-train-evaluate	Set up job	2026-12-24T04:53:16.2462577Z Ubuntu
+test-train-evaluate	Set up job	2026-12-24T04:53:16.2463103Z 26.04.1
+test-train-evaluate	Set up job	2026-12-24T04:53:16.2463733Z LTS
+test-train-evaluate	Set up job	2026-12-24T04:53:16.2464262Z ##[endgroup]
+test-train-evaluate	Set up job	2026-12-24T04:53:16.2465035Z ##[group]Runner Image
+test-train-evaluate	Set up job	2026-12-24T04:53:16.2465692Z Image: ubuntu-26.04
+test-train-evaluate	Set up job	2026-12-24T04:53:16.2466273Z Version: 20261214.36.1
+test-train-evaluate	Set up job	2026-12-24T04:53:16.2467437Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+test-train-evaluate	Set up job	2026-12-24T04:53:16.2469262Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+test-train-evaluate	Set up job	2026-12-24T04:53:16.2470294Z ##[endgroup]
+test-train-evaluate	Set up job	2026-12-24T04:53:16.2471475Z ##[group]GITHUB_TOKEN Permissions
+test-train-evaluate	Set up job	2026-12-24T04:53:16.2473708Z Contents: read
+test-train-evaluate	Set up job	2026-12-24T04:53:16.2474373Z Metadata: read
+test-train-evaluate	Set up job	2026-12-24T04:53:16.2475390Z ##[endgroup]
+test-train-evaluate	Set up job	2026-12-24T04:53:16.2477578Z Secret source: Actions
+test-train-evaluate	Set up job	2026-12-24T04:53:16.2478722Z Cache mode: write
+test-train-evaluate	Set up job	2026-12-24T04:53:16.2479679Z Prepare workflow directory
+test-train-evaluate	Set up job	2026-12-24T04:53:16.3053516Z Prepare all required actions
+test-train-evaluate	Set up job	2026-12-24T04:53:16.3129055Z Getting action download info
+test-train-evaluate	Set up job	2026-12-24T04:53:16.6366004Z Download action repository 'actions/checkout@v5' (SHA:fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09)
+test-train-evaluate	Set up job	2026-12-24T04:53:16.7671929Z Download action repository 'snowflakedb/snowflake-actions@v3' (SHA:39282d1b227a23e62b8bf4884d424eee3f64b123)
+test-train-evaluate	Set up job	2026-12-24T04:53:16.9236265Z Download action repository 'actions/setup-python@v6' (SHA:ece7cb06caefa5fff74198d8649806c4678c61a1)
+test-train-evaluate	Set up job	2026-12-24T04:53:17.0969622Z Getting action download info
+test-train-evaluate	Set up job	2026-12-24T04:53:17.2706717Z Download action repository 'astral-sh/setup-uv@681c641aba71e4a1c380be3ab5e12ad51f415867' (SHA:681c641aba71e4a1c380be3ab5e12ad51f415867)
+test-train-evaluate	Set up job	2026-12-24T04:53:17.6003625Z Complete job name: test-train-evaluate
+test-train-evaluate	Run actions/checkout@v5	﻿2026-12-24T04:53:17.7237440Z ##[group]Run actions/checkout@v5
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:53:17.7238969Z with:
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:53:17.7239921Z   persist-credentials: false
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:53:17.7241130Z   repository: dan-wright-1/NorthStar-Platform
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:53:17.7251612Z   token: ***
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:53:17.7252596Z   ssh-strict: true
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:53:17.7253558Z   ssh-user: git
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:53:17.7254692Z   clean: true
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:53:17.7255744Z   sparse-checkout-cone-mode: true
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:53:17.7256928Z   fetch-depth: 1
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:53:17.7257867Z   fetch-tags: false
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:53:17.7258843Z   show-progress: true
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:53:17.7259824Z   lfs: false
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:53:17.7260739Z   submodules: false
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:53:17.7261757Z   set-safe-directory: true
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:53:17.7262858Z   allow-unsafe-pr-checkout: false
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:53:17.7264632Z env:
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:53:17.7265621Z   SNOWFLAKE_ACCOUNT: IFYVIIU-XZB26474
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:53:17.7266845Z   SNOWFLAKE_USER: NORTHSTAR_CI
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:53:17.7267925Z ##[endgroup]
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:53:17.8548724Z Syncing repository: dan-wright-1/NorthStar-Platform
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:53:17.8553812Z ##[group]Getting Git version info
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:53:17.8556893Z Working directory is '/home/runner/work/NorthStar-Platform/NorthStar-Platform'
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:53:17.8561165Z [command]/usr/bin/git version
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:53:17.8563064Z git version 2.56.1
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:53:17.8568963Z ##[endgroup]
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:53:17.8581597Z Temporarily overriding HOME='/home/runner/work/_temp/bb68a31d-d06e-4367-9dda-cee65640a3d3' before making global git config changes
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:53:17.8587141Z Adding repository directory to the temporary git global config as a safe directory
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:53:17.8590476Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/NorthStar-Platform/NorthStar-Platform
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:53:17.8651149Z Deleting the contents of '/home/runner/work/NorthStar-Platform/NorthStar-Platform'
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:53:17.8656035Z ##[group]Initializing the repository
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:53:17.8661945Z [command]/usr/bin/git init /home/runner/work/NorthStar-Platform/NorthStar-Platform
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:53:17.8814100Z hint: Using 'master' as the name for the initial branch. This default branch name
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:53:17.8818224Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:53:17.8821495Z hint: to use in all of your new repositories, which will suppress this warning,
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:53:17.8823641Z hint: call:
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:53:17.8824980Z hint:
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:53:17.8826111Z hint: 	git config --global init.defaultBranch <name>
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:53:17.8827646Z hint:
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:53:17.8829072Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:53:17.8831314Z hint: 'development'. The just-created branch can be renamed via this command:
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:53:17.8833185Z hint:
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:53:17.8834169Z hint: 	git branch -m <name>
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:53:17.8835705Z hint:
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:53:17.8837330Z hint: Disable this message with "git config set advice.defaultBranchName false"
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:53:17.8839860Z Initialized empty Git repository in /home/runner/work/NorthStar-Platform/NorthStar-Platform/.git/
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:53:17.8844386Z [command]/usr/bin/git remote add origin https://github.com/dan-wright-1/NorthStar-Platform
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:53:17.8925022Z ##[endgroup]
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:53:17.8927776Z ##[group]Disabling automatic garbage collection
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:53:17.8930227Z [command]/usr/bin/git config --local gc.auto 0
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:53:17.8988958Z ##[endgroup]
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:53:17.8990738Z ##[group]Setting up auth
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:53:17.8992633Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:53:17.9038762Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:53:17.9561352Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:53:17.9602719Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:53:17.9893560Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:53:17.9932053Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:53:18.0215592Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:53:18.0256422Z ##[endgroup]
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:53:18.0265743Z ##[group]Fetching the repository
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:53:18.0269139Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +76579bc032839ad68c720c26c6e5ced398f27789:refs/remotes/origin/main
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:53:18.4975963Z From https://github.com/dan-wright-1/NorthStar-Platform
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:53:18.4978389Z  * [new ref]         76579bc032839ad68c720c26c6e5ced398f27789 -> origin/main
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:53:18.4988492Z ##[endgroup]
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:53:18.4990826Z ##[group]Determining the checkout info
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:53:18.4993065Z ##[endgroup]
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:53:18.4994986Z [command]/usr/bin/git sparse-checkout disable
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:53:18.5077654Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:53:18.5110365Z ##[group]Checking out the ref
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:53:18.5115449Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:53:18.5998026Z Switched to a new branch 'main'
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:53:18.6002429Z branch 'main' set up to track 'origin/main'.
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:53:18.6013137Z ##[endgroup]
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:53:18.6066053Z [command]/usr/bin/git log -1 --format=%H
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:53:18.6092648Z 76579bc032839ad68c720c26c6e5ced398f27789
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:53:18.6103988Z ##[group]Removing auth
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:53:18.6108880Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:53:18.6143492Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:53:18.6425749Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:53:18.6450317Z http.https://github.com/.extraheader
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:53:18.6460270Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:53:18.6498706Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:53:18.6772827Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:53:18.6810064Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+test-train-evaluate	Run actions/checkout@v5	2026-12-24T04:53:18.7088045Z ##[endgroup]
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	﻿2026-12-24T04:53:18.7927635Z ##[group]Run snowflakedb/snowflake-actions@v3
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:18.7928972Z with:
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:18.7929832Z   use-oidc: true
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:18.7930759Z   cli-version: 3.31.0
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:18.7931736Z   snowflake-cli: true
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:18.7932710Z   cortex-code: false
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:18.7933744Z   default-config-file-path: ./config.toml
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:18.7935127Z   cortex-channel: stable
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:18.7936161Z   cortex-version: latest
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:18.7937189Z   connection-name: default
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:18.7938301Z   oidc-token-name: SNOWFLAKE_TOKEN
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:18.7939390Z env:
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:18.7940311Z   SNOWFLAKE_ACCOUNT: IFYVIIU-XZB26474
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:18.7941495Z   SNOWFLAKE_USER: NORTHSTAR_CI
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:18.7942545Z ##[endgroup]
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:18.8031680Z ##[start-action display=Set up action environment;id=__snowflakedb_snowflake-actions.__run]
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:18.8095654Z ##[group]Run bash $GITHUB_ACTION_PATH/scripts/setup-environment.sh
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:18.8097626Z ^[[36;1mbash $GITHUB_ACTION_PATH/scripts/setup-environment.sh^[[0m
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:18.8142819Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:18.8144252Z env:
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:18.8145373Z   SNOWFLAKE_ACCOUNT: IFYVIIU-XZB26474
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:18.8146586Z   SNOWFLAKE_USER: NORTHSTAR_CI
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:18.8147649Z ##[endgroup]
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:18.8351625Z ##[end-action id=__snowflakedb_snowflake-actions.__run;outcome=success;conclusion=success;duration_ms=31]
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:18.8363345Z ##[start-action display=Plan Snowflake CLI install;id=__snowflakedb_snowflake-actions.snow-plan]
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:18.8427673Z ##[group]Run bash $GITHUB_ACTION_PATH/scripts/plan-snowflake-cli-install.sh
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:18.8429699Z ^[[36;1mbash $GITHUB_ACTION_PATH/scripts/plan-snowflake-cli-install.sh^[[0m
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:18.8470549Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:18.8471932Z env:
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:18.8472857Z   SNOWFLAKE_ACCOUNT: IFYVIIU-XZB26474
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:18.8474073Z   SNOWFLAKE_USER: NORTHSTAR_CI
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:18.8475380Z   SF_GITHUB_ACTION: true
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:18.8476450Z   SF_CICD_INTEGRATION_VERSION: v3.5.3
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:18.8477611Z   CLI_VERSION: 3.31.0
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:18.8478584Z   CUSTOM_GITHUB_REF: 
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:18.8479534Z   CLI_ARTIFACT: 
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:18.8480437Z ##[endgroup]
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:18.8632367Z ##[end-action id=__snowflakedb_snowflake-actions.snow-plan;outcome=success;conclusion=success;duration_ms=26]
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:18.8643526Z ##[start-action display=Run astral-sh/setup-uv@681c641aba71e4a1c380be3ab5e12ad51f415867;id=__snowflakedb_snowflake-actions.__astral-sh_setup-uv]
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:18.8864398Z ##[group]Run astral-sh/setup-uv@681c641aba71e4a1c380be3ab5e12ad51f415867
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:18.8866244Z with:
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:18.8867097Z   version: 0.13.5
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:18.8868067Z   activate-environment: false
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:18.8869600Z   working-directory: /home/runner/work/NorthStar-Platform/NorthStar-Platform
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:18.8879853Z   github-token: ***
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:18.8880837Z   enable-cache: auto
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:18.8883049Z   cache-dependency-glob: **/*requirements*.txt
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	**/*requirements*.in
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	**/*constraints*.txt
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	**/*constraints*.in
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	**/pyproject.toml
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	**/uv.lock
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	**/*.py.lock
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:18.8885617Z   restore-cache: true
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:18.8886588Z   save-cache: true
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:18.8887518Z   prune-cache: true
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:18.8888467Z   cache-python: false
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:18.8889504Z   ignore-nothing-to-cache: false
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:18.8890672Z   ignore-empty-workdir: false
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:18.8891775Z   add-problem-matchers: true
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:18.8892868Z   resolution-strategy: highest
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:18.8893898Z env:
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:18.8894908Z   SNOWFLAKE_ACCOUNT: IFYVIIU-XZB26474
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:18.8896094Z   SNOWFLAKE_USER: NORTHSTAR_CI
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:18.8897163Z   SF_GITHUB_ACTION: true
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:18.8898221Z   SF_CICD_INTEGRATION_VERSION: v3.5.3
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:18.8899613Z ##[endgroup]
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:19.0519514Z (node:2917) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:19.0524185Z (Use `node --trace-deprecation ...` to show where the warning was created)
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:19.0716076Z manifest-file not provided, reading from local file.
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:19.0766585Z manifest-file does not contain version 0.13.5, arch x86_64, platform unknown-linux-gnu. Falling back to GitHub releases.
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:19.0770199Z Downloading uv from "https://github.com/astral-sh/uv/releases/download/0.13.5/uv-x86_64-unknown-linux-gnu.tar.gz" ...
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:19.3630659Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/2fe285b3-d51b-4099-acbe-952a79102e7c -f /home/runner/work/_temp/52ad9be0-8ea5-445f-bf9b-d168791cd44c
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:19.5855206Z Added /home/runner/.local/bin to the path
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:19.5860405Z Added /opt/hostedtoolcache/uv/0.13.5/x86_64 to the path
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:19.5863902Z Set UV_PYTHON_INSTALL_DIR to /home/runner/work/_temp/uv-python-dir
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:19.5867591Z Added /home/runner/work/_temp/uv-python-dir to the path
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:19.5892182Z Set UV_CACHE_DIR to /home/runner/work/_temp/setup-uv-cache
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:19.5894114Z Successfully installed uv version 0.13.5
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:19.5905080Z Searching files using cache dependency glob: /home/runner/work/NorthStar-Platform/NorthStar-Platform/**/*requirements*.txt,/home/runner/work/NorthStar-Platform/NorthStar-Platform/**/*requirements*.in,/home/runner/work/NorthStar-Platform/NorthStar-Platform/**/*constraints*.txt,/home/runner/work/NorthStar-Platform/NorthStar-Platform/**/*constraints*.in,/home/runner/work/NorthStar-Platform/NorthStar-Platform/**/pyproject.toml,/home/runner/work/NorthStar-Platform/NorthStar-Platform/**/uv.lock,/home/runner/work/NorthStar-Platform/NorthStar-Platform/**/*.py.lock
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:19.6532844Z /home/runner/work/NorthStar-Platform/NorthStar-Platform/snowflake/tests/requirements.txt
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:19.6556613Z Found 1 files to hash.
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:19.7275141Z Trying to restore uv cache from GitHub Actions cache with key: setup-uv-2-x86_64-unknown-linux-gnu-ubuntu-26.04-3.14.4-pruned-a1fe10ffc8d0bdd3aed52a36605645ff5e8368b5e18b8c86d657de5aecdbf29a
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:19.8318880Z Cache hit for: setup-uv-2-x86_64-unknown-linux-gnu-ubuntu-26.04-3.14.4-pruned-a1fe10ffc8d0bdd3aed52a36605645ff5e8368b5e18b8c86d657de5aecdbf29a
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:19.8436805Z (node:2917) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:20.3028647Z Received 5629481 of 5629481 (100.0%), 15.0 MBs/sec
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:20.3029887Z Cache Size: ~5 MB (5629481 B)
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:20.3197138Z [command]/usr/bin/tar -xf /home/runner/work/_temp/d01763ef-026e-411e-b190-b40044d6801d/cache.tzst -P -C /home/runner/work/NorthStar-Platform/NorthStar-Platform --use-compress-program unzstd
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:20.3617164Z Cache restored successfully
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:20.3624216Z uv cache restored from GitHub Actions cache with key: setup-uv-2-x86_64-unknown-linux-gnu-ubuntu-26.04-3.14.4-pruned-a1fe10ffc8d0bdd3aed52a36605645ff5e8368b5e18b8c86d657de5aecdbf29a
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:20.4271362Z ##[end-action id=__snowflakedb_snowflake-actions.__astral-sh_setup-uv;outcome=success;conclusion=success;duration_ms=1562]
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:20.4278452Z ##[start-action display=Install Snowflake CLI;id=__snowflakedb_snowflake-actions.__run_2]
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:20.4309183Z ##[group]Run bash $GITHUB_ACTION_PATH/scripts/install-snowflake-cli.sh
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:20.4309779Z ^[[36;1mbash $GITHUB_ACTION_PATH/scripts/install-snowflake-cli.sh^[[0m
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:20.4351282Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:20.4351728Z env:
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:20.4352023Z   SNOWFLAKE_ACCOUNT: IFYVIIU-XZB26474
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:20.4352404Z   SNOWFLAKE_USER: NORTHSTAR_CI
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:20.4352989Z   SF_GITHUB_ACTION: true
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:20.4353306Z   SF_CICD_INTEGRATION_VERSION: v3.5.3
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:20.4353721Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:20.4354199Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:20.4354824Z   CLI_VERSION: 3.31.0
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:20.4355118Z   CUSTOM_GITHUB_REF: 
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:20.4355408Z   CLI_ARTIFACT: 
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:20.4355678Z ##[endgroup]
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:20.4494858Z Installing Snowflake CLI 3.31.0
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:20.5717830Z Downloading cpython-3.11.17-linux-x86_64-gnu (download) (29.1MiB)
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:21.3068608Z  Downloaded cpython-3.11.17-linux-x86_64-gnu (download)
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:21.4934944Z Resolved 70 packages in 63ms
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:21.5318410Z Downloading pygments (1.2MiB)
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:21.5327339Z Downloading snowflake-cli (1.1MiB)
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:21.5330530Z Downloading botocore (16.9MiB)
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:21.5332302Z Downloading snowflake-snowpark-python (1.8MiB)
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:21.5336702Z Downloading snowflake-connector-python (2.8MiB)
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:21.5343770Z Downloading cryptography (4.7MiB)
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:21.5424250Z Downloading snowflake-core (1.5MiB)
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:21.5426415Z Downloading pip (1.7MiB)
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:21.5430025Z Downloading pydantic-core (2.0MiB)
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:21.7540599Z  Downloaded pydantic-core
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:21.7645808Z  Downloaded snowflake-cli
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:21.7698099Z  Downloaded pygments
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:21.7719247Z  Downloaded snowflake-snowpark-python
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:21.7735620Z  Downloaded pip
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:21.7955699Z  Downloaded snowflake-connector-python
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:21.7985886Z  Downloaded cryptography
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:21.8081485Z  Downloaded snowflake-core
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:21.9131364Z  Downloaded botocore
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:21.9133564Z Prepared 70 packages in 417ms
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:22.0363063Z Installed 70 packages in 122ms
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:22.0364066Z  + annotated-types==0.8.0
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:22.0364728Z  + asn1crypto==1.5.1
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:22.0365165Z  + backports-tarfile==1.2.0
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:22.0365658Z  + boto3==1.45.8
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:22.0366318Z  + botocore==1.45.8
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:22.0366945Z  + certifi==2026.11.20
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:22.0367546Z  + cffi==2.1.1
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:22.0368383Z  + charset-normalizer==3.5.3
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:22.0369212Z  + click==8.1.8
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:22.0369859Z  + cloudpickle==3.1.1
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:22.0370602Z  + configobj==5.0.9
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:22.0374337Z  + cryptography==51.0.1
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:22.0375487Z  + filelock==3.32.7
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:22.0375921Z  + gitdb==4.0.12
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:22.0376314Z  + gitpython==3.2.0
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:22.0376691Z  + id==1.5.0
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:22.0377044Z  + idna==3.22
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:22.0377432Z  + importlib-metadata==10.2.0
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:22.0377905Z  + jaraco-classes==3.4.0
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:22.0378330Z  + jaraco-context==6.1.2
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:22.0378753Z  + jaraco-functools==4.6.0
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:22.0379195Z  + jeepney==0.9.0
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:22.0379560Z  + jinja2==3.1.6
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:22.0379887Z  + jmespath==1.1.0
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:22.0380211Z  + keyring==25.7.0
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:22.0380569Z  + lazy-importer==0.1.0
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:22.0380950Z  + markdown-it-py==4.4.0
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:22.0381336Z  + markupsafe==3.0.4
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:22.0381722Z  + mdurl==0.1.2
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:22.0382090Z  + more-itertools==11.2.1
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:22.0382540Z  + packaging==25.0
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:22.0382912Z  + pip==26.2.2
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:22.0383289Z  + platformdirs==4.16.0
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:22.0383692Z  + pluggy==1.6.0
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:22.0384078Z  + prompt-toolkit==3.0.51
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:22.0384687Z  + protobuf==5.29.6
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:22.0385072Z  + pycparser==3.12
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:22.0385438Z  + pydantic==2.12.5
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:22.0385828Z  + pydantic-core==2.41.5
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:22.0386257Z  + pygments==2.21.1
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:22.0386631Z  + pyjwt==2.15.1
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:22.0387015Z  + pyopenssl==26.5.1
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:22.0387675Z  + python-dateutil==4.0.0
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:22.0388115Z  + python-dotenv==1.2.2
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:22.0388538Z  + pytz==2026.6
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:22.0388933Z  + pyyaml==6.0.2
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:22.0389303Z  + requests==2.33.0
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:22.0389712Z  + requirements-parser==0.13.0
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:22.0390170Z  + rich==14.0.0
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:22.0390539Z  + s3transfer==0.19.5
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:22.0390989Z  + secretstorage==3.5.0
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:22.0391402Z  + setuptools==84.0.0
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:22.0391824Z  + shellingham==1.5.4
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:22.0392218Z  + smmap==5.0.3
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:22.0392606Z  + snowflake-cli==3.31.0
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:22.0393076Z  + snowflake-connector-python==4.7.5
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:22.0393634Z  + snowflake-core==1.10.0
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:22.0394102Z  + snowflake-snowpark-python==1.53.0
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:22.0394788Z  + sortedcontainers==2.4.0
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:22.0395221Z  + tomlkit==0.15.1
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:22.0395591Z  + typer==0.17.3
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:22.0396004Z  + typing-extensions==4.16.0
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:22.0396463Z  + typing-inspection==0.4.5
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:22.0396891Z  + tzdata==2026.6
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:22.0397351Z  + tzlocal==5.4.5
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:22.0397754Z  + urllib3==2.8.1
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:22.0398122Z  + wcwidth==0.9.6
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:22.0398511Z  + websocket-client==1.9.2
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:22.0398932Z  + wheel==0.48.0
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:22.0399306Z  + zipp==4.1.2
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:22.0405422Z Installed 1 executable: snow
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:25.6853238Z Snowflake CLI version: 3.31.0
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:26.0679303Z New version of Snowflake CLI available. Newest: 3.36.0, current: 3.31.0
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:26.3007854Z ##[end-action id=__snowflakedb_snowflake-actions.__run_2;outcome=success;conclusion=success;duration_ms=5872]
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:26.3012666Z ##[start-action display=Set up config.toml;id=__snowflakedb_snowflake-actions.__run_3]
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:26.3035132Z ##[group]Run bash $GITHUB_ACTION_PATH/scripts/setup-config-file.sh
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:26.3035676Z ^[[36;1mbash $GITHUB_ACTION_PATH/scripts/setup-config-file.sh^[[0m
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:26.3073567Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:26.3073956Z env:
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:26.3074200Z   SNOWFLAKE_ACCOUNT: IFYVIIU-XZB26474
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:26.3074733Z   SNOWFLAKE_USER: NORTHSTAR_CI
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:26.3075019Z   SF_GITHUB_ACTION: true
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:26.3075283Z   SF_CICD_INTEGRATION_VERSION: v3.5.3
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:26.3075662Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:26.3076261Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:26.3076609Z   SF_CICD_CLI_SOURCE: network
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:26.3076879Z   CONFIG_FILE_PATH: ./config.toml
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:26.3077150Z ##[endgroup]
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:26.3148973Z Provided file ./config.toml not found, using default config file.
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:26.3158388Z ##[end-action id=__snowflakedb_snowflake-actions.__run_3;outcome=success;conclusion=success;duration_ms=14]
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:26.3161994Z ##[start-action display=Set up workload identity authentication (Snowflake CLI);id=__snowflakedb_snowflake-actions.__run_4]
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:26.3182687Z ##[group]Run bash $GITHUB_ACTION_PATH/scripts/configure-snowflake-oidc.sh
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:26.3183223Z ^[[36;1mbash $GITHUB_ACTION_PATH/scripts/configure-snowflake-oidc.sh^[[0m
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:26.3217076Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:26.3217469Z env:
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:26.3217706Z   SNOWFLAKE_ACCOUNT: IFYVIIU-XZB26474
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:26.3218016Z   SNOWFLAKE_USER: NORTHSTAR_CI
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:26.3218283Z   SF_GITHUB_ACTION: true
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:26.3218553Z   SF_CICD_INTEGRATION_VERSION: v3.5.3
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:26.3218935Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:26.3219369Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:26.3219705Z   SF_CICD_CLI_SOURCE: network
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:26.3220001Z   OIDC_TOKEN_NAME: SNOWFLAKE_TOKEN
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:26.3220446Z   OIDC_AUDIENCE: 
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:26.3220666Z ##[endgroup]
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:26.5271445Z Minted GitHub OIDC token into $SNOWFLAKE_TOKEN (audience: snowflakecomputing.com).
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:26.5289416Z ##[end-action id=__snowflakedb_snowflake-actions.__run_4;outcome=success;conclusion=success;duration_ms=212]
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:26.5293865Z ##[start-action display=Output Snowflake CLI version;id=__snowflakedb_snowflake-actions.snowflake-cli-version]
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:26.5327314Z ##[group]Run bash $GITHUB_ACTION_PATH/scripts/output-snowflake-cli-version.sh
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:26.5328341Z ^[[36;1mbash $GITHUB_ACTION_PATH/scripts/output-snowflake-cli-version.sh^[[0m
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:26.5382407Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:26.5383063Z env:
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:26.5383465Z   SNOWFLAKE_ACCOUNT: IFYVIIU-XZB26474
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:26.5384023Z   SNOWFLAKE_USER: NORTHSTAR_CI
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:26.5384801Z   SF_GITHUB_ACTION: true
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:26.5385308Z   SF_CICD_INTEGRATION_VERSION: v3.5.3
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:26.5386033Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:26.5386809Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:26.5387437Z   SF_CICD_CLI_SOURCE: network
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:26.5425121Z   SNOWFLAKE_TOKEN: ***
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:26.5425448Z   SF_CICD_AUTH_TYPE: oidc
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:26.5425748Z   SNOWFLAKE_AUDIENCE: snowflakecomputing.com
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:26.5426097Z   SNOWFLAKE_AUTHENTICATOR: WORKLOAD_IDENTITY
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:26.5426472Z   SNOWFLAKE_WORKLOAD_IDENTITY_PROVIDER: OIDC
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:26.5426776Z ##[endgroup]
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:27.9163212Z Snowflake CLI: Snowflake CLI version: 3.31.0
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:27.9179073Z ##[end-action id=__snowflakedb_snowflake-actions.snowflake-cli-version;outcome=success;conclusion=success;duration_ms=1388]
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:27.9182468Z ##[start-action display=Set up Cortex Code action environment;id=__snowflakedb_snowflake-actions.__run_5]
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:27.9189302Z ##[end-action id=__snowflakedb_snowflake-actions.__run_5;outcome=skipped;conclusion=skipped;duration_ms=0]
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:27.9192557Z ##[start-action display=Validate Cortex Code inputs;id=__snowflakedb_snowflake-actions.__run_6]
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:27.9196830Z ##[end-action id=__snowflakedb_snowflake-actions.__run_6;outcome=skipped;conclusion=skipped;duration_ms=0]
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:27.9199690Z ##[start-action display=Install Cortex Code CLI;id=__snowflakedb_snowflake-actions.cortex-install]
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:27.9204983Z ##[end-action id=__snowflakedb_snowflake-actions.cortex-install;outcome=skipped;conclusion=skipped;duration_ms=0]
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:27.9209965Z ##[start-action display=Pin specific Cortex Code version;id=__snowflakedb_snowflake-actions.__run_7]
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:27.9232792Z ##[end-action id=__snowflakedb_snowflake-actions.__run_7;outcome=skipped;conclusion=skipped;duration_ms=0]
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:27.9236569Z ##[start-action display=Set up workload identity authentication (Cortex Code);id=__snowflakedb_snowflake-actions.__run_8]
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:27.9240801Z ##[end-action id=__snowflakedb_snowflake-actions.__run_8;outcome=skipped;conclusion=skipped;duration_ms=0]
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:27.9243694Z ##[start-action display=Configure Cortex Code connection;id=__snowflakedb_snowflake-actions.__run_9]
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:27.9247834Z ##[end-action id=__snowflakedb_snowflake-actions.__run_9;outcome=skipped;conclusion=skipped;duration_ms=0]
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:27.9249948Z ##[start-action display=Output Cortex Code version;id=__snowflakedb_snowflake-actions.cortex-version]
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:27.9253672Z ##[end-action id=__snowflakedb_snowflake-actions.cortex-version;outcome=skipped;conclusion=skipped;duration_ms=0]
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:27.9257044Z ##[start-action display=Run Cortex Code prompt;id=__snowflakedb_snowflake-actions.__run_10]
+test-train-evaluate	Run snowflakedb/snowflake-actions@v3	2026-12-24T04:53:27.9265853Z ##[end-action id=__snowflakedb_snowflake-actions.__run_10;outcome=skipped;conclusion=skipped;duration_ms=0]
+test-train-evaluate	Run actions/setup-python@v6	﻿2026-12-24T04:53:27.9377012Z ##[group]Run actions/setup-python@v6
+test-train-evaluate	Run actions/setup-python@v6	2026-12-24T04:53:27.9377360Z with:
+test-train-evaluate	Run actions/setup-python@v6	2026-12-24T04:53:27.9377597Z   python-version: 3.12
+test-train-evaluate	Run actions/setup-python@v6	2026-12-24T04:53:27.9377862Z   check-latest: false
+test-train-evaluate	Run actions/setup-python@v6	2026-12-24T04:53:27.9380423Z   token: ***
+test-train-evaluate	Run actions/setup-python@v6	2026-12-24T04:53:27.9380674Z   update-environment: true
+test-train-evaluate	Run actions/setup-python@v6	2026-12-24T04:53:27.9380959Z   allow-prereleases: false
+test-train-evaluate	Run actions/setup-python@v6	2026-12-24T04:53:27.9381242Z   freethreaded: false
+test-train-evaluate	Run actions/setup-python@v6	2026-12-24T04:53:27.9381492Z env:
+test-train-evaluate	Run actions/setup-python@v6	2026-12-24T04:53:27.9381728Z   SNOWFLAKE_ACCOUNT: IFYVIIU-XZB26474
+test-train-evaluate	Run actions/setup-python@v6	2026-12-24T04:53:27.9382045Z   SNOWFLAKE_USER: NORTHSTAR_CI
+test-train-evaluate	Run actions/setup-python@v6	2026-12-24T04:53:27.9382333Z   SF_GITHUB_ACTION: true
+test-train-evaluate	Run actions/setup-python@v6	2026-12-24T04:53:27.9382606Z   SF_CICD_INTEGRATION_VERSION: v3.5.3
+test-train-evaluate	Run actions/setup-python@v6	2026-12-24T04:53:27.9382980Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+test-train-evaluate	Run actions/setup-python@v6	2026-12-24T04:53:27.9383414Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+test-train-evaluate	Run actions/setup-python@v6	2026-12-24T04:53:27.9383755Z   SF_CICD_CLI_SOURCE: network
+test-train-evaluate	Run actions/setup-python@v6	2026-12-24T04:53:27.9415087Z   SNOWFLAKE_TOKEN: ***
+test-train-evaluate	Run actions/setup-python@v6	2026-12-24T04:53:27.9415356Z   SF_CICD_AUTH_TYPE: oidc
+test-train-evaluate	Run actions/setup-python@v6	2026-12-24T04:53:27.9415684Z   SNOWFLAKE_AUDIENCE: snowflakecomputing.com
+test-train-evaluate	Run actions/setup-python@v6	2026-12-24T04:53:27.9416035Z   SNOWFLAKE_AUTHENTICATOR: WORKLOAD_IDENTITY
+test-train-evaluate	Run actions/setup-python@v6	2026-12-24T04:53:27.9416378Z   SNOWFLAKE_WORKLOAD_IDENTITY_PROVIDER: OIDC
+test-train-evaluate	Run actions/setup-python@v6	2026-12-24T04:53:27.9416686Z ##[endgroup]
+test-train-evaluate	Run actions/setup-python@v6	2026-12-24T04:53:28.0712744Z ##[group]Installed versions
+test-train-evaluate	Run actions/setup-python@v6	2026-12-24T04:53:28.0840196Z Successfully set up CPython (3.12.16)
+test-train-evaluate	Run actions/setup-python@v6	2026-12-24T04:53:28.0841074Z ##[endgroup]
+test-train-evaluate	Install test requirements	﻿2026-12-24T04:53:28.0932568Z ##[group]Run pip install -r snowflake/tests/requirements.txt
+test-train-evaluate	Install test requirements	2026-12-24T04:53:28.0933089Z ^[[36;1mpip install -r snowflake/tests/requirements.txt^[[0m
+test-train-evaluate	Install test requirements	2026-12-24T04:53:28.1003078Z shell: /usr/bin/bash -e {0}
+test-train-evaluate	Install test requirements	2026-12-24T04:53:28.1003528Z env:
+test-train-evaluate	Install test requirements	2026-12-24T04:53:28.1003898Z   SNOWFLAKE_ACCOUNT: IFYVIIU-XZB26474
+test-train-evaluate	Install test requirements	2026-12-24T04:53:28.1004399Z   SNOWFLAKE_USER: NORTHSTAR_CI
+test-train-evaluate	Install test requirements	2026-12-24T04:53:28.1005077Z   SF_GITHUB_ACTION: true
+test-train-evaluate	Install test requirements	2026-12-24T04:53:28.1005603Z   SF_CICD_INTEGRATION_VERSION: v3.5.3
+test-train-evaluate	Install test requirements	2026-12-24T04:53:28.1006216Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+test-train-evaluate	Install test requirements	2026-12-24T04:53:28.1006909Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+test-train-evaluate	Install test requirements	2026-12-24T04:53:28.1007471Z   SF_CICD_CLI_SOURCE: network
+test-train-evaluate	Install test requirements	2026-12-24T04:53:28.1069325Z   SNOWFLAKE_TOKEN: ***
+test-train-evaluate	Install test requirements	2026-12-24T04:53:28.1069742Z   SF_CICD_AUTH_TYPE: oidc
+test-train-evaluate	Install test requirements	2026-12-24T04:53:28.1070196Z   SNOWFLAKE_AUDIENCE: snowflakecomputing.com
+test-train-evaluate	Install test requirements	2026-12-24T04:53:28.1070748Z   SNOWFLAKE_AUTHENTICATOR: WORKLOAD_IDENTITY
+test-train-evaluate	Install test requirements	2026-12-24T04:53:28.1071277Z   SNOWFLAKE_WORKLOAD_IDENTITY_PROVIDER: OIDC
+test-train-evaluate	Install test requirements	2026-12-24T04:53:28.1071932Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+test-train-evaluate	Install test requirements	2026-12-24T04:53:28.1072946Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+test-train-evaluate	Install test requirements	2026-12-24T04:53:28.1073709Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+test-train-evaluate	Install test requirements	2026-12-24T04:53:28.1074376Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+test-train-evaluate	Install test requirements	2026-12-24T04:53:28.1075204Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+test-train-evaluate	Install test requirements	2026-12-24T04:53:28.1075891Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+test-train-evaluate	Install test requirements	2026-12-24T04:53:28.1076458Z ##[endgroup]
+test-train-evaluate	Install test requirements	2026-12-24T04:53:29.1179557Z Collecting snowflake-connector-python==5.4.0 (from -r snowflake/tests/requirements.txt (line 3))
+test-train-evaluate	Install test requirements	2026-12-24T04:53:29.1416634Z   Downloading snowflake_connector_python-5.4.0-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (7.3 kB)
+test-train-evaluate	Install test requirements	2026-12-24T04:53:29.1758967Z Collecting pytest (from -r snowflake/tests/requirements.txt (line 4))
+test-train-evaluate	Install test requirements	2026-12-24T04:53:29.1795385Z   Downloading pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+test-train-evaluate	Install test requirements	2026-12-24T04:53:29.3606749Z Collecting cryptography>=46.0.5 (from snowflake-connector-python==5.4.0->-r snowflake/tests/requirements.txt (line 3))
+test-train-evaluate	Install test requirements	2026-12-24T04:53:29.3642496Z   Downloading cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl.metadata (4.5 kB)
+test-train-evaluate	Install test requirements	2026-12-24T04:53:29.5007009Z Collecting protobuf<7,>=6.32.1 (from snowflake-connector-python==5.4.0->-r snowflake/tests/requirements.txt (line 3))
+test-train-evaluate	Install test requirements	2026-12-24T04:53:29.5041145Z   Downloading protobuf-6.33.6-cp39-abi3-manylinux2014_x86_64.whl.metadata (593 bytes)
+test-train-evaluate	Install test requirements	2026-12-24T04:53:29.5383424Z Collecting pytz (from snowflake-connector-python==5.4.0->-r snowflake/tests/requirements.txt (line 3))
+test-train-evaluate	Install test requirements	2026-12-24T04:53:29.5417067Z   Downloading pytz-2026.6-py2.py3-none-any.whl.metadata (22 kB)
+test-train-evaluate	Install test requirements	2026-12-24T04:53:29.5575190Z Collecting tomlkit>=0.13 (from snowflake-connector-python==5.4.0->-r snowflake/tests/requirements.txt (line 3))
+test-train-evaluate	Install test requirements	2026-12-24T04:53:29.5611124Z   Downloading tomlkit-0.15.3-py3-none-any.whl.metadata (3.4 kB)
+test-train-evaluate	Install test requirements	2026-12-24T04:53:29.5715876Z Collecting iniconfig>=2 (from pytest->-r snowflake/tests/requirements.txt (line 4))
+test-train-evaluate	Install test requirements	2026-12-24T04:53:29.5749498Z   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+test-train-evaluate	Install test requirements	2026-12-24T04:53:29.5886319Z Collecting packaging>=24 (from pytest->-r snowflake/tests/requirements.txt (line 4))
+test-train-evaluate	Install test requirements	2026-12-24T04:53:29.5922360Z   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+test-train-evaluate	Install test requirements	2026-12-24T04:53:29.6035801Z Collecting pluggy<2,>=1.6 (from pytest->-r snowflake/tests/requirements.txt (line 4))
+test-train-evaluate	Install test requirements	2026-12-24T04:53:29.6069005Z   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+test-train-evaluate	Install test requirements	2026-12-24T04:53:29.6242358Z Collecting pygments>=2.15 (from pytest->-r snowflake/tests/requirements.txt (line 4))
+test-train-evaluate	Install test requirements	2026-12-24T04:53:29.6277054Z   Downloading pygments-2.21.1-py3-none-any.whl.metadata (2.5 kB)
+test-train-evaluate	Install test requirements	2026-12-24T04:53:29.7265659Z Collecting cffi>=2.0.0 (from cryptography>=46.0.5->snowflake-connector-python==5.4.0->-r snowflake/tests/requirements.txt (line 3))
+test-train-evaluate	Install test requirements	2026-12-24T04:53:29.7301766Z   Downloading cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.5 kB)
+test-train-evaluate	Install test requirements	2026-12-24T04:53:29.7416892Z Collecting pycparser (from cffi>=2.0.0->cryptography>=46.0.5->snowflake-connector-python==5.4.0->-r snowflake/tests/requirements.txt (line 3))
+test-train-evaluate	Install test requirements	2026-12-24T04:53:29.7453757Z   Downloading pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+test-train-evaluate	Install test requirements	2026-12-24T04:53:29.7540729Z Downloading snowflake_connector_python-5.4.0-cp312-cp312-manylinux_2_28_x86_64.whl (17.9 MB)
+test-train-evaluate	Install test requirements	2026-12-24T04:53:29.8183020Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 17.9/17.9 MB 304.6 MB/s  0:00:00
+test-train-evaluate	Install test requirements	2026-12-24T04:53:29.8220398Z Downloading protobuf-6.33.6-cp39-abi3-manylinux2014_x86_64.whl (323 kB)
+test-train-evaluate	Install test requirements	2026-12-24T04:53:29.8281390Z Downloading pytest-9.2.0-py3-none-any.whl (411 kB)
+test-train-evaluate	Install test requirements	2026-12-24T04:53:29.8342135Z Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+test-train-evaluate	Install test requirements	2026-12-24T04:53:29.8395687Z Downloading cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl (4.9 MB)
+test-train-evaluate	Install test requirements	2026-12-24T04:53:29.8554689Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.9/4.9 MB 353.9 MB/s  0:00:00
+test-train-evaluate	Install test requirements	2026-12-24T04:53:29.8590905Z Downloading cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (221 kB)
+test-train-evaluate	Install test requirements	2026-12-24T04:53:29.8648026Z Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+test-train-evaluate	Install test requirements	2026-12-24T04:53:29.8697674Z Downloading packaging-26.4-py3-none-any.whl (140 kB)
+test-train-evaluate	Install test requirements	2026-12-24T04:53:29.8752095Z Downloading pygments-2.21.1-py3-none-any.whl (1.3 MB)
+test-train-evaluate	Install test requirements	2026-12-24T04:53:29.8814202Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 247.3 MB/s  0:00:00
+test-train-evaluate	Install test requirements	2026-12-24T04:53:29.8848646Z Downloading tomlkit-0.15.3-py3-none-any.whl (55 kB)
+test-train-evaluate	Install test requirements	2026-12-24T04:53:29.8900070Z Downloading pycparser-3.12-py3-none-any.whl (62 kB)
+test-train-evaluate	Install test requirements	2026-12-24T04:53:29.8956283Z Downloading pytz-2026.6-py2.py3-none-any.whl (506 kB)
+test-train-evaluate	Install test requirements	2026-12-24T04:53:30.0217917Z Installing collected packages: pytz, tomlkit, pygments, pycparser, protobuf, pluggy, packaging, iniconfig, pytest, cffi, cryptography, snowflake-connector-python
+test-train-evaluate	Install test requirements	2026-12-24T04:53:32.0404140Z 
+test-train-evaluate	Install test requirements	2026-12-24T04:53:32.0422328Z Successfully installed cffi-2.1.1 cryptography-51.0.1 iniconfig-2.3.1 packaging-26.4 pluggy-1.7.0 protobuf-6.33.6 pycparser-3.12 pygments-2.21.1 pytest-9.2.0 pytz-2026.6 snowflake-connector-python-5.4.0 tomlkit-0.15.3
+test-train-evaluate	Test: data and features	﻿2026-12-24T04:53:32.1088736Z ##[group]Run pytest snowflake/tests/test_data.py snowflake/tests/test_features.py -v
+test-train-evaluate	Test: data and features	2026-12-24T04:53:32.1089452Z ^[[36;1mpytest snowflake/tests/test_data.py snowflake/tests/test_features.py -v^[[0m
+test-train-evaluate	Test: data and features	2026-12-24T04:53:32.1127416Z shell: /usr/bin/bash -e {0}
+test-train-evaluate	Test: data and features	2026-12-24T04:53:32.1127699Z env:
+test-train-evaluate	Test: data and features	2026-12-24T04:53:32.1127934Z   SNOWFLAKE_ACCOUNT: IFYVIIU-XZB26474
+test-train-evaluate	Test: data and features	2026-12-24T04:53:32.1128240Z   SNOWFLAKE_USER: NORTHSTAR_CI
+test-train-evaluate	Test: data and features	2026-12-24T04:53:32.1128514Z   SF_GITHUB_ACTION: true
+test-train-evaluate	Test: data and features	2026-12-24T04:53:32.1128772Z   SF_CICD_INTEGRATION_VERSION: v3.5.3
+test-train-evaluate	Test: data and features	2026-12-24T04:53:32.1129139Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+test-train-evaluate	Test: data and features	2026-12-24T04:53:32.1129559Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+test-train-evaluate	Test: data and features	2026-12-24T04:53:32.1129901Z   SF_CICD_CLI_SOURCE: network
+test-train-evaluate	Test: data and features	2026-12-24T04:53:32.1161432Z   SNOWFLAKE_TOKEN: ***
+test-train-evaluate	Test: data and features	2026-12-24T04:53:32.1161712Z   SF_CICD_AUTH_TYPE: oidc
+test-train-evaluate	Test: data and features	2026-12-24T04:53:32.1162018Z   SNOWFLAKE_AUDIENCE: snowflakecomputing.com
+test-train-evaluate	Test: data and features	2026-12-24T04:53:32.1162385Z   SNOWFLAKE_AUTHENTICATOR: WORKLOAD_IDENTITY
+test-train-evaluate	Test: data and features	2026-12-24T04:53:32.1162750Z   SNOWFLAKE_WORKLOAD_IDENTITY_PROVIDER: OIDC
+test-train-evaluate	Test: data and features	2026-12-24T04:53:32.1163117Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+test-train-evaluate	Test: data and features	2026-12-24T04:53:32.1163594Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+test-train-evaluate	Test: data and features	2026-12-24T04:53:32.1164059Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+test-train-evaluate	Test: data and features	2026-12-24T04:53:32.1164565Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+test-train-evaluate	Test: data and features	2026-12-24T04:53:32.1165131Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+test-train-evaluate	Test: data and features	2026-12-24T04:53:32.1165552Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+test-train-evaluate	Test: data and features	2026-12-24T04:53:32.1165911Z ##[endgroup]
+test-train-evaluate	Test: data and features	2026-12-24T04:53:32.7363068Z ============================= test session starts ==============================
+test-train-evaluate	Test: data and features	2026-12-24T04:53:32.7364696Z platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /opt/hostedtoolcache/Python/3.12.16/x64/bin/python
+test-train-evaluate	Test: data and features	2026-12-24T04:53:32.7365914Z cachedir: .pytest_cache
+test-train-evaluate	Test: data and features	2026-12-24T04:53:32.7366662Z rootdir: /home/runner/work/NorthStar-Platform/NorthStar-Platform
+test-train-evaluate	Test: data and features	2026-12-24T04:53:32.7786467Z collecting ... collected 28 items
+test-train-evaluate	Test: data and features	2026-12-24T04:53:32.7786844Z 
+test-train-evaluate	Test: data and features	2026-12-24T04:53:34.9087012Z snowflake/tests/test_data.py::TestRawData::test_schema PASSED            [  3%]
+test-train-evaluate	Test: data and features	2026-12-24T04:53:35.1820338Z snowflake/tests/test_data.py::TestRawData::test_rows_per_customer_plausible PASSED [  7%]
+test-train-evaluate	Test: data and features	2026-12-24T04:53:35.3370416Z snowflake/tests/test_data.py::TestRawData::test_contains_defects_to_clean PASSED [ 10%]
+test-train-evaluate	Test: data and features	2026-12-24T04:53:35.5679712Z snowflake/tests/test_data.py::TestRawData::test_contains_mixed_date_formats PASSED [ 14%]
+test-train-evaluate	Test: data and features	2026-12-24T04:53:36.3833012Z snowflake/tests/test_data.py::TestProcessedData::test_schema PASSED      [ 17%]
+test-train-evaluate	Test: data and features	2026-12-24T04:53:36.5320861Z snowflake/tests/test_data.py::TestProcessedData::test_cleaning_rules_held PASSED [ 21%]
+test-train-evaluate	Test: data and features	2026-12-24T04:53:36.6961834Z snowflake/tests/test_data.py::TestProcessedData::test_order_value_in_range PASSED [ 25%]
+test-train-evaluate	Test: data and features	2026-12-24T04:53:36.8041355Z snowflake/tests/test_data.py::TestProcessedData::test_channel_values_valid PASSED [ 28%]
+test-train-evaluate	Test: data and features	2026-12-24T04:53:37.1442796Z snowflake/tests/test_data.py::TestProcessedData::test_transaction_grain_preserved PASSED [ 32%]
+test-train-evaluate	Test: data and features	2026-12-24T04:53:37.2713185Z snowflake/tests/test_data.py::TestProcessedData::test_latest_contract_run_passed PASSED [ 35%]
+test-train-evaluate	Test: data and features	2026-12-24T04:53:38.0481753Z snowflake/tests/test_data.py::TestFeatures::test_schema PASSED           [ 39%]
+test-train-evaluate	Test: data and features	2026-12-24T04:53:38.1533024Z snowflake/tests/test_data.py::TestFeatures::test_one_row_per_customer_per_date PASSED [ 42%]
+test-train-evaluate	Test: data and features	2026-12-24T04:53:38.2949658Z snowflake/tests/test_data.py::TestFeatures::test_no_nulls PASSED         [ 46%]
+test-train-evaluate	Test: data and features	2026-12-24T04:53:38.4010790Z snowflake/tests/test_data.py::TestFeatures::test_all_tiers_present PASSED [ 50%]
+test-train-evaluate	Test: data and features	2026-12-24T04:53:38.5128657Z snowflake/tests/test_data.py::TestFeatures::test_bounded_features_in_range PASSED [ 53%]
+test-train-evaluate	Test: data and features	2026-12-24T04:53:38.6219962Z snowflake/tests/test_data.py::TestFeatures::test_frequency_windows_are_monotonic PASSED [ 57%]
+test-train-evaluate	Test: data and features	2026-12-24T04:53:38.9880261Z snowflake/tests/test_data.py::TestFeatures::test_churn_label_binary_and_rate_plausible PASSED [ 60%]
+test-train-evaluate	Test: data and features	2026-12-24T04:53:39.8637175Z snowflake/tests/test_data.py::TestFeatures::test_label_not_trivially_separable PASSED [ 64%]
+test-train-evaluate	Test: data and features	2026-12-24T04:53:40.0077467Z snowflake/tests/test_data.py::TestFeatures::test_recency_within_observation_window PASSED [ 67%]
+test-train-evaluate	Test: data and features	2026-12-24T04:53:40.2438316Z snowflake/tests/test_data.py::TestFeatures::test_features_are_fresh PASSED [ 71%]
+test-train-evaluate	Test: data and features	2026-12-24T04:53:46.0899056Z snowflake/tests/test_features.py::test_normal_customer PASSED            [ 75%]
+test-train-evaluate	Test: data and features	2026-12-24T04:53:46.0905495Z snowflake/tests/test_features.py::test_purchase_after_as_of_date_is_ignored PASSED [ 78%]
+test-train-evaluate	Test: data and features	2026-12-24T04:53:46.0911670Z snowflake/tests/test_features.py::test_single_transaction PASSED         [ 82%]
+test-train-evaluate	Test: data and features	2026-12-24T04:53:46.0918129Z snowflake/tests/test_features.py::test_customer_with_no_purchases_gets_no_row PASSED [ 85%]
+test-train-evaluate	Test: data and features	2026-12-24T04:53:46.0924251Z snowflake/tests/test_features.py::test_no_recent_purchases_gives_zero_basket_not_an_error PASSED [ 89%]
+test-train-evaluate	Test: data and features	2026-12-24T04:53:46.0930402Z snowflake/tests/test_features.py::test_unknown_category_is_not_counted PASSED [ 92%]
+test-train-evaluate	Test: data and features	2026-12-24T04:53:46.0936650Z snowflake/tests/test_features.py::test_tier_boundary PASSED              [ 96%]
+test-train-evaluate	Test: data and features	2026-12-24T04:53:46.2656288Z snowflake/tests/test_features.py::test_rule_based_risk_score PASSED      [100%]
+test-train-evaluate	Test: data and features	2026-12-24T04:53:46.2656919Z 
+test-train-evaluate	Test: data and features	2026-12-24T04:53:46.2657192Z ============================= 28 passed in 13.52s ==============================
+test-train-evaluate	Note when training starts	﻿2026-12-24T04:53:46.3048430Z ##[group]Run echo "at=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
+test-train-evaluate	Note when training starts	2026-12-24T04:53:46.3049409Z ^[[36;1mecho "at=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"^[[0m
+test-train-evaluate	Note when training starts	2026-12-24T04:53:46.3090795Z shell: /usr/bin/bash -e {0}
+test-train-evaluate	Note when training starts	2026-12-24T04:53:46.3091098Z env:
+test-train-evaluate	Note when training starts	2026-12-24T04:53:46.3091339Z   SNOWFLAKE_ACCOUNT: IFYVIIU-XZB26474
+test-train-evaluate	Note when training starts	2026-12-24T04:53:46.3091664Z   SNOWFLAKE_USER: NORTHSTAR_CI
+test-train-evaluate	Note when training starts	2026-12-24T04:53:46.3091967Z   SF_GITHUB_ACTION: true
+test-train-evaluate	Note when training starts	2026-12-24T04:53:46.3092233Z   SF_CICD_INTEGRATION_VERSION: v3.5.3
+test-train-evaluate	Note when training starts	2026-12-24T04:53:46.3092613Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+test-train-evaluate	Note when training starts	2026-12-24T04:53:46.3093052Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+test-train-evaluate	Note when training starts	2026-12-24T04:53:46.3093392Z   SF_CICD_CLI_SOURCE: network
+test-train-evaluate	Note when training starts	2026-12-24T04:53:46.3124825Z   SNOWFLAKE_TOKEN: ***
+test-train-evaluate	Note when training starts	2026-12-24T04:53:46.3125120Z   SF_CICD_AUTH_TYPE: oidc
+test-train-evaluate	Note when training starts	2026-12-24T04:53:46.3125414Z   SNOWFLAKE_AUDIENCE: snowflakecomputing.com
+test-train-evaluate	Note when training starts	2026-12-24T04:53:46.3125768Z   SNOWFLAKE_AUTHENTICATOR: WORKLOAD_IDENTITY
+test-train-evaluate	Note when training starts	2026-12-24T04:53:46.3126154Z   SNOWFLAKE_WORKLOAD_IDENTITY_PROVIDER: OIDC
+test-train-evaluate	Note when training starts	2026-12-24T04:53:46.3126528Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+test-train-evaluate	Note when training starts	2026-12-24T04:53:46.3126985Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+test-train-evaluate	Note when training starts	2026-12-24T04:53:46.3127449Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+test-train-evaluate	Note when training starts	2026-12-24T04:53:46.3127880Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+test-train-evaluate	Note when training starts	2026-12-24T04:53:46.3128512Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+test-train-evaluate	Note when training starts	2026-12-24T04:53:46.3128934Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+test-train-evaluate	Note when training starts	2026-12-24T04:53:46.3129291Z ##[endgroup]
+test-train-evaluate	Build: train a candidate in Snowflake	﻿2026-12-24T04:53:46.3313496Z ##[group]Run snow sql -x -f snowflake/sql/06-train.sql -D "repo=${GITHUB_WORKSPACE}" -D "commit=${GITHUB_SHA}"
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:46.3314321Z ^[[36;1msnow sql -x -f snowflake/sql/06-train.sql -D "repo=${GITHUB_WORKSPACE}" -D "commit=${GITHUB_SHA}"^[[0m
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:46.3350441Z shell: /usr/bin/bash -e {0}
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:46.3350720Z env:
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:46.3350954Z   SNOWFLAKE_ACCOUNT: IFYVIIU-XZB26474
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:46.3351263Z   SNOWFLAKE_USER: NORTHSTAR_CI
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:46.3351530Z   SF_GITHUB_ACTION: true
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:46.3351792Z   SF_CICD_INTEGRATION_VERSION: v3.5.3
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:46.3352159Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:46.3352595Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:46.3352939Z   SF_CICD_CLI_SOURCE: network
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:46.3384404Z   SNOWFLAKE_TOKEN: ***
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:46.3384855Z   SF_CICD_AUTH_TYPE: oidc
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:46.3385150Z   SNOWFLAKE_AUDIENCE: snowflakecomputing.com
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:46.3385515Z   SNOWFLAKE_AUTHENTICATOR: WORKLOAD_IDENTITY
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:46.3385840Z   SNOWFLAKE_WORKLOAD_IDENTITY_PROVIDER: OIDC
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:46.3386213Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:46.3386670Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:46.3387123Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:46.3387534Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:46.3387946Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:46.3388360Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:46.3388718Z ##[endgroup]
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:49.3237527Z USE ROLE ML_ENGINEER;
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:49.4717013Z +----------------------------------+
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:49.4717633Z | status                           |
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:49.4718205Z |----------------------------------|
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:49.4718798Z | Statement executed successfully. |
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:49.4719409Z +----------------------------------+
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:49.4723571Z USE WAREHOUSE NORTHSTAR_DS_WH;
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:49.6009532Z +----------------------------------+
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:49.6010363Z | status                           |
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:49.6010864Z |----------------------------------|
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:49.6011343Z | Statement executed successfully. |
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:49.6011800Z +----------------------------------+
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:49.6014719Z USE SCHEMA NORTHSTAR_DEV.ML;
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:49.7541103Z +----------------------------------+
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:49.7541662Z | status                           |
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:49.7542127Z |----------------------------------|
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:49.7542650Z | Statement executed successfully. |
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:49.7543143Z +----------------------------------+
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:49.7546976Z CREATE STAGE IF NOT EXISTS CODE COMMENT = 'Python source used by procedures in this schema';
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:49.9749105Z +-------------------------------------------+
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:49.9749751Z | status                                    |
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:49.9750293Z |-------------------------------------------|
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:49.9750859Z | CODE already exists, statement succeeded. |
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:49.9751435Z +-------------------------------------------+
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:49.9756242Z PUT 'file:///home/runner/work/NorthStar-Platform/NorthStar-Platform/snowflake/models/churn/train.py' @CODE/churn AUTO_COMPRESS = FALSE OVERWRITE = TRUE;
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:50.8269213Z +----------------------------------------------------------------------------------------------------------------+
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:50.8270277Z | source   | target   | source_size | target_size | source_compression | target_compression | status   | message |
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:50.8271411Z |----------+----------+-------------+-------------+--------------------+--------------------+----------+---------|
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:50.8272149Z | train.py | train.py | 57811       | 57824       | NONE               | NONE               | UPLOADED |         |
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:50.8273549Z +----------------------------------------------------------------------------------------------------------------+
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:50.8279493Z CREATE TABLE IF NOT EXISTS TRAINING_RUNS (
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:50.8280234Z   run_at          TIMESTAMP_LTZ NOT NULL,
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:50.8280898Z   model_version   VARCHAR,                 
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:50.8281723Z   gates_passed    BOOLEAN       NOT NULL,
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:50.8282370Z   metrics         VARIANT       NOT NULL,
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:50.8283011Z   slices          VARIANT       NOT NULL,
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:50.8283687Z   hyperparameters VARIANT       NOT NULL,
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:50.8284367Z   data_query_id   VARCHAR       NOT NULL   
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:50.8285208Z );
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:50.9901630Z +----------------------------------------------------+
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:50.9902403Z | status                                             |
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:50.9903012Z |----------------------------------------------------|
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:50.9903749Z | TRAINING_RUNS already exists, statement succeeded. |
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:50.9904408Z +----------------------------------------------------+
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:50.9908438Z ALTER TABLE TRAINING_RUNS ADD COLUMN IF NOT EXISTS commit_sha VARCHAR;
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.1637632Z +----------------------------------+
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.1638247Z | status                           |
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.1638606Z |----------------------------------|
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.1638948Z | Statement executed successfully. |
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.1639355Z +----------------------------------+
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.1643325Z DROP PROCEDURE IF EXISTS TRAIN_CHURN_MODEL();
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2745496Z +---------------------------------------------------------------------------+
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2746411Z | status                                                                    |
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2747281Z |---------------------------------------------------------------------------|
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2747987Z | Drop statement executed successfully (TRAIN_CHURN_MODEL already dropped). |
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2755298Z +---------------------------------------------------------------------------+
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2770191Z CREATE OR REPLACE PROCEDURE TRAIN_CHURN_MODEL(commit_sha VARCHAR)
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2770915Z   RETURNS VARIANT
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2771334Z   LANGUAGE PYTHON
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2771804Z   RUNTIME_VERSION = '3.12'
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2772192Z 
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2772205Z 
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2772749Z   PACKAGES = ('snowflake-snowpark-python', 'snowflake-ml-python==2.11.0', 'xgboost==3.4.1',
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2773996Z               'scikit-learn==1.9.1', 'pandas==2.3.3', 'numpy', 'matplotlib', 'boto3')
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2775082Z   IMPORTS = ('@CODE/churn/train.py')
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2775601Z   HANDLER = 'run'
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2776057Z   EXECUTE AS CALLER
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2776486Z AS $$
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2776939Z import json, os, sys
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2777528Z from datetime import datetime, timezone
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2778160Z os.environ["MPLCONFIGDIR"] = "/tmp"
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2778538Z 
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2778731Z import numpy as np
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2779192Z import xgboost as xgb
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2779773Z from sklearn.model_selection import train_test_split
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2780665Z from snowflake.ml.feature_store import CreationMode, FeatureStore
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2781504Z from snowflake.ml.registry import Registry
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2781914Z import train
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2782073Z 
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2782211Z def load_training_set(session):
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2782723Z     """Labels joined to the features as they stood on the label's own as-of date."""
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2784026Z     fs = FeatureStore(session, database="NORTHSTAR_DEV", name="FEATURES",
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2784828Z                       default_warehouse="NORTHSTAR_DS_WH",
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2785319Z                       creation_mode=CreationMode.FAIL_IF_NOT_EXIST)
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2786041Z     labels = session.table("NORTHSTAR_DEV.FEATURES.CHURN_LABELS")
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2786550Z     training = fs.generate_training_set(
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2786927Z         spine_df=labels,
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2787276Z         features=[fs.get_feature_view("CUSTOMER_CHURN_FEATURES", "V1")],
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2787772Z         spine_timestamp_col="AS_OF_DATE", spine_label_cols=["CHURN_LABEL"])
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2788281Z     # Keep the exact rows this model saw. The split below depends on row order.
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2788854Z     training.write.mode("overwrite").save_as_table("NORTHSTAR_DEV.ML.CHURN_TRAINING_SET")
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2789396Z     query_id = session.sql("SELECT LAST_QUERY_ID()").collect()[0][0]
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2789922Z     # When those rows were written. The table is overwritten by every run, but Time Travel
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2790498Z     # can read it as it stood at this moment (AT (TIMESTAMP => ...)) while retention lasts.
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2791118Z     written_at = session.sql("SELECT CURRENT_TIMESTAMP()::VARCHAR").collect()[0][0]
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2791721Z     df = session.table("NORTHSTAR_DEV.ML.CHURN_TRAINING_SET").order_by("CUSTOMER_ID").to_pandas()
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2792226Z     df.columns = [c.lower() for c in df.columns]
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2792564Z     return df, query_id, written_at
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2792750Z 
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2792868Z def run(session, commit_sha):
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2793137Z     if not commit_sha:
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2793591Z         raise ValueError("Pass the commit that holds this code, or a label such as 'local-uncommitted'")
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2794215Z     # The AWS run's settings: depth 4, eta 0.1, everything else train.py's default.
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2795014Z     sys.argv = ["train.py", "--artifacts-bucket", "unused", "--max-depth", "4", "--eta", "0.1"]
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2795478Z     args = train.parse_args()
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2795845Z     features = train.resolve_feature_columns(include_risk_score=False)
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2796144Z 
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2796291Z     df, query_id, written_at = load_training_set(session)
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2796674Z     X, y, df = train.preprocess_features(df, features)
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2796903Z 
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2797156Z     # Same two splits as train.py main(): 30% test, then an early-stopping slice of the rest.
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2797676Z     fit, test = train_test_split(np.arange(len(y)), test_size=0.30,
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2798093Z                                  random_state=args.seed, stratify=y)
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2798498Z     tr, stop = train_test_split(fit, test_size=args.inner_val_size,
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2798906Z                                 random_state=args.seed, stratify=y[fit])
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2799158Z 
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2799369Z     model = train.train_model(X[tr], y[tr], X[stop], y[stop], args, features)
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2799825Z     proba = train.predict_proba(model, X[test], features)
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2800305Z     baseline = train.train_recency_baseline(X[tr], y[tr], X[test], features, args.seed)
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2800848Z     metrics, failures = train.evaluate_model(y[test], proba, baseline)
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2801299Z     metrics["val_auc_inner"] = round(float(model.best_score), 4)
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2801804Z     slices = train.evaluate_slices(y[test], proba, df[train.SLICE_COLUMN].values[test],
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2802362Z                                    train.top_fraction_mask(proba, 0.10), metrics["recall_top10"])
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2802783Z     best = int(model.best_iteration)
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2803193Z     params = {"max_depth": args.max_depth, "eta": args.eta, "best_iteration": best,
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2803724Z               "scale_pos_weight": args.resolved_scale_pos_weight, "seed": args.seed,
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2804350Z               "xgboost_version": xgb.__version__, "n_customers": len(df)}
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2804858Z 
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2805097Z     # Lineage: the AWS lab put the training data's location and time, the commit and the
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2805806Z     # metrics on each model package. Here the same facts go on each model version (inside
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2806318Z     # its metadata, next to the metrics) and into TRAINING_RUNS.
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2806693Z     lineage = {"commit_sha": commit_sha,
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2807100Z                "feature_view": "NORTHSTAR_DEV.FEATURES.CUSTOMER_CHURN_FEATURES V1",
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2807571Z                "training_table": "NORTHSTAR_DEV.ML.CHURN_TRAINING_SET",
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2807964Z                "training_rows_written_at": written_at,
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2808299Z                "training_query_id": query_id}
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2808500Z 
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2808602Z     version = None
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2808842Z     if not failures:
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2809201Z         # Keep only the trees up to the best round, so a plain predict() call scores
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2809685Z         # exactly what was evaluated. Prove it before registering.
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2810062Z         final = model[: best + 1]
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2810450Z         check = final.predict(xgb.DMatrix(X[test], feature_names=features))
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2810883Z         if not np.allclose(check, proba, atol=1e-6):
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2811348Z             raise RuntimeError("The trimmed model does not reproduce the evaluated scores")
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2811884Z         version = datetime.now(timezone.utc).strftime("V%Y%m%d_%H%M%S")
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2812389Z         Registry(session, database_name="NORTHSTAR_DEV", schema_name="ML").log_model(
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2812919Z             final, model_name="CHURN_MODEL", version_name=version,
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2813304Z             sample_input_data=df[features].head(100),
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2813654Z             conda_dependencies=["xgboost==3.4.1"],
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2813985Z             target_platforms=["WAREHOUSE"],
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2814311Z             metrics={**metrics, "lineage": lineage},
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2814978Z             comment="Candidate. Not in production until MODEL_APPROVER promotes it.")
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2815307Z 
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2815576Z     row = [version, not failures, json.dumps(metrics), json.dumps(slices), json.dumps(params),
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2816046Z            query_id, commit_sha]
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2816393Z     session.sql("""INSERT INTO NORTHSTAR_DEV.ML.TRAINING_RUNS
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2816870Z           (run_at, model_version, gates_passed, metrics, slices, hyperparameters,
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2817287Z            data_query_id, commit_sha)
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2817732Z         SELECT CURRENT_TIMESTAMP(), ?, ?, PARSE_JSON(?), PARSE_JSON(?), PARSE_JSON(?), ?, ?""",
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2818182Z         params=row).collect()
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2818564Z     return {"version": version, "gate_failures": failures, "metrics": metrics,
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2819006Z             "parameters": params, "lineage": lineage}
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.2819312Z $$;
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.7019697Z +--------------------------------------------------+
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.7020484Z | status                                           |
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.7021103Z |--------------------------------------------------|
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.7021887Z | Function TRAIN_CHURN_MODEL successfully created. |
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.7022666Z +--------------------------------------------------+
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:53:51.7026344Z CALL TRAIN_CHURN_MODEL('76579bc032839ad68c720c26c6e5ced398f27789');
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:54:38.2963506Z +--------------------------------------------------------------------------+
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:54:38.2964769Z | TRAIN_CHURN_MODEL                                                        |
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:54:38.2965680Z |--------------------------------------------------------------------------|
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:54:38.2967000Z | {                                                                        |
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:54:38.2967798Z |   "gate_failures": [],                                                   |
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:54:38.2969154Z |   "lineage": {                                                           |
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:54:38.2970076Z |     "commit_sha": "76579bc032839ad68c720c26c6e5ced398f27789",            |
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:54:38.2971063Z |     "feature_view": "NORTHSTAR_DEV.FEATURES.CUSTOMER_CHURN_FEATURES V1", |
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:54:38.2972053Z |     "training_query_id": "01c94706-030e-54b7-0034-f043003de47a",         |
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:54:38.2973032Z |     "training_rows_written_at": "2026-12-23 20:54:09.014 -0800",         |
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:54:38.2973991Z |     "training_table": "NORTHSTAR_DEV.ML.CHURN_TRAINING_SET"              |
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:54:38.2975083Z |   },                                                                     |
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:54:38.2975875Z |   "metrics": {                                                           |
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:54:38.2976756Z |     "auc_roc": 7.806000000000000e-01,                                    |
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:54:38.2977664Z |     "auc_vs_baseline": 6.030000000000000e-02,                            |
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:54:38.2978584Z |     "baseline_auc": 7.203000000000001e-01,                               |
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:54:38.2979466Z |     "confusion_p050": {                                                  |
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:54:38.2980273Z |       "fn": 225,                                                         |
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:54:38.2981017Z |       "fp": 659,                                                         |
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:54:38.2981766Z |       "tn": 1681,                                                        |
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:54:38.2982519Z |       "tp": 435                                                          |
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:54:38.2983250Z |     },                                                                   |
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:54:38.2984104Z |     "confusion_top10": {                                                 |
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:54:38.2985407Z |       "fn": 447,                                                         |
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:54:38.2986086Z |       "fp": 87,                                                          |
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:54:38.2986799Z |       "tn": 2253,                                                        |
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:54:38.2987485Z |       "tp": 213                                                          |
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:54:38.2987909Z |     },                                                                   |
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:54:38.2988315Z |     "eval_timestamp": "2026-12-24T04:54:20.261055+00:00",                |
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:54:38.2988773Z |     "lift_ci_high": 7.920000000000001e-02,                               |
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:54:38.2989229Z |     "lift_ci_low": 4.140000000000000e-02,                                |
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:54:38.2989648Z |     "n_top10": 300,                                                      |
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:54:38.2990057Z |     "n_val_samples": 3000,                                               |
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:54:38.2990495Z |     "positive_rate_val": 2.200000000000000e-01,                          |
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:54:38.2990953Z |     "precision_top10": 7.100000000000000e-01,                            |
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:54:38.2991395Z |     "recall_top10": 3.227000000000000e-01,                               |
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:54:38.2991836Z |     "top10_cutoff": 6.466000000000000e-01,                               |
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:54:38.2992274Z |     "val_auc_inner": 7.793000000000000e-01                               |
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:54:38.2992659Z |   },                                                                     |
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:54:38.2993032Z |   "parameters": {                                                        |
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:54:38.2993452Z |     "best_iteration": 50,                                                |
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:54:38.2993878Z |     "eta": 1.000000000000000e-01,                                        |
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:54:38.2994758Z |     "max_depth": 4,                                                      |
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:54:38.2995496Z |     "n_customers": 9999,                                                 |
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:54:38.2996259Z |     "scale_pos_weight": 3.544690603514133e+00,                           |
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:54:38.2996677Z |     "seed": 42,                                                          |
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:54:38.2997090Z |     "xgboost_version": "3.4.1"                                           |
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:54:38.2997479Z |   },                                                                     |
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:54:38.2997868Z |   "version": "V20261224_045423"                                          |
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:54:38.2998263Z | }                                                                        |
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:54:38.2998643Z +--------------------------------------------------------------------------+
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:54:38.2999029Z SHOW VERSIONS IN MODEL CHURN_MODEL;
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:54:40.0064090Z +--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:54:40.0076121Z | created_on                       | name             | aliases             | comment                                                                                                                               | database_name | schema_name | model_name  | is_default_version | functions   | metadata                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | user_data | model_attributes                                                                                     | size  | environment                                                                                                                                                                                                                                                                     | runnable_in   | inference_services |
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:54:40.0088015Z |----------------------------------+------------------+---------------------+---------------------------------------------------------------------------------------------------------------------------------------+---------------+-------------+-------------+--------------------+-------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+-----------+------------------------------------------------------------------------------------------------------+-------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+---------------+--------------------|
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:54:40.0102355Z | 2026-12-23 14:42:34.525000-08:00 | V20261223_224142 | ["DEFAULT","FIRST"] | Candidate. Not in production until MODEL_APPROVER promotes it.                                                                        | NORTHSTAR_DEV | ML          | CHURN_MODEL | true               | ["PREDICT"] | {"metrics": {"auc_roc": 0.7806, "precision_top10": 0.71, "recall_top10": 0.3227, "auc_vs_baseline": 0.0603, "baseline_auc": 0.7203, "lift_ci_low": 0.0414, "lift_ci_high": 0.0792, "positive_rate_val": 0.22, "n_val_samples": 3000, "n_top10": 300, "top10_cutoff": 0.6466, "confusion_top10": {"tn": 2253, "fp": 87, "fn": 447, "tp": 213}, "confusion_p050": {"tn": 1681, "fp": 659, "fn": 225, "tp": 435}, "eval_timestamp": "2026-12-23T22:41:39.105901+00:00", "val_auc_inner": 0.7793}, "snowpark_ml_schema_version": "2024-01-01"}                                                                                                                                                                                                                                                                                                                                | {}        | {"framework":"xgboost","task":"TABULAR_BINARY_CLASSIFICATION","client":"snowflake-ml-python 2.11.0"} | 85792 | {"default":{"python_version":"3.12","cuda_version":"12.4","snowflake-ml-python_version":"2.11.0","has_pip_requirements":false,"conda_channels":["https://repo.anaconda.com/pkgs/snowflake","nodefaults"],"has_pip_artifact_repository":false,"target_platforms":["WAREHOUSE"]}} | ["WAREHOUSE"] | []                 |
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:54:40.0116955Z | 2026-12-23 19:44:15.277000-08:00 | V20261224_034401 | []                  | Candidate. Not in production until MODEL_APPROVER promotes it.                                                                        | NORTHSTAR_DEV | ML          | CHURN_MODEL | false              | ["PREDICT"] | {"metrics": {"auc_roc": 0.7806, "precision_top10": 0.71, "recall_top10": 0.3227, "auc_vs_baseline": 0.0603, "baseline_auc": 0.7203, "lift_ci_low": 0.0414, "lift_ci_high": 0.0792, "positive_rate_val": 0.22, "n_val_samples": 3000, "n_top10": 300, "top10_cutoff": 0.6466, "confusion_top10": {"tn": 2253, "fp": 87, "fn": 447, "tp": 213}, "confusion_p050": {"tn": 1681, "fp": 659, "fn": 225, "tp": 435}, "eval_timestamp": "2026-12-24T03:43:58.742305+00:00", "val_auc_inner": 0.7793}, "snowpark_ml_schema_version": "2024-01-01"}                                                                                                                                                                                                                                                                                                                                | {}        | {"framework":"xgboost","task":"TABULAR_BINARY_CLASSIFICATION","client":"snowflake-ml-python 2.11.0"} | 85792 | {"default":{"python_version":"3.12","cuda_version":"12.4","snowflake-ml-python_version":"2.11.0","has_pip_requirements":false,"conda_channels":["https://repo.anaconda.com/pkgs/snowflake","nodefaults"],"has_pip_artifact_repository":false,"target_platforms":["WAREHOUSE"]}} | ["WAREHOUSE"] | []                 |
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:54:40.0131941Z | 2026-12-23 19:57:19.852000-08:00 | V20261224_035705 | []                  | Candidate. Not in production until MODEL_APPROVER promotes it.                                                                        | NORTHSTAR_DEV | ML          | CHURN_MODEL | false              | ["PREDICT"] | {"metrics": {"auc_roc": 0.7806, "precision_top10": 0.71, "recall_top10": 0.3227, "auc_vs_baseline": 0.0603, "baseline_auc": 0.7203, "lift_ci_low": 0.0414, "lift_ci_high": 0.0792, "positive_rate_val": 0.22, "n_val_samples": 3000, "n_top10": 300, "top10_cutoff": 0.6466, "confusion_top10": {"tn": 2253, "fp": 87, "fn": 447, "tp": 213}, "confusion_p050": {"tn": 1681, "fp": 659, "fn": 225, "tp": 435}, "eval_timestamp": "2026-12-24T03:57:02.688454+00:00", "val_auc_inner": 0.7793}, "snowpark_ml_schema_version": "2024-01-01"}                                                                                                                                                                                                                                                                                                                                | {}        | {"framework":"xgboost","task":"TABULAR_BINARY_CLASSIFICATION","client":"snowflake-ml-python 2.11.0"} | 85792 | {"default":{"python_version":"3.12","cuda_version":"12.4","snowflake-ml-python_version":"2.11.0","has_pip_requirements":false,"conda_channels":["https://repo.anaconda.com/pkgs/snowflake","nodefaults"],"has_pip_artifact_repository":false,"target_platforms":["WAREHOUSE"]}} | ["WAREHOUSE"] | []                 |
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:54:40.0145330Z | 2026-12-23 20:08:26.159000-08:00 | V20261224_040814 | []                  | Candidate. Not in production until MODEL_APPROVER promotes it.                                                                        | NORTHSTAR_DEV | ML          | CHURN_MODEL | false              | ["PREDICT"] | {"metrics": {"auc_roc": 0.7806, "precision_top10": 0.71, "recall_top10": 0.3227, "auc_vs_baseline": 0.0603, "baseline_auc": 0.7203, "lift_ci_low": 0.0414, "lift_ci_high": 0.0792, "positive_rate_val": 0.22, "n_val_samples": 3000, "n_top10": 300, "top10_cutoff": 0.6466, "confusion_top10": {"tn": 2253, "fp": 87, "fn": 447, "tp": 213}, "confusion_p050": {"tn": 1681, "fp": 659, "fn": 225, "tp": 435}, "eval_timestamp": "2026-12-24T04:08:11.528972+00:00", "val_auc_inner": 0.7793}, "snowpark_ml_schema_version": "2024-01-01"}                                                                                                                                                                                                                                                                                                                                | {}        | {"framework":"xgboost","task":"TABULAR_BINARY_CLASSIFICATION","client":"snowflake-ml-python 2.11.0"} | 85792 | {"default":{"python_version":"3.12","cuda_version":"12.4","snowflake-ml-python_version":"2.11.0","has_pip_requirements":false,"conda_channels":["https://repo.anaconda.com/pkgs/snowflake","nodefaults"],"has_pip_artifact_repository":false,"target_platforms":["WAREHOUSE"]}} | ["WAREHOUSE"] | []                 |
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:54:40.0154097Z | 2026-12-23 20:26:18.038000-08:00 | V20261224_042605 | []                  | Candidate. Not in production until MODEL_APPROVER promotes it.                                                                        | NORTHSTAR_DEV | ML          | CHURN_MODEL | false              | ["PREDICT"] | {"metrics": {"auc_roc": 0.7806, "precision_top10": 0.71, "recall_top10": 0.3227, "auc_vs_baseline": 0.0603, "baseline_auc": 0.7203, "lift_ci_low": 0.0414, "lift_ci_high": 0.0792, "positive_rate_val": 0.22, "n_val_samples": 3000, "n_top10": 300, "top10_cutoff": 0.6466, "confusion_top10": {"tn": 2253, "fp": 87, "fn": 447, "tp": 213}, "confusion_p050": {"tn": 1681, "fp": 659, "fn": 225, "tp": 435}, "eval_timestamp": "2026-12-24T04:26:02.825597+00:00", "val_auc_inner": 0.7793, "lineage": {"commit_sha": "local-uncommitted", "feature_view": "NORTHSTAR_DEV.FEATURES.CUSTOMER_CHURN_FEATURES V1", "training_table": "NORTHSTAR_DEV.ML.CHURN_TRAINING_SET", "training_rows_written_at": "2026-12-23 20:25:51.443 -0800", "training_query_id": "01c946e9-030e-54b8-0034-f043003f83ea"}}, "snowpark_ml_schema_version": "2024-01-01"}                        | {}        | {"framework":"xgboost","task":"TABULAR_BINARY_CLASSIFICATION","client":"snowflake-ml-python 2.11.0"} | 85792 | {"default":{"python_version":"3.12","cuda_version":"12.4","snowflake-ml-python_version":"2.11.0","has_pip_requirements":false,"conda_channels":["https://repo.anaconda.com/pkgs/snowflake","nodefaults"],"has_pip_artifact_repository":false,"target_platforms":["WAREHOUSE"]}} | ["WAREHOUSE"] | []                 |
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:54:40.0163494Z | 2026-12-23 20:33:56.383000-08:00 | V20261224_043344 | []                  | Candidate. Not in production until MODEL_APPROVER promotes it.                                                                        | NORTHSTAR_DEV | ML          | CHURN_MODEL | false              | ["PREDICT"] | {"metrics": {"auc_roc": 0.7806, "precision_top10": 0.71, "recall_top10": 0.3227, "auc_vs_baseline": 0.0603, "baseline_auc": 0.7203, "lift_ci_low": 0.0414, "lift_ci_high": 0.0792, "positive_rate_val": 0.22, "n_val_samples": 3000, "n_top10": 300, "top10_cutoff": 0.6466, "confusion_top10": {"tn": 2253, "fp": 87, "fn": 447, "tp": 213}, "confusion_p050": {"tn": 1681, "fp": 659, "fn": 225, "tp": 435}, "eval_timestamp": "2026-12-24T04:33:41.088922+00:00", "val_auc_inner": 0.7793, "lineage": {"commit_sha": "740e955b25586f498ebdf2a16fb459ac86a754a6", "feature_view": "NORTHSTAR_DEV.FEATURES.CUSTOMER_CHURN_FEATURES V1", "training_table": "NORTHSTAR_DEV.ML.CHURN_TRAINING_SET", "training_rows_written_at": "2026-12-23 20:33:29.116 -0800", "training_query_id": "01c946f1-030e-54b3-0034-f043003df56a"}}, "snowpark_ml_schema_version": "2024-01-01"} | {}        | {"framework":"xgboost","task":"TABULAR_BINARY_CLASSIFICATION","client":"snowflake-ml-python 2.11.0"} | 85792 | {"default":{"python_version":"3.12","cuda_version":"12.4","snowflake-ml-python_version":"2.11.0","has_pip_requirements":false,"conda_channels":["https://repo.anaconda.com/pkgs/snowflake","nodefaults"],"has_pip_artifact_repository":false,"target_platforms":["WAREHOUSE"]}} | ["WAREHOUSE"] | []                 |
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:54:40.0172680Z | 2026-12-23 20:46:16.004000-08:00 | V20261224_044603 | []                  | Candidate. Not in production until MODEL_APPROVER promotes it.                                                                        | NORTHSTAR_DEV | ML          | CHURN_MODEL | false              | ["PREDICT"] | {"metrics": {"auc_roc": 0.7806, "precision_top10": 0.71, "recall_top10": 0.3227, "auc_vs_baseline": 0.0603, "baseline_auc": 0.7203, "lift_ci_low": 0.0414, "lift_ci_high": 0.0792, "positive_rate_val": 0.22, "n_val_samples": 3000, "n_top10": 300, "top10_cutoff": 0.6466, "confusion_top10": {"tn": 2253, "fp": 87, "fn": 447, "tp": 213}, "confusion_p050": {"tn": 1681, "fp": 659, "fn": 225, "tp": 435}, "eval_timestamp": "2026-12-24T04:45:59.828974+00:00", "val_auc_inner": 0.7793, "lineage": {"commit_sha": "bdfc0c30c4dcb59e4b30ef01dcc7a402304d87bd", "feature_view": "NORTHSTAR_DEV.FEATURES.CUSTOMER_CHURN_FEATURES V1", "training_table": "NORTHSTAR_DEV.ML.CHURN_TRAINING_SET", "training_rows_written_at": "2026-12-23 20:45:46.989 -0800", "training_query_id": "01c946fd-030e-54c0-0034-f043003e05d2"}}, "snowpark_ml_schema_version": "2024-01-01"} | {}        | {"framework":"xgboost","task":"TABULAR_BINARY_CLASSIFICATION","client":"snowflake-ml-python 2.11.0"} | 85792 | {"default":{"python_version":"3.12","cuda_version":"12.4","snowflake-ml-python_version":"2.11.0","has_pip_requirements":false,"conda_channels":["https://repo.anaconda.com/pkgs/snowflake","nodefaults"],"has_pip_artifact_repository":false,"target_platforms":["WAREHOUSE"]}} | ["WAREHOUSE"] | []                 |
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:54:40.0184157Z | 2026-12-23 20:50:06.513000-08:00 | V20261224_044953 | []                  | REJECTED by CI: a step failed after it was registered, in https://github.com/dan-wright-1/NorthStar-Platform/actions/runs/51512190173 | NORTHSTAR_DEV | ML          | CHURN_MODEL | false              | ["PREDICT"] | {"metrics": {"auc_roc": 0.7806, "precision_top10": 0.71, "recall_top10": 0.3227, "auc_vs_baseline": 0.0603, "baseline_auc": 0.7203, "lift_ci_low": 0.0414, "lift_ci_high": 0.0792, "positive_rate_val": 0.22, "n_val_samples": 3000, "n_top10": 300, "top10_cutoff": 0.6466, "confusion_top10": {"tn": 2253, "fp": 87, "fn": 447, "tp": 213}, "confusion_p050": {"tn": 1681, "fp": 659, "fn": 225, "tp": 435}, "eval_timestamp": "2026-12-24T04:49:50.378359+00:00", "val_auc_inner": 0.7793, "lineage": {"commit_sha": "54064f44a7d469127be5fef559a411313892245e", "feature_view": "NORTHSTAR_DEV.FEATURES.CUSTOMER_CHURN_FEATURES V1", "training_table": "NORTHSTAR_DEV.ML.CHURN_TRAINING_SET", "training_rows_written_at": "2026-12-23 20:49:37.496 -0800", "training_query_id": "01c94701-030e-54b5-0034-f043003ea3ea"}}, "snowpark_ml_schema_version": "2024-01-01"} | {}        | {"framework":"xgboost","task":"TABULAR_BINARY_CLASSIFICATION","client":"snowflake-ml-python 2.11.0"} | 85792 | {"default":{"python_version":"3.12","cuda_version":"12.4","snowflake-ml-python_version":"2.11.0","has_pip_requirements":false,"conda_channels":["https://repo.anaconda.com/pkgs/snowflake","nodefaults"],"has_pip_artifact_repository":false,"target_platforms":["WAREHOUSE"]}} | ["WAREHOUSE"] | []                 |
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:54:40.0193725Z | 2026-12-23 20:54:34.924000-08:00 | V20261224_045423 | ["LAST"]            | Candidate. Not in production until MODEL_APPROVER promotes it.                                                                        | NORTHSTAR_DEV | ML          | CHURN_MODEL | false              | ["PREDICT"] | {"metrics": {"auc_roc": 0.7806, "precision_top10": 0.71, "recall_top10": 0.3227, "auc_vs_baseline": 0.0603, "baseline_auc": 0.7203, "lift_ci_low": 0.0414, "lift_ci_high": 0.0792, "positive_rate_val": 0.22, "n_val_samples": 3000, "n_top10": 300, "top10_cutoff": 0.6466, "confusion_top10": {"tn": 2253, "fp": 87, "fn": 447, "tp": 213}, "confusion_p050": {"tn": 1681, "fp": 659, "fn": 225, "tp": 435}, "eval_timestamp": "2026-12-24T04:54:20.261055+00:00", "val_auc_inner": 0.7793, "lineage": {"commit_sha": "76579bc032839ad68c720c26c6e5ced398f27789", "feature_view": "NORTHSTAR_DEV.FEATURES.CUSTOMER_CHURN_FEATURES V1", "training_table": "NORTHSTAR_DEV.ML.CHURN_TRAINING_SET", "training_rows_written_at": "2026-12-23 20:54:09.014 -0800", "training_query_id": "01c94706-030e-54b7-0034-f043003de47a"}}, "snowpark_ml_schema_version": "2024-01-01"} | {}        | {"framework":"xgboost","task":"TABULAR_BINARY_CLASSIFICATION","client":"snowflake-ml-python 2.11.0"} | 85792 | {"default":{"python_version":"3.12","cuda_version":"12.4","snowflake-ml-python_version":"2.11.0","has_pip_requirements":false,"conda_channels":["https://repo.anaconda.com/pkgs/snowflake","nodefaults"],"has_pip_artifact_repository":false,"target_platforms":["WAREHOUSE"]}} | ["WAREHOUSE"] | []                 |
+test-train-evaluate	Build: train a candidate in Snowflake	2026-12-24T04:54:40.0201981Z +--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+test-train-evaluate	Note the candidate's version	﻿2026-12-24T04:54:40.4938237Z ##[group]Run version=$(snow sql -x --role ML_ENGINEER --format json -q \
+test-train-evaluate	Note the candidate's version	2026-12-24T04:54:40.4938846Z ^[[36;1mversion=$(snow sql -x --role ML_ENGINEER --format json -q \^[[0m
+test-train-evaluate	Note the candidate's version	2026-12-24T04:54:40.4939573Z ^[[36;1m  "SELECT MAX(model_version) AS model_version FROM NORTHSTAR_DEV.ML.TRAINING_RUNS WHERE run_at >= '${STARTED}'::TIMESTAMP_LTZ" \^[[0m
+test-train-evaluate	Note the candidate's version	2026-12-24T04:54:40.4940369Z ^[[36;1m  | python -c "import json, sys; print(json.load(sys.stdin)[0]['MODEL_VERSION'] or '')")^[[0m
+test-train-evaluate	Note the candidate's version	2026-12-24T04:54:40.4940887Z ^[[36;1mecho "Candidate: ${version:-none registered}"^[[0m
+test-train-evaluate	Note the candidate's version	2026-12-24T04:54:40.4941267Z ^[[36;1mecho "version=${version}" >> "$GITHUB_OUTPUT"^[[0m
+test-train-evaluate	Note the candidate's version	2026-12-24T04:54:40.4978373Z shell: /usr/bin/bash -e {0}
+test-train-evaluate	Note the candidate's version	2026-12-24T04:54:40.4978656Z env:
+test-train-evaluate	Note the candidate's version	2026-12-24T04:54:40.4978901Z   SNOWFLAKE_ACCOUNT: IFYVIIU-XZB26474
+test-train-evaluate	Note the candidate's version	2026-12-24T04:54:40.4979212Z   SNOWFLAKE_USER: NORTHSTAR_CI
+test-train-evaluate	Note the candidate's version	2026-12-24T04:54:40.4979492Z   SF_GITHUB_ACTION: true
+test-train-evaluate	Note the candidate's version	2026-12-24T04:54:40.4979762Z   SF_CICD_INTEGRATION_VERSION: v3.5.3
+test-train-evaluate	Note the candidate's version	2026-12-24T04:54:40.4980127Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+test-train-evaluate	Note the candidate's version	2026-12-24T04:54:40.4980773Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+test-train-evaluate	Note the candidate's version	2026-12-24T04:54:40.4981184Z   SF_CICD_CLI_SOURCE: network
+test-train-evaluate	Note the candidate's version	2026-12-24T04:54:40.5012654Z   SNOWFLAKE_TOKEN: ***
+test-train-evaluate	Note the candidate's version	2026-12-24T04:54:40.5012928Z   SF_CICD_AUTH_TYPE: oidc
+test-train-evaluate	Note the candidate's version	2026-12-24T04:54:40.5013222Z   SNOWFLAKE_AUDIENCE: snowflakecomputing.com
+test-train-evaluate	Note the candidate's version	2026-12-24T04:54:40.5013562Z   SNOWFLAKE_AUTHENTICATOR: WORKLOAD_IDENTITY
+test-train-evaluate	Note the candidate's version	2026-12-24T04:54:40.5013883Z   SNOWFLAKE_WORKLOAD_IDENTITY_PROVIDER: OIDC
+test-train-evaluate	Note the candidate's version	2026-12-24T04:54:40.5014255Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+test-train-evaluate	Note the candidate's version	2026-12-24T04:54:40.5015108Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+test-train-evaluate	Note the candidate's version	2026-12-24T04:54:40.5015582Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+test-train-evaluate	Note the candidate's version	2026-12-24T04:54:40.5016034Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+test-train-evaluate	Note the candidate's version	2026-12-24T04:54:40.5016467Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+test-train-evaluate	Note the candidate's version	2026-12-24T04:54:40.5016892Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+test-train-evaluate	Note the candidate's version	2026-12-24T04:54:40.5017265Z   STARTED: 2026-12-24T04:53:46Z
+test-train-evaluate	Note the candidate's version	2026-12-24T04:54:40.5017539Z ##[endgroup]
+test-train-evaluate	Note the candidate's version	2026-12-24T04:54:43.6653726Z Candidate: V20261224_045423
+test-train-evaluate	Evaluate: model and fairness	﻿2026-12-24T04:54:43.6687222Z ##[group]Run pytest snowflake/tests/test_model.py snowflake/tests/test_fairness.py -v -rw
+test-train-evaluate	Evaluate: model and fairness	2026-12-24T04:54:43.6687946Z ^[[36;1mpytest snowflake/tests/test_model.py snowflake/tests/test_fairness.py -v -rw^[[0m
+test-train-evaluate	Evaluate: model and fairness	2026-12-24T04:54:43.6725681Z shell: /usr/bin/bash -e {0}
+test-train-evaluate	Evaluate: model and fairness	2026-12-24T04:54:43.6725977Z env:
+test-train-evaluate	Evaluate: model and fairness	2026-12-24T04:54:43.6726214Z   SNOWFLAKE_ACCOUNT: IFYVIIU-XZB26474
+test-train-evaluate	Evaluate: model and fairness	2026-12-24T04:54:43.6726702Z   SNOWFLAKE_USER: NORTHSTAR_CI
+test-train-evaluate	Evaluate: model and fairness	2026-12-24T04:54:43.6726983Z   SF_GITHUB_ACTION: true
+test-train-evaluate	Evaluate: model and fairness	2026-12-24T04:54:43.6727244Z   SF_CICD_INTEGRATION_VERSION: v3.5.3
+test-train-evaluate	Evaluate: model and fairness	2026-12-24T04:54:43.6727610Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+test-train-evaluate	Evaluate: model and fairness	2026-12-24T04:54:43.6728028Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+test-train-evaluate	Evaluate: model and fairness	2026-12-24T04:54:43.6728371Z   SF_CICD_CLI_SOURCE: network
+test-train-evaluate	Evaluate: model and fairness	2026-12-24T04:54:43.6760106Z   SNOWFLAKE_TOKEN: ***
+test-train-evaluate	Evaluate: model and fairness	2026-12-24T04:54:43.6760388Z   SF_CICD_AUTH_TYPE: oidc
+test-train-evaluate	Evaluate: model and fairness	2026-12-24T04:54:43.6760680Z   SNOWFLAKE_AUDIENCE: snowflakecomputing.com
+test-train-evaluate	Evaluate: model and fairness	2026-12-24T04:54:43.6761031Z   SNOWFLAKE_AUTHENTICATOR: WORKLOAD_IDENTITY
+test-train-evaluate	Evaluate: model and fairness	2026-12-24T04:54:43.6761392Z   SNOWFLAKE_WORKLOAD_IDENTITY_PROVIDER: OIDC
+test-train-evaluate	Evaluate: model and fairness	2026-12-24T04:54:43.6761762Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+test-train-evaluate	Evaluate: model and fairness	2026-12-24T04:54:43.6762232Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+test-train-evaluate	Evaluate: model and fairness	2026-12-24T04:54:43.6762707Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+test-train-evaluate	Evaluate: model and fairness	2026-12-24T04:54:43.6763122Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+test-train-evaluate	Evaluate: model and fairness	2026-12-24T04:54:43.6763538Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+test-train-evaluate	Evaluate: model and fairness	2026-12-24T04:54:43.6763961Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+test-train-evaluate	Evaluate: model and fairness	2026-12-24T04:54:43.6764314Z ##[endgroup]
+test-train-evaluate	Evaluate: model and fairness	2026-12-24T04:54:43.9427964Z ============================= test session starts ==============================
+test-train-evaluate	Evaluate: model and fairness	2026-12-24T04:54:43.9429245Z platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /opt/hostedtoolcache/Python/3.12.16/x64/bin/python
+test-train-evaluate	Evaluate: model and fairness	2026-12-24T04:54:43.9430247Z cachedir: .pytest_cache
+test-train-evaluate	Evaluate: model and fairness	2026-12-24T04:54:43.9430927Z rootdir: /home/runner/work/NorthStar-Platform/NorthStar-Platform
+test-train-evaluate	Evaluate: model and fairness	2026-12-24T04:54:43.9674676Z collecting ... collected 14 items
+test-train-evaluate	Evaluate: model and fairness	2026-12-24T04:54:43.9675061Z 
+test-train-evaluate	Evaluate: model and fairness	2026-12-24T04:54:44.8641183Z snowflake/tests/test_model.py::TestCandidateRegistered::test_newest_run_passed_its_gates PASSED [  7%]
+test-train-evaluate	Evaluate: model and fairness	2026-12-24T04:54:46.5499879Z snowflake/tests/test_model.py::TestCandidateRegistered::test_version_is_in_the_candidate_model PASSED [ 14%]
+test-train-evaluate	Evaluate: model and fairness	2026-12-24T04:54:48.2562304Z snowflake/tests/test_model.py::TestLineage::test_candidate_records_its_lineage PASSED [ 21%]
+test-train-evaluate	Evaluate: model and fairness	2026-12-24T04:54:48.2569459Z snowflake/tests/test_model.py::TestLineage::test_ci_candidate_names_the_commit_ci_built PASSED [ 28%]
+test-train-evaluate	Evaluate: model and fairness	2026-12-24T04:54:48.2576608Z snowflake/tests/test_model.py::TestStoredMetricsGate::test_precision_top10_meets_threshold PASSED [ 35%]
+test-train-evaluate	Evaluate: model and fairness	2026-12-24T04:54:48.2583282Z snowflake/tests/test_model.py::TestStoredMetricsGate::test_recall_top10_meets_threshold PASSED [ 42%]
+test-train-evaluate	Evaluate: model and fairness	2026-12-24T04:54:48.2602887Z snowflake/tests/test_model.py::TestStoredMetricsGate::test_model_beats_baseline PASSED [ 50%]
+test-train-evaluate	Evaluate: model and fairness	2026-12-24T04:54:48.2603956Z snowflake/tests/test_model.py::TestStoredMetricsGate::test_positive_rate_is_realistic PASSED [ 57%]
+test-train-evaluate	Evaluate: model and fairness	2026-12-24T04:54:55.0924319Z snowflake/tests/test_model.py::TestPredictionOutput::test_scores_are_between_0_and_1_for_every_input PASSED [ 64%]
+test-train-evaluate	Evaluate: model and fairness	2026-12-24T04:54:55.7556996Z snowflake/tests/test_model.py::TestRegressionAgainstChampion::test_new_model_does_not_regress_against_champion PASSED [ 71%]
+test-train-evaluate	Evaluate: model and fairness	2026-12-24T04:54:56.0134028Z snowflake/tests/test_fairness.py::TestSliceCoverage::test_every_loyalty_tier_is_evaluated PASSED [ 78%]
+test-train-evaluate	Evaluate: model and fairness	2026-12-24T04:54:56.0140676Z snowflake/tests/test_fairness.py::TestSliceCoverage::test_slices_account_for_every_held_out_row PASSED [ 85%]
+test-train-evaluate	Evaluate: model and fairness	2026-12-24T04:54:56.0147278Z snowflake/tests/test_fairness.py::TestSliceCoverage::test_tiny_tiers_are_marked_not_hidden PASSED [ 92%]
+test-train-evaluate	Evaluate: model and fairness	2026-12-24T04:54:56.3996464Z snowflake/tests/test_fairness.py::TestRecallParity::test_recall_gap_between_tiers_is_flagged_not_blocking PASSED [100%]
+test-train-evaluate	Evaluate: model and fairness	2026-12-24T04:54:56.3997614Z 
+test-train-evaluate	Evaluate: model and fairness	2026-12-24T04:54:56.3997848Z =============================== warnings summary ===============================
+test-train-evaluate	Evaluate: model and fairness	2026-12-24T04:54:56.3998731Z snowflake/tests/test_model.py::TestRegressionAgainstChampion::test_new_model_does_not_regress_against_champion
+test-train-evaluate	Evaluate: model and fairness	2026-12-24T04:54:56.4000236Z   /home/runner/work/NorthStar-Platform/NorthStar-Platform/snowflake/tests/test_model.py:145: UserWarning: champion V20261223_224142 auc=0.7806; candidate V20261224_045423 auc=0.7806
+test-train-evaluate	Evaluate: model and fairness	2026-12-24T04:54:56.4001670Z     warnings.warn(f"champion {champion['name']} auc={champ_auc:.4f}; "
+test-train-evaluate	Evaluate: model and fairness	2026-12-24T04:54:56.4002072Z 
+test-train-evaluate	Evaluate: model and fairness	2026-12-24T04:54:56.4002542Z snowflake/tests/test_fairness.py::TestRecallParity::test_recall_gap_between_tiers_is_flagged_not_blocking
+test-train-evaluate	Evaluate: model and fairness	2026-12-24T04:54:56.4004054Z   /home/runner/work/NorthStar-Platform/NorthStar-Platform/snowflake/tests/test_fairness.py:73: UserWarning: FAIRNESS FLAG: recall@top10% gap is 28.9 points (> 10): Bronze 0.424 vs Gold 0.135
+test-train-evaluate	Evaluate: model and fairness	2026-12-24T04:54:56.4005510Z     warnings.warn(
+test-train-evaluate	Evaluate: model and fairness	2026-12-24T04:54:56.4005692Z 
+test-train-evaluate	Evaluate: model and fairness	2026-12-24T04:54:56.4005987Z -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+test-train-evaluate	Evaluate: model and fairness	2026-12-24T04:54:56.4006619Z ======================= 14 passed, 2 warnings in 12.44s ========================
+test-train-evaluate	Post Run actions/setup-python@v6	﻿2026-12-24T04:54:56.4416196Z Post job cleanup.
+test-train-evaluate	Post Run snowflakedb/snowflake-actions@v3	﻿2026-12-24T04:54:56.5916706Z Post job cleanup.
+test-train-evaluate	Post Run snowflakedb/snowflake-actions@v3	2026-12-24T04:54:56.5920572Z ##[start-action display=Run astral-sh/setup-uv@681c641aba71e4a1c380be3ab5e12ad51f415867;id=__c240b96b-157c-436a-b077-bb634b008218.__astral-sh_setup-uv]
+test-train-evaluate	Post Run snowflakedb/snowflake-actions@v3	2026-12-24T04:54:56.6018040Z Post job cleanup.
+test-train-evaluate	Post Run snowflakedb/snowflake-actions@v3	2026-12-24T04:54:56.7531866Z UV_CACHE_DIR is already set to /home/runner/work/_temp/setup-uv-cache
+test-train-evaluate	Post Run snowflakedb/snowflake-actions@v3	2026-12-24T04:54:56.7538527Z UV_PYTHON_INSTALL_DIR is already set to  /home/runner/work/_temp/uv-python-dir
+test-train-evaluate	Post Run snowflakedb/snowflake-actions@v3	2026-12-24T04:54:56.7543619Z Cache hit occurred on key setup-uv-2-x86_64-unknown-linux-gnu-ubuntu-26.04-3.14.4-pruned-a1fe10ffc8d0bdd3aed52a36605645ff5e8368b5e18b8c86d657de5aecdbf29a, not saving cache.
+test-train-evaluate	Post Run snowflakedb/snowflake-actions@v3	2026-12-24T04:54:56.7546424Z (node:3279) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+test-train-evaluate	Post Run snowflakedb/snowflake-actions@v3	2026-12-24T04:54:56.7547897Z (Use `node --trace-deprecation ...` to show where the warning was created)
+test-train-evaluate	Post Run snowflakedb/snowflake-actions@v3	2026-12-24T04:54:56.8084893Z ##[end-action id=__c240b96b-157c-436a-b077-bb634b008218.__astral-sh_setup-uv;outcome=success;conclusion=success;duration_ms=216]
+test-train-evaluate	Post Run actions/checkout@v5	﻿2026-12-24T04:54:56.8195118Z Post job cleanup.
+test-train-evaluate	Post Run actions/checkout@v5	2026-12-24T04:54:56.9162513Z [command]/usr/bin/git version
+test-train-evaluate	Post Run actions/checkout@v5	2026-12-24T04:54:56.9208908Z git version 2.56.1
+test-train-evaluate	Post Run actions/checkout@v5	2026-12-24T04:54:56.9253288Z Temporarily overriding HOME='/home/runner/work/_temp/7681acec-ee33-4d7a-9c89-15b568711068' before making global git config changes
+test-train-evaluate	Post Run actions/checkout@v5	2026-12-24T04:54:56.9254896Z Adding repository directory to the temporary git global config as a safe directory
+test-train-evaluate	Post Run actions/checkout@v5	2026-12-24T04:54:56.9258990Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/NorthStar-Platform/NorthStar-Platform
+test-train-evaluate	Post Run actions/checkout@v5	2026-12-24T04:54:56.9300400Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+test-train-evaluate	Post Run actions/checkout@v5	2026-12-24T04:54:56.9338238Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+test-train-evaluate	Post Run actions/checkout@v5	2026-12-24T04:54:56.9690531Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+test-train-evaluate	Post Run actions/checkout@v5	2026-12-24T04:54:56.9726965Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+test-train-evaluate	Post Run actions/checkout@v5	2026-12-24T04:54:57.0069421Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+test-train-evaluate	Post Run actions/checkout@v5	2026-12-24T04:54:57.0117982Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+test-train-evaluate	Complete job	﻿2026-12-24T04:54:57.0557036Z Cleaning up orphan processes

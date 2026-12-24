@@ -1,0 +1,144 @@
+Lab 4 deliberate-failure demo (Snowflake build, badges account IFYVIIU-XZB26474)
+
+Two failures, each followed by its revert. All four commits stay in main's history.
+  Failure 1: a failing DATA test. The run must stop in the Test phase, never train, and
+             leave the candidate model unchanged.
+  Failure 2: a failing MODEL test. Training registers a candidate, Evaluate fails, and the
+             run must mark that candidate REJECTED, which 08-promote-model.sql then refuses.
+Production (CHURN_MODEL_PRODUCTION) must not change at any point.
+
+Each snapshot below was taken with a read-only script: the newest GitHub Actions run and
+its steps, the three newest candidate versions with their comments, and production's
+default version. Taken 2026-12-24.
+
+===== BEFORE  (2026-12-24T04:41:42Z) =====
+--- main is at: 740e955b25586f498ebdf2a16fb459ac86a754a6 Record lineage on every model: commit, feature view and training data
+--- newest CI run: id, commit, conclusion, then each step
+51509848330 740e955b25586f498ebdf2a16fb459ac86a754a6 completed success
+    success	Run actions/checkout@v5
+    success	Run snowflakedb/snowflake-actions@v3
+    success	Run actions/setup-python@v6
+    success	Install test requirements
+    success	Test: data and features
+    success	Note when training starts
+    success	Build: train a candidate in Snowflake
+    success	Note the candidate's version
+    success	Evaluate: model and fairness
+    skipped	Reject the candidate
+--- newest 3 candidate versions (CHURN_MODEL): name, created, comment
+    V20261224_043344 2026-12-23T20:33:56 | Candidate. Not in production until MODEL_APPROVER promotes it.
+    V20261224_042605 2026-12-23T20:26:18 | Candidate. Not in production until MODEL_APPROVER promotes it.
+    V20261224_040814 2026-12-23T20:08:26 | Candidate. Not in production until MODEL_APPROVER promotes it.
+--- production (CHURN_MODEL_PRODUCTION) default version
+    V20261223_224142
+
+===== AFTER FAILURE 1 (failing data test, commit 3add5fc)  (2026-12-24T04:43:33Z) =====
+--- main is at: 3add5fcc779bdd1123183e1637de8edfef676b9e DEMO: add a deliberately failing data test (Lab 4 failure demo 1)
+--- newest CI run: id, commit, conclusion, then each step
+51511373137 3add5fcc779bdd1123183e1637de8edfef676b9e completed failure
+    success	Run actions/checkout@v5
+    success	Run snowflakedb/snowflake-actions@v3
+    success	Run actions/setup-python@v6
+    success	Install test requirements
+    failure	Test: data and features
+    skipped	Note when training starts
+    skipped	Build: train a candidate in Snowflake
+    skipped	Note the candidate's version
+    skipped	Evaluate: model and fairness
+    skipped	Reject the candidate
+--- newest 3 candidate versions (CHURN_MODEL): name, created, comment
+    V20261224_043344 2026-12-23T20:33:56 | Candidate. Not in production until MODEL_APPROVER promotes it.
+    V20261224_042605 2026-12-23T20:26:18 | Candidate. Not in production until MODEL_APPROVER promotes it.
+    V20261224_040814 2026-12-23T20:08:26 | Candidate. Not in production until MODEL_APPROVER promotes it.
+--- production (CHURN_MODEL_PRODUCTION) default version
+    V20261223_224142
+
+===== AFTER REVERT 1  (2026-12-24T04:46:58Z) =====
+--- main is at: bdfc0c30c4dcb59e4b30ef01dcc7a402304d87bd Revert "DEMO: add a deliberately failing data test (Lab 4 failure demo 1)"
+--- newest CI run: id, commit, conclusion, then each step
+51511644871 bdfc0c30c4dcb59e4b30ef01dcc7a402304d87bd completed success
+    success	Run actions/checkout@v5
+    success	Run snowflakedb/snowflake-actions@v3
+    success	Run actions/setup-python@v6
+    success	Install test requirements
+    success	Test: data and features
+    success	Note when training starts
+    success	Build: train a candidate in Snowflake
+    success	Note the candidate's version
+    success	Evaluate: model and fairness
+    skipped	Reject the candidate
+--- newest 3 candidate versions (CHURN_MODEL): name, created, comment
+    V20261224_044603 2026-12-23T20:46:16 | Candidate. Not in production until MODEL_APPROVER promotes it.
+    V20261224_043344 2026-12-23T20:33:56 | Candidate. Not in production until MODEL_APPROVER promotes it.
+    V20261224_042605 2026-12-23T20:26:18 | Candidate. Not in production until MODEL_APPROVER promotes it.
+--- production (CHURN_MODEL_PRODUCTION) default version
+    V20261223_224142
+
+===== AFTER FAILURE 2 (failing model test, commit 54064f4)  (2026-12-24T04:50:54Z) =====
+--- main is at: 54064f44a7d469127be5fef559a411313892245e DEMO: add a deliberately failing model test (Lab 4 failure demo 2)
+--- newest CI run: id, commit, conclusion, then each step
+51512190173 54064f44a7d469127be5fef559a411313892245e completed failure
+    success	Run actions/checkout@v5
+    success	Run snowflakedb/snowflake-actions@v3
+    success	Run actions/setup-python@v6
+    success	Install test requirements
+    success	Test: data and features
+    success	Note when training starts
+    success	Build: train a candidate in Snowflake
+    success	Note the candidate's version
+    failure	Evaluate: model and fairness
+    success	Reject the candidate
+--- newest 3 candidate versions (CHURN_MODEL): name, created, comment
+    V20261224_044953 2026-12-23T20:50:06 | REJECTED by CI: a step failed after it was registered, in https://github.com/dan-wright-1/NorthStar-Platform/actions/runs/51512190173
+    V20261224_044603 2026-12-23T20:46:16 | Candidate. Not in production until MODEL_APPROVER promotes it.
+    V20261224_043344 2026-12-23T20:33:56 | Candidate. Not in production until MODEL_APPROVER promotes it.
+--- production (CHURN_MODEL_PRODUCTION) default version
+    V20261223_224142
+
+===== 08-promote-model.sql's checks on the rejected version V20261224_044953  (2026-12-24T04:52:18Z) =====
+--- a dry-run copy of 08's own checking block, run as MODEL_APPROVER; its four promotion
+--- statements are swapped for a message, so nothing can reach production
++- Error ---------------------------------------------------------------------+
+| -20012 (P0001): 01c94704-030e-5fb5-0034-f043003ff4d2: Uncaught exception of |
+| type 'REJECTED' on line 36 at position 4 : CI rejected that version: see    |
+| its comment in SHOW VERSIONS IN MODEL NORTHSTAR_DEV.ML.CHURN_MODEL. Not     |
+| promoted.                                                                   |
++-----------------------------------------------------------------------------+
+
+===== AFTER REVERT 2  (2026-12-24T04:55:10Z) =====
+--- main is at: 76579bc032839ad68c720c26c6e5ced398f27789 Revert "DEMO: add a deliberately failing model test (Lab 4 failure demo 2)"
+--- newest CI run: id, commit, conclusion, then each step
+51512833248 76579bc032839ad68c720c26c6e5ced398f27789 completed success
+    success	Run actions/checkout@v5
+    success	Run snowflakedb/snowflake-actions@v3
+    success	Run actions/setup-python@v6
+    success	Install test requirements
+    success	Test: data and features
+    success	Note when training starts
+    success	Build: train a candidate in Snowflake
+    success	Note the candidate's version
+    success	Evaluate: model and fairness
+    skipped	Reject the candidate
+--- newest 3 candidate versions (CHURN_MODEL): name, created, comment
+    V20261224_045423 2026-12-23T20:54:34 | Candidate. Not in production until MODEL_APPROVER promotes it.
+    V20261224_044953 2026-12-23T20:50:06 | REJECTED by CI: a step failed after it was registered, in https://github.com/dan-wright-1/NorthStar-Platform/actions/runs/51512190173
+    V20261224_044603 2026-12-23T20:46:16 | Candidate. Not in production until MODEL_APPROVER promotes it.
+--- production (CHURN_MODEL_PRODUCTION) default version
+    V20261223_224142
+
+===== RESULT =====
+                     run           commit   Test     Build    Evaluate  Reject   newest candidate
+BEFORE               51509848330   740e955  success  success  success   skipped  V20261224_043344
+Failure 1 (data)     51511373137   3add5fc  FAILURE  skipped  skipped   skipped  V20261224_043344 (unchanged)
+Revert 1             51511644871   bdfc0c3  success  success  success   skipped  V20261224_044603 (one more)
+Failure 2 (model)    51512190173   54064f4  success  success  FAILURE   success  V20261224_044953, marked REJECTED
+Revert 2             51512833248   76579bc  success  success  success   skipped  V20261224_045423 (one more)
+
+- Failure 1 stopped in the Test phase: no training, no new candidate.
+- Failure 2 registered a candidate, failed Evaluate, and the run marked that candidate
+  REJECTED with its own link. 08-promote-model.sql's checks refuse it (-20012).
+- Production stayed V20261223_224142 throughout.
+- Logs: lab4-build-failed-test-phase.log (run 51511373137), lab4-build-failed-evaluate-phase.log
+  (run 51512190173), lab4-build-green.log (run 51512833248). GitHub masks the OIDC token as ***.
+- Notification: GitHub emails the person who pushed when a run fails, if their notification
+  settings allow it. Whether those two emails arrived is for Danny to confirm.

@@ -89,8 +89,13 @@ the first account: 1,000 listed, 716 lapsed customers left off.
   is no lineage-free way to train. Tested locally with the label `local-uncommitted`:
   `V20261224_042605` carries its lineage; tests 41 passed, 1 skipped (the check that the
   commit matches `GITHUB_SHA`, which runs only in GitHub Actions).
-- **Not done yet:** the deliberate-failure demo, the retrain task and triggers, three
-  tracked runs, and the write-up. Whether GitHub emails on a failed run is untested.
+- **Deliberate-failure demo** (`lab4-failure-demo.txt`, with the three build logs beside it):
+  a failing data test stopped run 51511373137 in the Test phase with no new candidate; a
+  failing model test let run 51512190173 register `V20261224_044953`, fail Evaluate and
+  mark it REJECTED, which 08's checks then refused (`-20012`). Both reverts were green.
+  Production stayed `V20261223_224142`. All four commits are in main's history.
+- **Not done yet:** the retrain task and triggers, three tracked runs, and the write-up.
+  Whether GitHub's failure emails reached Danny is for him to confirm.
 
 ## Findings
 
