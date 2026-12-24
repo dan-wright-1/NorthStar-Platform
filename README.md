@@ -26,6 +26,7 @@ each Snowflake piece is checked against what the AWS one achieved.
 snowflake/
   sql/          numbered scripts, run in order with the Snowflake CLI
                   00-12  build the platform    13  the GitHub Actions user (Lab 4)
+                                               14  the weekly retrain task (Lab 4)
                   90-95  checks, reviews and the checking guide
                   98-99  one-time migrations
   tests/        Lab 4 pytest suites (data, features, model, fairness), run by

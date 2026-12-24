@@ -94,7 +94,20 @@ the first account: 1,000 listed, 716 lapsed customers left off.
   failing model test let run 51512190173 register `V20261224_044953`, fail Evaluate and
   mark it REJECTED, which 08's checks then refused (`-20012`). Both reverts were green.
   Production stayed `V20261223_224142`. All four commits are in main's history.
-- **Not done yet:** the retrain task and triggers, three tracked runs, and the write-up.
+- **Weekly retrain task** (`14-retrain-task.sql`): `RETRAIN_CHURN_MODEL_TASK`, Monday 2 AM
+  Eastern on NORTHSTAR_DS_WH, between the Sunday clean and the Monday scoring. Created
+  suspended, like the other two, because the sample data never changes. It calls
+  `RETRAIN_CHURN_MODEL()`, an owner's-rights procedure owned by ML_ENGINEER, which passes on
+  the latest run's commit and marks its candidate "from the weekly retrain task". It never
+  promotes. One run with `EXECUTE TASK` (2026-12-24, 14:48 to 14:49 Pacific) SUCCEEDED in 55
+  seconds and registered `V20261224_224843` (AUC 0.7806, gates passed, commit `e570285`). The
+  training table stayed owned by ML_ENGINEER, the task stayed suspended, and production stayed
+  `V20261223_224142`. The first attempt to create the procedure failed with a syntax error
+  (`COMMENT` must come before `EXECUTE AS`). Fixed.
+- **Performance trigger:** a design only, at the end of `14-retrain-task.sql`. It would check
+  real precision once outcomes are 90 days old, feature drift and the label rate. It is not
+  built, because the sample data never changes, so there is nothing for it to detect.
+- **Not done yet:** three tracked runs, and the write-up.
 - **Failure email:** none arrived for the first two failures, because Actions emails were
   off in Danny's GitHub settings. With them on, a third deliberate failure (run 51679659483,
   reverted green in 51680038150) emailed "Run failed: Lab 4 CI - main (c644327)" to his
