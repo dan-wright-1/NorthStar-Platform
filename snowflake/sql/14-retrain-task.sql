@@ -100,9 +100,11 @@ SHOW TASKS IN DATABASE NORTHSTAR_DEV;
 -- produce a candidate: a human approves every change to production.
 --
 -- What it would watch, weekly, after TRANSFORM_AND_GATE_TASK:
---   1. Real precision. A churn label needs 90 days of outcome (04-features.sql), so each week
---      the list from 13 weeks ago can be checked: of the customers it ranked in the top 10%,
---      how many really made no purchase? Below the 0.50 precision gate, retrain.
+--   1. Real AUC and precision. A churn label needs 90 days of outcome (04-features.sql), so
+--      each week the scores from 13 weeks ago can be checked against who really bought again.
+--      Retrain when that AUC is below 0.7306 (the champion's 0.7806 minus 0.05) two weeks in a
+--      row, or when precision in the top 10% falls below the 0.50 gate. The recency-only
+--      baseline scores 0.7203, so 0.7306 is where the model has lost most of its edge.
 --   2. Feature drift. Compare this week's CUSTOMER_FEATURES with the rows the production
 --      model was trained on (CHURN_TRAINING_SET at the time recorded in its lineage). A
 --      population stability index above 0.2 on recency, frequency or spend, retrain.

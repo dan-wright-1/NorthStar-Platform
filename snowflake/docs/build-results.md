@@ -130,7 +130,16 @@ the first account: 1,000 listed, 716 lapsed customers left off.
   (`V20261224_231339`), the retrain task still SUCCEEDED (`V20261224_231834`, still
   suspended), and the local test suite gave 41 passed, 1 skipped. These ran on uncommitted
   code, so those runs record the commit as `local-uncommitted`.
-- **Not done yet:** the write-up.
+- **Challenger check** (`96-challenger-check.sql`, read-only): the second half of the
+  champion-challenger rule, a paired-bootstrap 95% interval on (challenger AUC minus champion
+  AUC) using `train.py`'s own `bootstrap_lift_ci()`. Run 2026-12-24: the retrained champion
+  scored 0.7806, matching production. Depth 4 at eta 0.05 gave [-0.0009, 0.0084], and depth 6
+  at eta 0.10 gave [-0.0040, 0.0097]. Both intervals include zero, so neither replaces the
+  champion.
+- **Write-up:** `lab4-comparison.md` covers the champion-challenger rule, both retraining
+  triggers, experiment tracking and lineage, the pipeline stage mapping, the DataOps and MLOps
+  maturity levels, and the comparison with AWS. Lab 4 credits from 03:00 UTC on 2026-12-24:
+  about 1.94 (DS 1.043, ELT 0.899), with the last hours possibly not in `ACCOUNT_USAGE` yet.
 - **Failure email:** none arrived for the first two failures, because Actions emails were
   off in Danny's GitHub settings. With them on, a third deliberate failure (run 51679659483,
   reverted green in 51680038150) emailed "Run failed: Lab 4 CI - main (c644327)" to his

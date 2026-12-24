@@ -19,6 +19,8 @@ each Snowflake piece is checked against what the AWS one achieved.
   decision log and the Labs 4-7 roadmap.
 - [snowflake/docs/aws-to-snowflake-map.md](snowflake/docs/aws-to-snowflake-map.md): each AWS
   lab piece next to the Snowflake piece that replaced it, and how they differ.
+- [snowflake/docs/lab4-comparison.md](snowflake/docs/lab4-comparison.md): Lab 4 (tests, CI/CD,
+  retraining, experiment tracking) assessed, and compared with the AWS build.
 - [snowflake/docs/day1-activation/RUNBOOK.md](snowflake/docs/day1-activation/RUNBOOK.md):
   how the account is set up: a warehouse per workload, spending caps, least-privilege roles.
 
@@ -30,7 +32,7 @@ snowflake/
                   00-12  build the platform    13  the GitHub Actions user (Lab 4)
                                                14  the weekly retrain task (Lab 4)
                                                15  tracked tuning runs (Lab 4)
-                  90-95  checks, reviews and the checking guide
+                  90-96  checks, reviews, the checking guide and the challenger check
                   98-99  one-time migrations
   tests/        Lab 4 pytest suites (data, features, model, fairness), run by
                 .github/workflows/lab4-ci.yml on every push to main
