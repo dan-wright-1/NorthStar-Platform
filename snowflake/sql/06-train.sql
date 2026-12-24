@@ -10,6 +10,12 @@
 --
 -- It runs on a warehouse, not a notebook on a compute pool: 10,000 rows train in seconds,
 -- and the account's resource monitor caps warehouses but not compute pools.
+--
+-- Tuning (Lab 4): the procedure also takes max_depth, eta and a tuning-run name, with defaults,
+-- so the one-argument call below, CI and the retrain task are unchanged. A tuning run is logged
+-- to the experiment NORTHSTAR_CHURN_TUNING and nothing else: no model is registered and no
+-- TRAINING_RUNS row is written, so it can never become the candidate CI tests. See
+-- 15-tuning-runs.sql.
 
 USE ROLE ML_ENGINEER;
 USE WAREHOUSE NORTHSTAR_DS_WH;
@@ -36,8 +42,16 @@ ALTER TABLE TRAINING_RUNS ADD COLUMN IF NOT EXISTS commit_sha VARCHAR;
 -- different argument list as a different procedure, so the old one is removed rather than
 -- left behind as a second, lineage-free way to train.
 DROP PROCEDURE IF EXISTS TRAIN_CHURN_MODEL();
+-- The same again on 2026-12-24, when the tuning settings were added: without this, the
+-- commit-only version would stay as a second procedure, and a one-argument call would be
+-- ambiguous between the two.
+DROP PROCEDURE IF EXISTS TRAIN_CHURN_MODEL(VARCHAR);
 
-CREATE OR REPLACE PROCEDURE TRAIN_CHURN_MODEL(commit_sha VARCHAR)
+CREATE OR REPLACE PROCEDURE TRAIN_CHURN_MODEL(
+    commit_sha VARCHAR,
+    max_depth  INTEGER DEFAULT 4,      -- the AWS run's settings, used by CI and the retrain task
+    eta        FLOAT   DEFAULT 0.1,
+    tuning_run VARCHAR DEFAULT NULL)   -- a name, such as DEPTH6_ETA_0_10, makes this a tuning run
   RETURNS VARIANT
   LANGUAGE PYTHON
   RUNTIME_VERSION = '3.12'
@@ -57,6 +71,7 @@ import numpy as np
 import xgboost as xgb
 from sklearn.model_selection import train_test_split
 from snowflake.ml.feature_store import CreationMode, FeatureStore
+from snowflake.ml.experiment import ExperimentTracking
 from snowflake.ml.registry import Registry
 import train
 
@@ -80,11 +95,41 @@ def load_training_set(session):
     df.columns = [c.lower() for c in df.columns]
     return df, query_id, written_at
 
-def run(session, commit_sha):
+def track_tuning_run(session, tuning_run, args, params, metrics, slices, gates_passed,
+                     lineage, split_sizes):
+    """Log one tuning run, with the names train.py's track_run() logs to MLflow on AWS."""
+    exp = ExperimentTracking(session=session, database_name="NORTHSTAR_DEV", schema_name="ML")
+    exp.set_experiment("NORTHSTAR_CHURN_TUNING")
+    with exp.start_run(tuning_run):
+        exp.log_params({
+            "max_depth": args.max_depth, "eta": args.eta, "num_round": args.num_round,
+            "early_stopping_rounds": args.early_stopping_rounds,
+            "min_child_weight": args.min_child_weight, "subsample": args.subsample,
+            "colsample_bytree": args.colsample_bytree,
+            "scale_pos_weight": round(args.resolved_scale_pos_weight, 4),
+            "seed": args.seed, "best_iteration": params["best_iteration"],
+            "xgboost_version": params["xgboost_version"], "n_customers": params["n_customers"],
+            "commit_sha": lineage["commit_sha"],
+            "training_query_id": lineage["training_query_id"],
+            **split_sizes})
+        # Numbers only, as on AWS: the confusion-matrix counts are a nested dict, so they stay out.
+        flat = {k: v for k, v in metrics.items() if isinstance(v, (int, float))}
+        for tier, r in slices["tiers"].items():
+            if r["auc"] is not None:
+                flat[f"slice_auc_{tier}"] = r["auc"]
+            if r["recall_top10_global"] is not None:
+                flat[f"slice_recall_global_{tier}"] = r["recall_top10_global"]
+            if r["recall_top10_within"] is not None:
+                flat[f"slice_recall_within_{tier}"] = r["recall_top10_within"]
+        flat["gates_passed"] = float(gates_passed)
+        exp.log_metrics(flat)
+
+def run(session, commit_sha, max_depth, eta, tuning_run):
     if not commit_sha:
         raise ValueError("Pass the commit that holds this code, or a label such as 'local-uncommitted'")
-    # The AWS run's settings: depth 4, eta 0.1, everything else train.py's default.
-    sys.argv = ["train.py", "--artifacts-bucket", "unused", "--max-depth", "4", "--eta", "0.1"]
+    # Everything not passed in is train.py's default.
+    sys.argv = ["train.py", "--artifacts-bucket", "unused",
+                "--max-depth", str(max_depth), "--eta", str(eta)]
     args = train.parse_args()
     features = train.resolve_feature_columns(include_risk_score=False)
 
@@ -117,6 +162,14 @@ def run(session, commit_sha):
                "training_table": "NORTHSTAR_DEV.ML.CHURN_TRAINING_SET",
                "training_rows_written_at": written_at,
                "training_query_id": query_id}
+
+    # A tuning run stops here: logged to the experiment, nothing registered or recorded.
+    if tuning_run:
+        split_sizes = {"n_train": len(tr), "n_stop": len(stop), "n_test": len(test)}
+        track_tuning_run(session, tuning_run, args, params, metrics, slices, not failures,
+                         lineage, split_sizes)
+        return {"tuning_run": tuning_run, "gate_failures": failures, "metrics": metrics,
+                "parameters": params}
 
     version = None
     if not failures:

@@ -107,7 +107,30 @@ the first account: 1,000 listed, 716 lapsed customers left off.
 - **Performance trigger:** a design only, at the end of `14-retrain-task.sql`. It would check
   real precision once outcomes are 90 days old, feature drift and the label rate. It is not
   built, because the sample data never changes, so there is nothing for it to detect.
-- **Not done yet:** three tracked runs, and the write-up.
+- **Tracked tuning runs** (`15-tuning-runs.sql`, full table in `lab4-tuning-runs.txt`).
+  Snowflake's experiment tracking works on this account: a probe logged and read back a run,
+  once its run name was a valid SQL identifier (`probe-run` was refused). `TRAIN_CHURN_MODEL`
+  now takes `max_depth`, `eta` and a tuning-run name, with defaults, so CI and the retrain
+  task call it unchanged. A tuning run logs 17 parameters and 25 metrics to the experiment
+  `NORTHSTAR_CHURN_TUNING`, under the names `train.py` logs to MLflow, and registers nothing.
+  The same three settings as the AWS runs, plus production's, all passing the gates:
+
+  | Run | AUC | Precision top 10% | Recall top 10% | Lift CI low | Best round | AWS AUC |
+  |---|---|---|---|---|---|---|
+  | depth 4, eta 0.05 | 0.7841 | 0.7167 | 0.3258 | 0.0448 | 78 | 0.7826 |
+  | depth 6, eta 0.10 | 0.7835 | 0.7133 | 0.3242 | 0.0439 | 16 | 0.7770 |
+  | depth 4, eta 0.10 (production) | 0.7806 | 0.7100 | 0.3227 | 0.0414 | 50 | 0.7831 |
+  | depth 8, eta 0.20 | 0.7645 | 0.6967 | 0.3167 | 0.0232 | 16 | 0.7603 |
+
+  Same winner and same loser as AWS. The numbers differ by up to 0.0065 AUC, from XGBoost
+  sampling rows differently on Linux (section 6 of `aws-to-snowflake-map.md`). Depth 4 at eta
+  0.05 beats the production settings on every gate metric, by 0.0035 AUC. Whether to adopt it
+  is a champion-challenger decision for the write-up; nothing was changed.
+  Checks after the change: 06's one-argument call still registered a candidate
+  (`V20261224_231339`), the retrain task still SUCCEEDED (`V20261224_231834`, still
+  suspended), and the local test suite gave 41 passed, 1 skipped. These ran on uncommitted
+  code, so those runs record the commit as `local-uncommitted`.
+- **Not done yet:** the write-up.
 - **Failure email:** none arrived for the first two failures, because Actions emails were
   off in Danny's GitHub settings. With them on, a third deliberate failure (run 51679659483,
   reverted green in 51680038150) emailed "Run failed: Lab 4 CI - main (c644327)" to his
