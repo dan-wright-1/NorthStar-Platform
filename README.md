@@ -25,8 +25,11 @@ each Snowflake piece is checked against what the AWS one achieved.
 ```
 snowflake/
   sql/          numbered scripts, run in order with the Snowflake CLI
-                  00-12  build the platform    90-95  checks, reviews and the checking guide
+                  00-12  build the platform    13  the GitHub Actions user (Lab 4)
+                  90-95  checks, reviews and the checking guide
                   98-99  one-time migrations
+  tests/        Lab 4 pytest suites (data, features, model, fairness), run by
+                .github/workflows/lab4-ci.yml on every push to main
   probes/       one-off feasibility checks and an account inventory
   docs/         results, the Day-1 runbook, architecture diagrams, icons
   scripts/      export_icons.ps1 (exports the icon library from the brand template)

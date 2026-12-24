@@ -1,0 +1,77 @@
+# Lab 4 CI/CD: every push to main tests the data, trains a candidate model, and tests it.
+# A green run ends with a new candidate in NORTHSTAR_DEV.ML.CHURN_MODEL. Nothing reaches
+# production until a person promotes it with snowflake/sql/08-promote-model.sql.
+#
+# The five phases the lab asks for, in order. All run in one job: phases 2 to 5 hand no
+# file to each other (everything they share lives in Snowflake), so separate jobs would
+# add start-up time and nothing else. That's the same reasoning as the AWS run's single
+# CodeBuild stage.
+#   1. Source    a push to main (or a manual run) starts the workflow
+#   2. Test      data and feature tests; a failure stops the run before any training
+#   3. Build     uploads train.py and trains inside Snowflake (06-train.sql)
+#   4. Evaluate  model and fairness tests against the new candidate and the champion
+#   5. Register  inside step 3: training registers the candidate only if it passes its
+#                gates, as the AWS SageMaker Pipeline registered before CodeBuild's tests
+# The human decision (Approved, on AWS) is 08-promote-model.sql, run by MODEL_APPROVER.
+#
+# Login: no stored secret. See snowflake/sql/13-ci-user.sql.
+
+name: Lab 4 CI
+
+on:
+  push:
+    branches: [main]
+    # A change to the docs alone doesn't need a training run.
+    paths-ignore:
+      - "**.md"
+      - "snowflake/docs/**"
+  workflow_dispatch:
+
+# Two runs at once would train side by side, and each would test the other's candidate.
+concurrency:
+  group: lab4-ci
+  cancel-in-progress: false
+
+permissions:
+  id-token: write   # lets the job ask GitHub for the OIDC token Snowflake trusts
+  contents: read
+
+env:
+  SNOWFLAKE_ACCOUNT: IFYVIIU-XZB26474
+  SNOWFLAKE_USER: NORTHSTAR_CI
+
+jobs:
+  test-train-evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      # 1. Source
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      # Snowflake's action installs the Snowflake CLI and, with use-oidc, gets the GitHub
+      # token and sets SNOWFLAKE_AUTHENTICATOR=WORKLOAD_IDENTITY and SNOWFLAKE_TOKEN.
+      - uses: snowflakedb/snowflake-actions@v3
+        with:
+          use-oidc: true
+          cli-version: "3.31.0"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install test requirements
+        run: pip install -r snowflake/tests/requirements.txt
+
+      # 2. Test
+      - name: "Test: data and features"
+        run: pytest snowflake/tests/test_data.py snowflake/tests/test_features.py -v
+
+      # 3. Build (and 5. Register, when the gates pass)
+      - name: "Build: train a candidate in Snowflake"
+        run: snow sql -x -f snowflake/sql/06-train.sql -D "repo=${GITHUB_WORKSPACE}"
+
+      # 4. Evaluate. -rw prints the champion and fairness warnings in the log.
+      - name: "Evaluate: model and fairness"
+        run: pytest snowflake/tests/test_model.py snowflake/tests/test_fairness.py -v -rw

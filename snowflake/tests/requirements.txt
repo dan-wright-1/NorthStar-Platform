@@ -1,0 +1,4 @@
+# What the Lab 4 tests need. Install from the repo root:
+#   pip install -r snowflake/tests/requirements.txt
+snowflake-connector-python==5.4.0
+pytest
