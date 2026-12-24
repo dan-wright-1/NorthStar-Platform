@@ -13,6 +13,7 @@ production model, by design, so that one query runs as DATA_ENGINEER, which can 
 """
 
 import json
+import os
 import re
 import warnings
 
@@ -40,7 +41,7 @@ FEATURE_COLUMNS = ["DAYS_SINCE_LAST_PURCHASE", "CUSTOMER_TENURE_DAYS",
 def candidate(ml_engineer):
     """The newest training run: its version name and metrics."""
     r = run(ml_engineer, """
-        SELECT model_version, gates_passed, metrics
+        SELECT model_version, gates_passed, metrics, commit_sha
         FROM NORTHSTAR_DEV.ML.TRAINING_RUNS
         QUALIFY run_at = MAX(run_at) OVER ()""")[0]
     r["metrics"] = json.loads(r["metrics"])
@@ -58,6 +59,27 @@ class TestCandidateRegistered:
     def test_version_is_in_the_candidate_model(self, ml_engineer, candidate):
         versions = run(ml_engineer, "SHOW VERSIONS IN MODEL NORTHSTAR_DEV.ML.CHURN_MODEL")
         assert candidate["model_version"] in {v["name"] for v in versions}
+
+
+class TestLineage:
+    """Each model version must say which code and which data trained it (Lab 4 Task 3)."""
+
+    def test_candidate_records_its_lineage(self, ml_engineer, candidate):
+        versions = run(ml_engineer, "SHOW VERSIONS IN MODEL NORTHSTAR_DEV.ML.CHURN_MODEL")
+        mine = next(v for v in versions if v["name"] == candidate["model_version"])
+        lineage = json.loads(mine["metadata"])["metrics"].get("lineage")
+        assert lineage, "The candidate version has no lineage in its metadata"
+        for key in ("commit_sha", "feature_view", "training_table",
+                    "training_rows_written_at", "training_query_id"):
+            assert lineage.get(key), f"Lineage is missing {key}"
+        # The version and its training run must name the same commit.
+        assert lineage["commit_sha"] == candidate["commit_sha"]
+
+    def test_ci_candidate_names_the_commit_ci_built(self, candidate):
+        """In GitHub Actions, the candidate must carry the commit this run checked out."""
+        if "GITHUB_SHA" not in os.environ:
+            pytest.skip("Not running in GitHub Actions")
+        assert candidate["commit_sha"] == os.environ["GITHUB_SHA"]
 
 
 class TestStoredMetricsGate:

@@ -1,5 +1,8 @@
 -- Train the churn model inside Snowflake and register it.
---   snow sql -c northstar -f snowflake/sql/06-train.sql -D "repo=$(pwd -W)"
+--   snow sql -c northstar -f snowflake/sql/06-train.sql -D "repo=$(pwd -W)" -D "commit=$(git rev-parse HEAD)"
+-- CI passes the commit it is building (.github/workflows/lab4-ci.yml). Run by hand with
+-- changes not yet committed, pass a label such as -D "commit=local-uncommitted" instead,
+-- so the record doesn't claim a commit the code doesn't match.
 --
 -- Uses snowflake/models/churn/train.py unchanged: the same split, hyperparameters, evaluation and
 -- gates as the AWS run, at the same XGBoost version. Only the edges differ: the data comes
@@ -26,7 +29,15 @@ CREATE TABLE IF NOT EXISTS TRAINING_RUNS (
   data_query_id   VARCHAR       NOT NULL   -- the query that produced the training set
 );
 
-CREATE OR REPLACE PROCEDURE TRAIN_CHURN_MODEL()
+-- Lineage (Lab 4): which code trained each run. Added 2026-12-24, after the table existed.
+ALTER TABLE TRAINING_RUNS ADD COLUMN IF NOT EXISTS commit_sha VARCHAR;
+
+-- The procedure used to take no arguments. It now takes the commit, and Snowflake treats a
+-- different argument list as a different procedure, so the old one is removed rather than
+-- left behind as a second, lineage-free way to train.
+DROP PROCEDURE IF EXISTS TRAIN_CHURN_MODEL();
+
+CREATE OR REPLACE PROCEDURE TRAIN_CHURN_MODEL(commit_sha VARCHAR)
   RETURNS VARIANT
   LANGUAGE PYTHON
   RUNTIME_VERSION = '3.12'
@@ -62,17 +73,22 @@ def load_training_set(session):
     # Keep the exact rows this model saw. The split below depends on row order.
     training.write.mode("overwrite").save_as_table("NORTHSTAR_DEV.ML.CHURN_TRAINING_SET")
     query_id = session.sql("SELECT LAST_QUERY_ID()").collect()[0][0]
+    # When those rows were written. The table is overwritten by every run, but Time Travel
+    # can read it as it stood at this moment (AT (TIMESTAMP => ...)) while retention lasts.
+    written_at = session.sql("SELECT CURRENT_TIMESTAMP()::VARCHAR").collect()[0][0]
     df = session.table("NORTHSTAR_DEV.ML.CHURN_TRAINING_SET").order_by("CUSTOMER_ID").to_pandas()
     df.columns = [c.lower() for c in df.columns]
-    return df, query_id
+    return df, query_id, written_at
 
-def run(session):
+def run(session, commit_sha):
+    if not commit_sha:
+        raise ValueError("Pass the commit that holds this code, or a label such as 'local-uncommitted'")
     # The AWS run's settings: depth 4, eta 0.1, everything else train.py's default.
     sys.argv = ["train.py", "--artifacts-bucket", "unused", "--max-depth", "4", "--eta", "0.1"]
     args = train.parse_args()
     features = train.resolve_feature_columns(include_risk_score=False)
 
-    df, query_id = load_training_set(session)
+    df, query_id, written_at = load_training_set(session)
     X, y, df = train.preprocess_features(df, features)
 
     # Same two splits as train.py main(): 30% test, then an early-stopping slice of the rest.
@@ -93,6 +109,15 @@ def run(session):
               "scale_pos_weight": args.resolved_scale_pos_weight, "seed": args.seed,
               "xgboost_version": xgb.__version__, "n_customers": len(df)}
 
+    # Lineage: the AWS lab put the training data's location and time, the commit and the
+    # metrics on each model package. Here the same facts go on each model version (inside
+    # its metadata, next to the metrics) and into TRAINING_RUNS.
+    lineage = {"commit_sha": commit_sha,
+               "feature_view": "NORTHSTAR_DEV.FEATURES.CUSTOMER_CHURN_FEATURES V1",
+               "training_table": "NORTHSTAR_DEV.ML.CHURN_TRAINING_SET",
+               "training_rows_written_at": written_at,
+               "training_query_id": query_id}
+
     version = None
     if not failures:
         # Keep only the trees up to the best round, so a plain predict() call scores
@@ -107,15 +132,19 @@ def run(session):
             sample_input_data=df[features].head(100),
             conda_dependencies=["xgboost==3.4.1"],
             target_platforms=["WAREHOUSE"],
-            metrics=metrics,
+            metrics={**metrics, "lineage": lineage},
             comment="Candidate. Not in production until MODEL_APPROVER promotes it.")
 
-    row = [version, not failures, json.dumps(metrics), json.dumps(slices), json.dumps(params), query_id]
+    row = [version, not failures, json.dumps(metrics), json.dumps(slices), json.dumps(params),
+           query_id, commit_sha]
     session.sql("""INSERT INTO NORTHSTAR_DEV.ML.TRAINING_RUNS
-        SELECT CURRENT_TIMESTAMP(), ?, ?, PARSE_JSON(?), PARSE_JSON(?), PARSE_JSON(?), ?""",
+          (run_at, model_version, gates_passed, metrics, slices, hyperparameters,
+           data_query_id, commit_sha)
+        SELECT CURRENT_TIMESTAMP(), ?, ?, PARSE_JSON(?), PARSE_JSON(?), PARSE_JSON(?), ?, ?""",
         params=row).collect()
-    return {"version": version, "gate_failures": failures, "metrics": metrics, "parameters": params}
+    return {"version": version, "gate_failures": failures, "metrics": metrics,
+            "parameters": params, "lineage": lineage}
 $$;
 
-CALL TRAIN_CHURN_MODEL();
+CALL TRAIN_CHURN_MODEL('<% commit %>');
 SHOW VERSIONS IN MODEL CHURN_MODEL;

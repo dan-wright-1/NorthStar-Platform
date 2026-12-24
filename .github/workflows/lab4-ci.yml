@@ -81,7 +81,8 @@ jobs:
 
       - name: "Build: train a candidate in Snowflake"
         id: build
-        run: snow sql -x -f snowflake/sql/06-train.sql -D "repo=${GITHUB_WORKSPACE}"
+        # GITHUB_SHA is the commit this run checked out: it is recorded as the model's lineage.
+        run: snow sql -x -f snowflake/sql/06-train.sql -D "repo=${GITHUB_WORKSPACE}" -D "commit=${GITHUB_SHA}"
 
       # The version this run registered: a training run recorded after this job's training
       # started. Only one CI run goes at a time (concurrency, above). Empty if a gate failed

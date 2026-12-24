@@ -82,9 +82,15 @@ the first account: 1,000 listed, 716 lapsed customers left off.
   `V20261224_034401`; a dry-run copy of 08's checks (its four promotion statements swapped
   for a message) refused it and passed `V20261224_035705`; the comment was then restored.
   Not yet seen in a real failing CI run.
-- **Not done yet:** the commit SHA on each model, the deliberate-failure demo, the retrain
-  task and triggers, three tracked runs, and the write-up. Whether GitHub emails on a
-  failed run is untested.
+- **Lineage:** `TRAIN_CHURN_MODEL` now takes the commit (CI passes `GITHUB_SHA`) and records,
+  in `TRAINING_RUNS.commit_sha` and in each version's metadata under `lineage`: the commit,
+  the feature view (`CUSTOMER_CHURN_FEATURES V1`), the training table, when its rows were
+  written, and the query that wrote them. The old no-argument procedure was dropped so there
+  is no lineage-free way to train. Tested locally with the label `local-uncommitted`:
+  `V20261224_042605` carries its lineage; tests 41 passed, 1 skipped (the check that the
+  commit matches `GITHUB_SHA`, which runs only in GitHub Actions).
+- **Not done yet:** the deliberate-failure demo, the retrain task and triggers, three
+  tracked runs, and the write-up. Whether GitHub emails on a failed run is untested.
 
 ## Findings
 
