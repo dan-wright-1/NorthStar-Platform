@@ -13,6 +13,10 @@
 --
 -- Running it again with an older version that is already in production makes that version
 -- the default again: that is the rollback.
+--
+-- It refuses a version that isn't in CHURN_MODEL, one that missed its quality gates in
+-- training, and one that CI marked REJECTED (its comment starts with REJECTED): CI
+-- registered it and a later test failed (.github/workflows/lab4-ci.yml).
 
 -- The version to promote. V20261223_224142 is the one trained in the second account
 -- (the first account's was V20261211_174431).
@@ -36,9 +40,11 @@ DECLARE
   prod_exists INTEGER;
   in_prod     INTEGER DEFAULT 0;
   found       INTEGER;
+  v_comment   VARCHAR;
   passed      BOOLEAN;
   not_found   EXCEPTION (-20010, 'That version is not in CHURN_MODEL. Check the SET line against SHOW VERSIONS IN MODEL NORTHSTAR_DEV.ML.CHURN_MODEL.');
   not_passed  EXCEPTION (-20011, 'That version did not pass its quality gates (TRAINING_RUNS). Not promoted.');
+  rejected    EXCEPTION (-20012, 'CI rejected that version: see its comment in SHOW VERSIONS IN MODEL NORTHSTAR_DEV.ML.CHURN_MODEL. Not promoted.');
 BEGIN
   -- Already in production? Then this is a rollback: make it the default again.
   SHOW MODELS LIKE 'CHURN_MODEL_PRODUCTION' IN SCHEMA NORTHSTAR_DEV.ML;
@@ -55,9 +61,15 @@ BEGIN
   -- A new version must exist in the candidate model. This also means the name is safe to
   -- put into the statements below.
   SHOW VERSIONS IN MODEL NORTHSTAR_DEV.ML.CHURN_MODEL;
-  SELECT COUNT(*) INTO :found FROM TABLE(RESULT_SCAN(LAST_QUERY_ID())) WHERE "name" = :v;
+  SELECT COUNT(*), MAX("comment") INTO :found, :v_comment
+  FROM TABLE(RESULT_SCAN(LAST_QUERY_ID())) WHERE "name" = :v;
   IF (found = 0) THEN
     RAISE not_found;
+  END IF;
+
+  -- And CI must not have rejected it.
+  IF (STARTSWITH(COALESCE(v_comment, ''), 'REJECTED')) THEN
+    RAISE rejected;
   END IF;
 
   -- And it must have passed the gates when it was trained.

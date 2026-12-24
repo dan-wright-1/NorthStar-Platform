@@ -75,9 +75,16 @@ the first account: 1,000 listed, 716 lapsed customers left off.
     candidate V20261224_034401 auc=0.7806` and the fairness flag (28.9 points, Bronze 0.424
     vs Gold 0.135).
   - The new candidate's metrics match the champion's exactly: same data, same seed.
-- **Not done yet:** marking a candidate rejected when Evaluate fails, the commit SHA on each
-  model, the deliberate-failure demo, the retrain task and triggers, three tracked runs,
-  and the write-up. Whether GitHub emails on a failed run is untested.
+- **Rejecting a red build's candidate:** when a step fails after training registered a
+  candidate, the workflow sets that version's comment to `REJECTED by CI: ...` with the run's
+  link, and `08-promote-model.sql` refuses any version marked that way (`-20012`). Tested
+  2026-12-24 without touching production: the exact reject command marked
+  `V20261224_034401`; a dry-run copy of 08's checks (its four promotion statements swapped
+  for a message) refused it and passed `V20261224_035705`; the comment was then restored.
+  Not yet seen in a real failing CI run.
+- **Not done yet:** the commit SHA on each model, the deliberate-failure demo, the retrain
+  task and triggers, three tracked runs, and the write-up. Whether GitHub emails on a
+  failed run is untested.
 
 ## Findings
 

@@ -14,6 +14,12 @@
 #                gates, as the AWS SageMaker Pipeline registered before CodeBuild's tests
 # The human decision (Approved, on AWS) is 08-promote-model.sql, run by MODEL_APPROVER.
 #
+# A red build leaves nothing anyone can approve:
+#   - a model that misses a gate in training is never registered;
+#   - a model registered in step 3 that then fails step 4 is marked REJECTED (the last
+#     step below), and 08-promote-model.sql refuses any version marked that way. On AWS
+#     the same job set the package to Rejected.
+#
 # Login: no stored secret. See snowflake/sql/13-ci-user.sql.
 
 name: Lab 4 CI
@@ -46,7 +52,7 @@ jobs:
     timeout-minutes: 20
     steps:
       # 1. Source
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           persist-credentials: false
 
@@ -57,7 +63,7 @@ jobs:
           use-oidc: true
           cli-version: "3.31.0"
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
 
@@ -69,9 +75,45 @@ jobs:
         run: pytest snowflake/tests/test_data.py snowflake/tests/test_features.py -v
 
       # 3. Build (and 5. Register, when the gates pass)
+      - name: Note when training starts
+        id: start
+        run: echo "at=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
+
       - name: "Build: train a candidate in Snowflake"
+        id: build
         run: snow sql -x -f snowflake/sql/06-train.sql -D "repo=${GITHUB_WORKSPACE}"
+
+      # The version this run registered: a training run recorded after this job's training
+      # started. Only one CI run goes at a time (concurrency, above). Empty if a gate failed
+      # and nothing was registered. Runs even if Build failed, in case it failed after
+      # registering; skipped only if Build never started.
+      - name: Note the candidate's version
+        id: candidate
+        if: always() && steps.build.outcome != 'skipped'
+        env:
+          STARTED: ${{ steps.start.outputs.at }}
+        run: |
+          version=$(snow sql -x --role ML_ENGINEER --format json -q \
+            "SELECT MAX(model_version) AS model_version FROM NORTHSTAR_DEV.ML.TRAINING_RUNS WHERE run_at >= '${STARTED}'::TIMESTAMP_LTZ" \
+            | python -c "import json, sys; print(json.load(sys.stdin)[0]['MODEL_VERSION'] or '')")
+          echo "Candidate: ${version:-none registered}"
+          echo "version=${version}" >> "$GITHUB_OUTPUT"
 
       # 4. Evaluate. -rw prints the champion and fairness warnings in the log.
       - name: "Evaluate: model and fairness"
         run: pytest snowflake/tests/test_model.py snowflake/tests/test_fairness.py -v -rw
+
+      # Runs only when an earlier step failed AND this run registered a candidate, so a
+      # failure in the Test phase (nothing trained) rejects nothing. Usually the failure
+      # is in Evaluate. ML_ENGINEER owns
+      # CHURN_MODEL, so it can set the version's comment. The comment names this run.
+      - name: Reject the candidate
+        if: failure() && steps.candidate.outputs.version != ''
+        env:
+          VERSION: ${{ steps.candidate.outputs.version }}
+        run: |
+          # The version goes into the SQL text, so check its shape first.
+          [[ "$VERSION" =~ ^V[0-9]{8}_[0-9]{6}$ ]] || { echo "Unexpected version: $VERSION"; exit 1; }
+          run_url="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          snow sql -x --role ML_ENGINEER -q \
+            "ALTER MODEL NORTHSTAR_DEV.ML.CHURN_MODEL MODIFY VERSION ${VERSION} SET COMMENT = 'REJECTED by CI: a step failed after it was registered, in ${run_url}'"
