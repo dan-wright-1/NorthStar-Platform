@@ -147,3 +147,11 @@ class TestRegressionAgainstChampion:
         assert new_auc >= champ_auc - REGRESSION_TOLERANCE, (
             f"Candidate AUC {new_auc:.4f} is more than {REGRESSION_TOLERANCE} below the "
             f"champion {champion['name']} ({champ_auc:.4f})")
+
+
+# ── DELIBERATE FAILURE (Lab 4 demo): reverted by the next commit ──────────────
+
+def test_deliberate_failure_demo(candidate):
+    """Fails on purpose AFTER training registered a candidate, to show CI rejects it."""
+    p = candidate["metrics"]["precision_top10"]
+    assert p >= 0.99, f"DELIBERATE FAILURE for the Lab 4 demo: precision@top10% {p:.2f} < 0.99"
