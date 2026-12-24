@@ -213,3 +213,11 @@ class TestFeatures:
         assert age_hours < MAX_FEATURE_AGE_HOURS, (
             f"CUSTOMER_FEATURES is {age_hours:.1f} hours behind its sources "
             f"(limit {MAX_FEATURE_AGE_HOURS})")
+
+
+# ── DELIBERATE FAILURE (Lab 4 demo 3, notification check): reverted by the next commit ──
+
+def test_deliberate_failure_demo(data_engineer):
+    """Fails on purpose in the Test phase, to check that GitHub emails on a failed run."""
+    n = run(data_engineer, "SELECT COUNT(*) AS n FROM NORTHSTAR_DEV.PROCESSED.TRANSACTIONS")[0]["n"]
+    assert n == 0, f"DELIBERATE FAILURE for the Lab 4 demo: {n:,} rows, expected 0"
