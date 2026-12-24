@@ -8,6 +8,10 @@
 --   3. Snowflake checks GitHub's signature and that the token's SUBJECT matches the one
 --      below exactly. Only a run from main of dan-wright-1/NorthStar-Platform matches: a
 --      fork, a pull request or another branch gets a different subject and is refused.
+--      GitHub's subject carries the owner's and the repo's numeric IDs (@126611540 and
+--      @1417475497), so a repo created later under the same name doesn't match either.
+--      The first CI run (2026-12-24) was refused with the plain 'repo:owner/name:...'
+--      form, and its error showed the subject GitHub actually sends, used below.
 -- So there is nothing in GitHub to leak or rotate. The AWS lab's equivalent was the
 -- CodeStar connection plus IAM roles, which also kept keys out of the pipeline.
 --
@@ -27,7 +31,7 @@ CREATE USER IF NOT EXISTS NORTHSTAR_CI
   WORKLOAD_IDENTITY = (
     TYPE = OIDC
     ISSUER = 'https://token.actions.githubusercontent.com'
-    SUBJECT = 'repo:dan-wright-1/NorthStar-Platform:ref:refs/heads/main'
+    SUBJECT = 'repo:dan-wright-1@126611540/NorthStar-Platform@1417475497:ref:refs/heads/main'
   )
   DEFAULT_ROLE = DATA_ENGINEER
   DEFAULT_WAREHOUSE = NORTHSTAR_ELT_WH

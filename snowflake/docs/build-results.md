@@ -58,6 +58,27 @@ Every result matches the first account:
 Danny promoted `V20261223_224142` with `08` on 2026-12-23, and scoring then ran. The list matches
 the first account: 1,000 listed, 716 lapsed customers left off.
 
+## Lab 4: tests and CI (2026-12-24, current account)
+
+- **Tests** (`snowflake/tests/`): 40 pytest tests that run plain SQL against Snowflake.
+  Data 20, features 8 (the deployed `CUSTOMER_FEATURES` SQL over made-up customers),
+  model 8, fairness 4. All 40 pass from a laptop and from GitHub Actions.
+- **CI user** (`13-ci-user.sql`): `NORTHSTAR_CI` logs in with GitHub's OIDC token, so no
+  secret is stored. It holds DATA_ENGINEER and ML_ENGINEER only, so it can't promote.
+- **Workflow** (`.github/workflows/lab4-ci.yml`): Test, Build (train in Snowflake), Evaluate.
+  Run [51502516749](https://github.com/dan-wright-1/NorthStar-Platform/actions/runs/51502516749):
+  - First attempt: refused at login (`394729`). GitHub's subject includes numeric IDs:
+    `repo:dan-wright-1@126611540/NorthStar-Platform@1417475497:ref:refs/heads/main`. The
+    CI user was changed to that subject.
+  - Rerun: green in 1m44s. Test 28 passed; training registered `V20261224_034401` with no
+    gate failures; Evaluate 12 passed, with `champion V20261223_224142 auc=0.7806;
+    candidate V20261224_034401 auc=0.7806` and the fairness flag (28.9 points, Bronze 0.424
+    vs Gold 0.135).
+  - The new candidate's metrics match the champion's exactly: same data, same seed.
+- **Not done yet:** marking a candidate rejected when Evaluate fails, the commit SHA on each
+  model, the deliberate-failure demo, the retrain task and triggers, three tracked runs,
+  and the write-up. Whether GitHub emails on a failed run is untested.
+
 ## Findings
 
 **1. Parity with AWS is proven, but not by the hash.** The plan's test was an identical
