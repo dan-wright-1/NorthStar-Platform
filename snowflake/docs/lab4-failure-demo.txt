@@ -140,5 +140,39 @@ Revert 2             51512833248   76579bc  success  success  success   skipped 
 - Production stayed V20261223_224142 throughout.
 - Logs: lab4-build-failed-test-phase.log (run 51511373137), lab4-build-failed-evaluate-phase.log
   (run 51512190173), lab4-build-green.log (run 51512833248). GitHub masks the OIDC token as ***.
-- Notification: GitHub emails the person who pushed when a run fails, if their notification
-  settings allow it. Whether those two emails arrived is for Danny to confirm.
+- Notification: no email arrived for failures 1 and 2. Danny's GitHub settings had Actions
+  emails off (other GitHub mail, such as collaborator invites, reaches the same inbox). He
+  turned on Settings > Notifications > Actions > Email, failed workflows only, and failure 3
+  below checked it.
+
+===== AFTER REVERT 3 (email check)  (2026-12-24T22:42:55Z) =====
+--- main is at: e5702853b0248be9edbfca0c10d6d98ff5d14878 Revert "DEMO: add a deliberately failing data test (Lab 4 failure demo 3, email check)"
+--- newest CI run: id, commit, conclusion, then each step
+51680038150 e5702853b0248be9edbfca0c10d6d98ff5d14878 completed success
+    success	Run actions/checkout@v5
+    success	Run snowflakedb/snowflake-actions@v3
+    success	Run actions/setup-python@v6
+    success	Install test requirements
+    success	Test: data and features
+    success	Note when training starts
+    success	Build: train a candidate in Snowflake
+    success	Note the candidate's version
+    success	Evaluate: model and fairness
+    skipped	Reject the candidate
+--- newest 3 candidate versions (CHURN_MODEL): name, created, comment
+    V20261224_224158 2026-12-24T14:42:11 | Candidate. Not in production until MODEL_APPROVER promotes it.
+    V20261224_045423 2026-12-23T20:54:34 | Candidate. Not in production until MODEL_APPROVER promotes it.
+    V20261224_044953 2026-12-23T20:50:06 | REJECTED by CI: a step failed after it was registered, in https://github.com/dan-wright-1/NorthStar-Platform/actions/runs/51512190173
+--- production (CHURN_MODEL_PRODUCTION) default version
+    V20261223_224142
+
+===== FAILURE 3: the notification check (2026-12-24) =====
+                     run           commit   Test     Build    Evaluate  Reject   newest candidate
+Failure 3 (data)     51679659483   c644327  FAILURE  skipped  skipped   skipped  V20261224_045423 (unchanged)
+Revert 3             51680038150   e570285  success  success  success   skipped  V20261224_224158 (one more)
+
+- Run 51679659483 failed at 22:38:26Z ("1 failed, 28 passed", the same deliberate data test).
+- GitHub's email arrived in Danny's inbox at 22:38:46Z, 20 seconds later:
+  Subject: [dan-wright-1/NorthStar-Platform] Run failed: Lab 4 CI - main (c644327)
+  Body begins: "Lab 4 CI: All jobs have failed ... Lab 4 CI / test-train-evaluate Failed in 36 seconds"
+- Production stayed V20261223_224142.

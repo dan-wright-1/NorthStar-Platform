@@ -95,7 +95,10 @@ the first account: 1,000 listed, 716 lapsed customers left off.
   mark it REJECTED, which 08's checks then refused (`-20012`). Both reverts were green.
   Production stayed `V20261223_224142`. All four commits are in main's history.
 - **Not done yet:** the retrain task and triggers, three tracked runs, and the write-up.
-  Whether GitHub's failure emails reached Danny is for him to confirm.
+- **Failure email:** none arrived for the first two failures, because Actions emails were
+  off in Danny's GitHub settings. With them on, a third deliberate failure (run 51679659483,
+  reverted green in 51680038150) emailed "Run failed: Lab 4 CI - main (c644327)" to his
+  inbox 20 seconds after the run failed.
 
 ## Findings
 
