@@ -17,6 +17,8 @@ each Snowflake piece is checked against what the AWS one achieved.
   checking the build yourself in Snowsight, with the expected result at each step.
 - [snowflake/PLAN.md](snowflake/PLAN.md): the design, the AWS-to-Snowflake mapping, the
   decision log and the Labs 4-7 roadmap.
+- [snowflake/docs/aws-to-snowflake-map.md](snowflake/docs/aws-to-snowflake-map.md): each AWS
+  lab piece next to the Snowflake piece that replaced it, and how they differ.
 - [snowflake/docs/day1-activation/RUNBOOK.md](snowflake/docs/day1-activation/RUNBOOK.md):
   how the account is set up: a warehouse per workload, spending caps, least-privilege roles.
 
